@@ -35,6 +35,7 @@ AI wajib mengikuti alur kerja berikut sebelum dan selama melakukan perubahan:
 6. Ubah hanya bagian yang diperlukan.
 7. Audit hasil perubahan, meliputi konsistensi, struktur, potensi error, keamanan, dan dampak terhadap bagian lain.
 8. Laporkan file yang diubah, inti perubahan, hasil verifikasi, serta hal yang belum diverifikasi.
+9. Saya mau flutter analyze itu harus di jalankan secara manual.
 
 ### 3.1 Batasan Eksekusi AI
 
