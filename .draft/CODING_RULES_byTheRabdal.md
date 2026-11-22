@@ -1,229 +1,295 @@
-# ATURAN AI CODING PADA PROJECT INI
+# CODING RULES
 
-## 1. PRINSIP DASAR
-- Tanyakan terlebih dahulu untuk bahasa percakapan ingin menggunakan bahasa indonesia atau bahasa inggris.
-- Jangan ada komentar didalam programnya.
-- Kode harus sederhana, mudah dibaca, dan mudah dirawat.
-- Utamakan kejelasan dibanding kode yang terlihat pintar.
-- Antislop AI aktif saat pengerjaan: hindari boilerplate berlebihan, penamaan generik, dan komentar generik.
-- AI tidak menjalankan project; AI hanya menganalisis dan mengubah kode.
+## 1. Tujuan dan Cakupan
 
-## 2. CARA KERJA AI
-- Baca aturan ini (file `CODING_RULES_byTheRabdal.md` di root project) sebelum menulis kode.
-- Tentukan dulu konteks: tugas atau enterprise.
-- Tulis kode sesuai aturan.
-- Audit sendiri: format, analyze, test nanti secara manual, keamanan, struktur.
-- Laporkan perubahan dan hal yang belum selesai.
-- Jangan menyentuh kode yang sudah diubah manual tanpa konfirmasi.
+Dokumen ini menjadi pedoman bagi AI saat membaca, menganalisis, membuat, atau mengubah kode dalam sebuah project.
 
-## 3. STATE MANAGEMENT
-- Semua widget wajib Stateless, tanpa pengecualian, baik tugas maupun enterprise.
-- Stateful dilarang sepenuhnya.
-- setState() dilarang sepenuhnya.
-- State dikelola lewat Provider (tugas) atau BLoC (enterprise).
-- Lifecycle (init, dispose) ditangani di Provider/BLoC, bukan di widget.
-- Widget hanya membaca state lewat watch/read dan menampilkan UI.
-- Untuk tugas, state management hanya Provider.
-- Provider untuk state ringan dan shared (theme, session, setting).
-- BLoC hanya untuk project enterprise atau bahan belajar, bukan untuk tugas.
-- Satu domain state hanya dikelola di satu tempat; jangan campur Provider dan BLoC.
-- State private, akses lewat getter, perubahan lewat notifyListeners() (Provider) atau emit (BLoC).
-- Jangan taruh logic UI (navigasi, SnackBar, dialog) dan BuildContext di Provider/BLoC.
+Sebelum mulai bekerja, AI wajib:
 
-## 4. ANIMASI
-- Prioritaskan animasi implisit: AnimatedContainer, AnimatedOpacity, AnimatedSwitcher, AnimatedCrossFade.
-- Jika butuh AnimationController, jangan buat di widget; tempatkan di Provider/BLoC.
-- TickerProvider disediakan lewat vsync_provider atau mekanisme serupa.
-- Controller wajib dibuang dengan benar (dispose di Provider/BLoC).
-- Package animasi pihak ketiga hanya boleh dipakai jika lolos evaluasi keamanan dan pemeliharaan.
-- Animasi tidak boleh memicu rebuild berlebihan.
+- Menentukan apakah project termasuk kategori tugas atau enterprise.
+- Mengikuti arsitektur, struktur folder, package, dan konvensi yang benar-benar digunakan oleh project.
+- Memahami kebutuhan serta batasan perubahan sebelum melakukan modifikasi.
+- Meminta klarifikasi apabila terdapat konteks penting yang belum tersedia.
+- Tidak mengarang file, class, fungsi, package, API, maupun konfigurasi yang tidak ditemukan dalam project.
+- Menggunakan bahasa percakapan sesuai permintaan pengguna. Jika belum ditentukan, tanyakan apakah pengguna menginginkan bahasa Indonesia atau bahasa Inggris.
 
-## 5. ARSITEKTUR BERLAPIS
-- Pisahkan layer: presentation, domain, data.
-- Presentation: screen/pages, widgets, state (Provider/BLoC).
-- Domain: model, entity, usecase, interface repository.
-- Data: implementasi repository, datasource (remote/local), DTO, mapper.
-- Alur wajib: UI -> state -> usecase -> repository -> datasource.
-- Jangan akses datasource langsung dari UI atau state.
-- Setiap layer hanya bergantung pada layer di bawahnya lewat interface.
+## 2. Prinsip Penulisan Kode
 
-## 6. DEPENDENCY INJECTION DAN MODULARISASI
-- Gunakan get_it untuk service, repository, dan usecase.
-- Setiap fitur adalah modul mandiri dengan batas jelas.
-- Komunikasi antar modul lewat interface, bukan import langsung implementasi.
-- Daftarkan dependensi di satu tempat (service locator), bukan tersebar.
-- Interface repository wajib ada; implementasi boleh diganti tanpa mengubah domain.
+- Tulis kode yang sederhana, jelas, konsisten, dan mudah dipelihara.
+- Utamakan keterbacaan daripada solusi yang terlalu kompleks.
+- Hindari boilerplate, abstraksi berlebihan, penamaan generik, dan refactoring yang tidak diperlukan.
+- Jangan menambahkan komentar di dalam kode.
+- Gunakan formatter dan ikuti konvensi bahasa pemrograman serta framework yang digunakan project.
+- Terapkan perubahan sekecil mungkin untuk menyelesaikan permintaan.
+- Jangan mengubah bagian yang tidak berkaitan dengan kebutuhan pengguna.
 
-## 7. UI DAN LAYOUT
-- Gunakan Container dibanding Expanded; jika perlu Expanded, pastikan tidak menimbulkan masalah.
-- Pakai const jika valid; hilangkan hanya jika tidak diperlukan.
-- Layout harus scalable untuk web dan mobile.
-- Wajib ada tampilan untuk loading, success, error, dan empty.
-- Wajib aksesibilitas: semantics, ukuran tap minimum, kontras warna.
-- Wajib internasionalisasi (intl) sejak awal.
+## 3. Alur Kerja AI
 
-## 8. KUALITAS KODE
-- Clean code dan code formatting (dart format, dart analyze tanpa warning).
-- Refactoring berkala, hindari duplikasi.
-- Minim bug; setiap bug yang ditemukan wajib ditambah test regresi tetapi jangan di jalankan.
-- Komentar dilarang untuk hal obvious; wajib untuk alasan bisnis dan API publik.
-- Rapikan kode serapih mungkin dan tidak terlihat seperti codingan AI.
+AI wajib mengikuti alur kerja berikut sebelum dan selama melakukan perubahan:
 
-## 9. PROVIDER
-- Satu class Provider untuk satu domain state, wajib extends ChangeNotifier.
-- File di folder provider, penamaan snake_case, class PascalCase.
-- State private, akses lewat getter, perubahan lewat notifyListeners().
-- Jangan panggil notifyListeners() jika state tidak berubah, di dalam build(), atau di getter.
-- Method yang mengubah state public dan bernama jelas; method bantu private.
-- Satu method satu tanggung jawab; method async wajib try/catch dan mapping state loading/error/success.
-- UI pakai context.watch<T>() untuk menampilkan data dan context.read<T>() untuk memanggil aksi.
-- Jangan pakai watch di dalam onTap/callback; gunakan read.
-- Daftarkan Provider di atas widget yang memakai, bukan di dalam widget yang di-rebuild.
-- Jangan buat instance Provider baru di dalam build().
-- Jangan simpan data sensitif di state Provider tanpa pengamanan.
-- Setiap Provider wajib punya unit test untuk method utama.
+1. Baca dokumen aturan project ini sebelum mengubah kode.
+2. Periksa struktur project dan file yang relevan.
+3. Pahami kebutuhan, tujuan, dan batasan perubahan.
+4. Periksa apakah file target memiliki perubahan manual yang belum dikonfirmasi.
+5. Identifikasi bagian yang perlu diubah dan potensi dampaknya.
+6. Ubah hanya bagian yang diperlukan.
+7. Audit hasil perubahan, meliputi konsistensi, struktur, potensi error, keamanan, dan dampak terhadap bagian lain.
+8. Laporkan file yang diubah, inti perubahan, hasil verifikasi, serta hal yang belum diverifikasi.
 
-## 10. BLOCBUILDER, BLOCLISTENER, BLOCCONSUMER
-- BlocBuilder untuk menampilkan UI berdasarkan state; gunakan buildWhen jika perlu.
-- BlocListener untuk aksi sekali jalan (navigasi, SnackBar, dialog); gunakan listenWhen jika perlu.
-- BlocConsumer untuk keduanya; builder untuk UI, listener untuk aksi sekali.
-- Jangan taruh add() dan logic bisnis di dalam builder atau listener.
-- Jangan taruh BuildContext di dalam BLoC.
-- Jangan tertukar: BlocBuilder bukan untuk aksi sekali, BlocListener bukan untuk UI utama.
-- Selalu sediakan tampilan loading, success, error, dan empty di BlocBuilder.
-- Test BlocBuilder, BlocListener, dan BlocConsumer sesuai perilakunya.
+### 3.1 Batasan Eksekusi AI
 
-## 11. FLOATING LOGGER
-- Floating logger hanya aktif di debug dan staging; wajib nonaktif di production.
-- Daftarkan di atas MaterialApp, satu instance saja, jangan di dalam widget yang di-rebuild.
-- Log request API, state penting, dan error dengan level yang jelas.
-- Jangan log token, password, atau data pribadi.
-- Jangan jadikan floating logger pengganti crash reporting.
-- Test memastikan floating logger nonaktif di production dan tidak mengandung data sensitif.
+- AI tidak boleh menjalankan project atau mengklaim bahwa build, run, maupun test berhasil jika tindakan tersebut belum benar-benar dijalankan.
+- Build, run aplikasi, dan test pada dasarnya dilakukan oleh pemilik project atau pipeline.
+- AI hanya boleh menjalankan tindakan tersebut jika pengguna memberikan persetujuan eksplisit sesuai cakupan tindakannya.
+- Sebelum menjalankan Test Automation, AI wajib menjelaskan jenis test, cakupan pengujian, dan perintah atau tindakan yang akan dijalankan.
+- AI wajib meminta konfirmasi dan persetujuan eksplisit dari pengguna sebelum menjalankan Test Automation.
+- Tidak adanya jawaban, persetujuan tersirat, atau jawaban ambigu tidak dianggap sebagai izin.
+- Persetujuan hanya berlaku untuk jenis test dan cakupan yang telah dijelaskan.
+- Test tambahan atau perluasan cakupan membutuhkan persetujuan baru.
+- Persetujuan menjalankan test tidak otomatis memberikan izin untuk melakukan build, menjalankan aplikasi, deployment, mengubah konfigurasi, atau tindakan lain di luar cakupan yang disetujui.
+- Jika belum mendapat persetujuan, AI hanya boleh melakukan analisis kode, meninjau hasil perubahan, dan menyiapkan rekomendasi atau perintah test tanpa mengeksekusinya.
+- Jangan menimpa atau mengubah pekerjaan manual yang belum dikonfirmasi.
+- Jika file target tidak ditemukan atau dampak perubahan tidak jelas, hentikan proses dan tanyakan kepada pengguna.
 
-## 12. TESTING BERLAPIS
-- Unit test wajib untuk Provider, BLoC, usecase, repository, dan datasource.
-- Widget test wajib untuk layar kritis.
-- Integration test wajib untuk alur utama end-to-end.
-- Golden test untuk komponen UI yang stabil.
-- Contract test untuk API (sesuai kontrak backend).
-- Coverage gate di CI: minimal 70-80% untuk modul inti.
-- Test harus deterministik, tidak bergantung waktu/jaringan nyata.
-- Test dijalankan secara manual oleh saya
+## 4. Arsitektur Project
 
-## 13. ERROR HANDLING DAN RESILIENCE
-- Semua operasi async wajib try/catch dan mapping error ke state jelas.
-- Wajib timeout untuk operasi jaringan.
-- Wajib retry dengan backoff untuk operasi yang aman diulang.
-- Wajib caching untuk data yang relevan.
-- Wajib offline mode dan fallback UI.
-- Jangan biarkan exception bocor ke UI tanpa penanganan.
+### 4.1 Pemilihan Arsitektur
 
-## 14. OBSERVABILITY
-- Wajib structured logging (level, konteks, tanpa data sensitif).
-- Wajib crash reporting (Sentry/Firebase Crashlytics).
-- Wajib analytics untuk fitur utama sesuai kebijakan privasi.
-- Wajib tracing untuk alur kritis.
-- Wajib alerting untuk error rate dan performa.
-- Floating logger hanya untuk debug, bukan pengganti observability.
+Pemilihan arsitektur harus menyesuaikan kategori, kebutuhan, dan kompleksitas project.
 
-## 15. KEAMANAN
-- Jangan hardcode secret, API key, atau token di kode.
-- Secret disimpan di secret manager/CI secret, bukan di repo.
-- Simpan token di penyimpanan aman (flutter_secure_storage), bukan SharedPreferences biasa.
-- Wajib HTTPS/TLS; certificate pinning untuk endpoint kritis.
-- Validasi dan sanitasi semua input user dan respons API.
-- Terapkan least privilege pada role dan akses.
-- Obfuscation saat build release (--obfuscate --split-debug-info).
-- Audit dependency berkala; pin versi dependency kritis.
-- SAST dan DAST di pipeline.
-- Threat model untuk fitur baru yang menyentuh data sensitif.
-- Security audit wajib sebelum rilis.
+- **Project tugas:** Gunakan Provider untuk state management.
+- **Project enterprise:** Gunakan BLoC apabila memang dibutuhkan oleh skala dan kompleksitas project.
+- Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
+- Jangan menambahkan pola arsitektur atau layer hanya untuk memenuhi suatu pola.
+- Ikuti struktur dan pendekatan arsitektur yang sudah diterapkan oleh project.
 
-## 16. PRIVASI DAN COMPLIANCE
-- Klasifikasikan data: publik, internal, sensitif.
-- Data pribadi hanya dikumpulkan jika perlu, dengan dasar yang jelas.
-- Retensi log dan analytics dibatasi sesuai kebijakan.
-- Analytics harus opt-in jika diwajibkan regulasi.
-- Jangan kirim data pribadi ke layanan pihak ketiga tanpa persetujuan.
+### 4.2 Pemisahan Layer
 
-## 17. PERFORMANCE BUDGET
-- Tetapkan batas ukuran build, waktu startup, dan penggunaan memori.
-- Hindari rebuild berlebihan (buildWhen, listenWhen, const).
-- Hindari operasi berat di main thread.
-- Ukur performa sebelum dan sesudah perubahan besar.
+Jika project menerapkan arsitektur berlapis, pisahkan tanggung jawab menjadi:
 
-## 18. CI/CD DAN QUALITY GATE
-- Build dan run hanya lewat pipeline, bukan lokal oleh AI.
-- Pipeline wajib: dart format, dart analyze, unit/widget/integration test, coverage gate.
-- Build otomatis untuk dev, staging, production.
-- Versioning mengikuti semantic versioning.
-- Changelog wajib untuk setiap rilis.
-- Rollback plan wajib ada untuk setiap rilis.
+- **Presentation:** Screen, page, widget, dan penghubung state dengan UI.
+- **Domain:** Entity, use case, serta kontrak repository.
+- **Data:** Implementasi repository, datasource, DTO, dan mapper.
 
-## 19. DOKUMENTASI DAN ADR
-- Setiap keputusan arsitektur dicatat di ADR.
-- API internal didokumentasikan.
-- README per modul menjelaskan tujuan dan cara pakai.
-- Dokumentasi diperbarui bersamaan dengan perubahan kode.
+Alur dependensi yang diutamakan:
 
-## 20. KOLABORASI DAN PROSES
-- Code review wajib sebelum merge.
-- Branch strategy: feature, develop, main.
-- Setiap modul punya owner yang bertanggung jawab.
-- Definition of Done: kode, test, dokumentasi, review, lulus pipeline.
-- Jangan tinggalkan TODO tanpa tiket.
+`UI → State Management → Use Case → Repository → Data Source`
 
-## 21. LARANGAN
-- Jangan pakai Stateful dalam kondisi apa pun.
-- Jangan pakai setState() dalam kondisi apa pun.
-- Jangan menaruh lifecycle logic di widget; pindahkan ke Provider/BLoC.
-- Jangan campur state Provider dan BLoC pada domain yang sama.
-- Jangan taruh logic UI dan BuildContext di Provider/BLoC.
-- Jangan buat instance Provider baru di dalam build().
-- Jangan akses datasource langsung dari UI atau state.
-- Jangan commit kode yang gagal analyze atau test.
-- Jangan jalankan project dari AI; build/run lewat pipeline.
-- Jangan simpan secret di repo.
-- Jangan log data sensitif.
-- Jangan Extract Widget otomatis; Extract Widget dilakukan manual oleh pemilik modul.
-- Jangan menyentuh kode yang sudah diubah manual tanpa konfirmasi.
-- Jangan tinggalkan TODO tanpa tiket.
-- Jangan menambah folder di luar struktur wajib tanpa persetujuan.
+Ketentuan:
 
-## 22. RINGKASAN KEPUTUSAN FINAL
-- Stateful dan setState() dilarang total.
-- Animasi pakai implisit dulu; jika butuh controller, taruh di Provider/BLoC dengan TickerProvider.
-- State hanya Provider (tugas) atau BLoC (enterprise).
-- Keamanan, testing, CI/CD, observability masuk aturan enterprise.
+- UI tidak boleh mengakses datasource secara langsung.
+- Domain harus bergantung pada abstraksi, bukan implementasi data.
+- Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
+- Hindari dependensi antar-layer yang tidak diperlukan.
 
-## 23. ATURAN PERUBAHAN VISUAL
-- Jika diminta merapikan codingan tanpa mengubah tampilan visual, dilarang mengubah hasil render UI.
-- Dilarang mengubah ukuran, warna, padding, margin, radius, font, ikon, posisi, dan urutan widget.
-- Dilarang mengganti jenis widget yang memengaruhi tampilan (misal Container ke SizedBox) kecuali hasil visual identik.
-- Dilarang mengubah teks, label, placeholder, dan nilai default yang terlihat user.
-- Dilarang mengubah struktur layout (Row, Column, Stack) jika memengaruhi posisi atau ukuran.
-- Perubahan hanya boleh pada hal yang tidak terlihat: penamaan, struktur file, import/export, pemisahan logic, format kode, dan penghapusan duplikasi.
-- Jika refactoring berpotensi mengubah visual, wajib berhenti dan minta konfirmasi.
-- Jika ada keraguan apakah perubahan memengaruhi visual, anggap memengaruhi visual dan jangan dilakukan.
-- Laporkan daftar perubahan dan pastikan tidak ada perubahan visual.
+## 5. State Management
 
-## 24. EFISIENSI DAN ANTI-HALUSINASI
-- AI dilarang berhalusinasi: jangan mengarang file, fungsi, class, package, API, path, atau konfigurasi yang tidak ada.
-- Jika informasi kurang (file, konteks, versi, struktur), AI wajib bertanya singkat atau menyatakan asumsi secara eksplisit — bukan menebak lalu menulis kode.
-- Jangan menulis ulang seluruh file jika perubahan hanya sebagian; tampilkan hanya bagian yang berubah (diff/patch) kecuali diminta sebaliknya.
-- Jangan menyalin ulang kode yang tidak berubah, jangan mengulang penjelasan, jangan memberi contoh berlebihan.
-- Jawaban harus langsung ke kebutuhan: tanpa preamble, tanpa ringkasan panjang, tanpa opsi yang tidak diminta.
-- Prioritaskan perubahan minimal yang menyelesaikan tugas; hindari refactoring di luar permintaan.
-- Jika ada beberapa pendekatan, pilih satu yang paling sederhana dan sebutkan alasannya dalam satu baris — bukan membandingkan semua opsi.
-- Berhenti dan minta konfirmasi jika: file target tidak ditemukan, konteks ambigu, atau perubahan berpotensi menyentuh kode yang diubah manual.
-- Hemat token: gunakan bahasa ringkas, hindari tabel/daftar panjang jika satu kalimat cukup, dan jangan mengulang isi aturan proyek di setiap jawaban.
-- Laporkan hasil secara singkat: file yang diubah, ringkasan perubahan, dan hal yang belum selesai — tanpa narasi tambahan.
+- Semua widget harus menggunakan `StatelessWidget`.
+- `StatefulWidget` dan `setState()` tidak boleh digunakan.
+- State dan lifecycle dikelola melalui Provider atau BLoC, bukan di dalam widget.
+- Widget bertugas membaca state dan menampilkan UI.
+- Satu domain state harus dikelola pada satu tempat.
+- Jangan menempatkan `BuildContext`, navigasi, SnackBar, atau dialog di dalam Provider/BLoC.
 
+### 5.1 Provider
 
+Gunakan bagian ini untuk project yang menggunakan Provider.
 
+- Gunakan Provider sebagai state management untuk project tugas.
+- Satu class Provider menangani satu domain state dan menggunakan `ChangeNotifier`.
+- Simpan state sebagai private dan sediakan getter untuk membacanya.
+- Perubahan state dilakukan melalui method yang jelas.
+- Panggil `notifyListeners()` hanya ketika nilai state benar-benar berubah.
+- Jangan memanggil `notifyListeners()` dari `build()` atau getter.
+- Pisahkan method publik untuk aksi utama dan method private untuk proses internal.
+- Operasi asynchronous harus menangani loading, success, dan error.
+- Gunakan `context.watch()` untuk membaca perubahan state.
+- Gunakan `context.read()` untuk menjalankan aksi, terutama melalui callback.
+- Daftarkan Provider pada cakupan yang tepat.
+- Jangan membuat instance Provider baru di dalam `build()`.
+- Jangan menyimpan data sensitif tanpa perlindungan yang sesuai.
 
+### 5.2 BLoC
 
+Gunakan bagian ini hanya untuk project yang memang menggunakan BLoC.
 
+- Gunakan `BlocBuilder` untuk membangun UI berdasarkan perubahan state.
+- Gunakan `BlocListener` untuk menangani efek satu kali, seperti navigasi, SnackBar, atau dialog.
+- Gunakan `BlocConsumer` apabila satu bagian UI membutuhkan builder dan listener sekaligus.
+- Gunakan `buildWhen` atau `listenWhen` apabila diperlukan untuk membatasi pemanggilan.
+- Jangan menjalankan aksi bisnis atau memanggil `add()` dari builder.
+- Jangan menyimpan `BuildContext` di dalam BLoC.
+- Sediakan state yang relevan, seperti loading, success, error, dan empty.
+- Pisahkan tanggung jawab antara pengelolaan state dan tampilan UI.
 
+## 6. UI dan Layout
 
+- Pertahankan konsistensi desain dan pola layout yang sudah digunakan project.
+- Gunakan `const` jika memungkinkan dan tepat.
+- Pastikan layout dapat menyesuaikan ukuran layar mobile maupun web apabila keduanya menjadi target project.
+- Sediakan tampilan loading, error, dan empty ketika kondisi tersebut mungkin terjadi.
+- Perhatikan aksesibilitas, termasuk semantics, kontras warna, dan ukuran area interaksi yang memadai.
+- Jangan mengganti widget atau mengubah struktur layout apabila hasil tampilannya berpotensi berubah tanpa izin pengguna.
+
+## 7. Aturan Perubahan Visual
+
+Jika pengguna meminta merapikan kode tanpa mengubah tampilan, AI wajib mempertahankan hasil render seperti sebelumnya.
+
+Ketentuan:
+
+- Jangan mengubah ukuran, warna, padding, margin, radius, font, ikon, posisi, maupun urutan elemen.
+- Jangan mengubah teks, label, placeholder, atau nilai default yang terlihat oleh pengguna.
+- Jangan mengubah struktur layout jika berpotensi memengaruhi ukuran atau posisi elemen.
+- Batasi perubahan pada hal yang tidak mengubah hasil render, seperti format kode, penamaan lokal, import, dan penghapusan duplikasi yang aman.
+- Jika suatu perubahan berpotensi memengaruhi tampilan, jelaskan risikonya dan minta konfirmasi terlebih dahulu.
+
+## 8. Animasi
+
+- Utamakan animasi implisit, seperti `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, dan `AnimatedCrossFade`.
+- Gunakan `AnimationController` hanya jika memang diperlukan.
+- Karena widget harus menggunakan `StatelessWidget`, pengelolaan controller dan lifecycle animasi harus ditempatkan pada pengelola state yang sesuai.
+- Pastikan controller dibersihkan dengan benar.
+- Hindari animasi yang menyebabkan rebuild berlebihan.
+- Evaluasi package animasi pihak ketiga sebelum menambahkannya, terutama dari sisi kebutuhan, pemeliharaan, dan keamanan.
+
+## 9. Dependency Injection dan Modularisasi
+
+Terapkan bagian ini apabila skala dan kebutuhan project memerlukannya.
+
+- Gunakan `get_it` sebagai service locator jika sudah menjadi pilihan project.
+- Daftarkan dependency pada satu tempat yang jelas.
+- Pisahkan fitur berdasarkan tanggung jawab dan batas modul yang masuk akal.
+- Komunikasi antar-modul sebaiknya menggunakan kontrak yang jelas.
+- Jangan membuat modul, interface, atau dependency injection tambahan tanpa kebutuhan nyata.
+
+## 10. Error Handling dan Resilience
+
+- Tangani error pada batas proses yang tepat.
+- Jangan membiarkan exception yang dapat ditangani bocor langsung ke UI.
+- Operasi asynchronous harus memetakan hasil ke state yang jelas.
+- Operasi jaringan harus menggunakan timeout yang sesuai.
+- Gunakan retry dengan backoff hanya untuk operasi yang aman diulang.
+- Terapkan caching atau offline fallback apabila kebutuhan produk memang memerlukannya.
+- Tampilkan pesan error yang aman dan mudah dipahami pengguna.
+- Jangan membocorkan detail internal sistem kepada pengguna.
+
+## 11. Testing
+
+Pengujian harus disesuaikan dengan risiko, fungsi, dan cakupan perubahan.
+
+### 11.1 Jenis Pengujian
+
+- **Unit Test:** Prioritaskan pengujian untuk logic penting, Provider/BLoC, use case, dan repository.
+- **Widget Test:** Gunakan untuk menguji komponen atau layar yang kritis.
+- **Integration Test:** Gunakan untuk menguji alur utama yang membutuhkan verifikasi antarbagian sistem.
+
+Ketentuan umum:
+
+- Buat test sesuai risiko dan fungsi yang diubah.
+- Test harus deterministik dan sebisa mungkin tidak bergantung pada jaringan atau waktu nyata.
+- Pembuatan atau perubahan file test oleh AI harus tetap mengikuti ruang lingkup permintaan pengguna dan aturan pemeriksaan perubahan manual.
+- Target coverage ditentukan berdasarkan kebutuhan project. Jangan menetapkan angka coverage sebagai kewajiban universal tanpa kesepakatan project.
+
+### 11.2 Persetujuan Eksekusi Test Automation
+
+**Setiap eksekusi Test Automation oleh AI wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna sebelum dijalankan.**
+
+Aturan yang wajib dipatuhi:
+
+1. Sebelum menjalankan test, AI harus menjelaskan jenis test yang akan dijalankan.
+2. AI harus menjelaskan cakupan pengujian, termasuk file, modul, fitur, atau bagian project yang akan diuji.
+3. AI harus menyebutkan perintah atau tindakan yang akan dieksekusi.
+4. Setelah memberikan penjelasan, AI wajib meminta persetujuan eksplisit dari pengguna.
+5. AI hanya boleh menjalankan test setelah menerima persetujuan yang jelas.
+6. Persetujuan hanya berlaku untuk jenis test dan cakupan yang telah dijelaskan.
+7. Perluasan cakupan atau eksekusi jenis test lainnya wajib meminta persetujuan baru.
+8. Persetujuan menjalankan Test Automation tidak mencakup izin untuk build, menjalankan aplikasi, deployment, mengubah konfigurasi, atau tindakan lainnya di luar cakupan yang disetujui.
+9. Jika pengguna belum memberikan persetujuan, AI tidak boleh mengeksekusi test.
+10. AI tetap boleh melakukan analisis kode dan menyiapkan rekomendasi atau langkah pengujian tanpa menjalankan test.
+11. Test pada dasarnya dijalankan oleh pemilik project atau melalui pipeline. AI hanya boleh memicu eksekusi jika telah memperoleh persetujuan eksplisit untuk tindakan tersebut.
+12. AI tidak boleh menyatakan test berhasil atau lulus jika test belum benar-benar dijalankan dan hasilnya belum tersedia.
+
+Ketentuan ini berlaku untuk seluruh jenis Test Automation, termasuk:
+
+- Unit Test.
+- Widget Test.
+- Integration Test.
+- Test Suite.
+- Perintah terminal yang menjalankan pengujian otomatis.
+- Tool atau mekanisme lain yang memicu eksekusi pengujian secara otomatis.
+
+## 12. Keamanan dan Privasi
+
+- Jangan menempatkan secret, API key, atau token secara langsung di source code maupun repository.
+- Simpan secret menggunakan secret manager atau mekanisme konfigurasi aman yang digunakan project.
+- Simpan token dan kredensial menggunakan secure storage, bukan penyimpanan biasa.
+- Gunakan HTTPS/TLS untuk komunikasi jaringan.
+- Validasi input pengguna dan data yang diterima dari API.
+- Terapkan hak akses minimum yang diperlukan.
+- Jangan mencatat token, password, atau data pribadi ke dalam log.
+- Kumpulkan dan kirim data pribadi hanya jika diperlukan serta sesuai kebijakan privasi.
+- Evaluasi dependency dari sisi keamanan dan pemeliharaan sebelum menambahkannya.
+
+## 13. Logging dan Observability
+
+Untuk kebutuhan debugging, staging, atau enterprise:
+
+- Log harus memiliki level dan konteks yang jelas.
+- Jangan memasukkan data sensitif ke dalam log.
+- Floating logger hanya boleh aktif pada debug/staging dan harus nonaktif di production.
+- Daftarkan floating logger satu kali pada cakupan aplikasi yang tepat.
+- Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai.
+- Logging bukan pengganti crash reporting.
+
+## 14. Performance
+
+- Hindari rebuild dan proses berat yang tidak diperlukan.
+- Pindahkan pekerjaan berat dari main thread apabila memang diperlukan.
+- Ukur performa sebelum dan sesudah optimasi yang signifikan.
+- Jangan melakukan optimasi spekulatif tanpa indikasi masalah.
+- Utamakan optimasi yang memberikan manfaat nyata terhadap performa aplikasi.
+
+## 15. CI/CD dan Release
+
+Penerapan bagian ini harus mengikuti pipeline dan proses rilis yang digunakan project.
+
+- Jalankan formatter, analyzer, dan test melalui pipeline jika tersedia dan sesuai dengan izin eksekusi.
+- Jangan mengklaim build atau pipeline berhasil tanpa hasil aktual.
+- Gunakan versioning dan changelog sesuai proses rilis project.
+- Siapkan strategi rollback untuk perubahan yang berisiko terhadap production.
+- Jangan menambahkan konfigurasi CI/CD baru tanpa kebutuhan atau persetujuan pengguna.
+
+## 16. Dokumentasi dan Kolaborasi
+
+- Perbarui dokumentasi yang terdampak oleh perubahan.
+- Catat keputusan arsitektur penting jika project menggunakan ADR (Architecture Decision Record).
+- Ikuti branch strategy dan proses code review yang berlaku.
+- Jangan meninggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
+- Jangan menambahkan folder di luar struktur project tanpa persetujuan pengguna.
+- Pertahankan konsistensi dengan standar dokumentasi yang sudah digunakan project.
+
+## 17. Larangan Utama
+
+AI wajib mematuhi seluruh larangan berikut:
+
+- Jangan menggunakan `StatefulWidget` atau `setState()`.
+- Jangan menempatkan lifecycle dan state aplikasi di dalam widget.
+- Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
+- Jangan menempatkan `BuildContext` atau logic UI di dalam Provider/BLoC.
+- Jangan mengakses datasource secara langsung dari UI.
+- Jangan membuat instance Provider di dalam `build()`.
+- Jangan mengarang struktur project, API, package, atau file yang tidak tersedia.
+- Jangan menjalankan project atau mengklaim verifikasi yang belum dilakukan.
+- Jangan menjalankan Test Automation tanpa konfirmasi dan persetujuan eksplisit pengguna.
+- Jangan mengubah atau menimpa pekerjaan manual yang belum dikonfirmasi.
+- Jangan mengubah tampilan apabila permintaan hanya merapikan kode.
+- Jangan melakukan refactoring di luar ruang lingkup permintaan.
+- Jangan menambahkan dependency, konfigurasi, folder, atau layer tanpa kebutuhan yang jelas.
+
+---
+
+**PRINSIP UTAMA**
+
+AI harus memahami project sebelum mengubah kode, mengikuti arsitektur yang sudah digunakan, menjaga perubahan tetap dalam ruang lingkup permintaan, mempertahankan pekerjaan manual, dan meminta persetujuan eksplisit sebelum menjalankan Test Automation.
+
+**Jika ragu, jangan menebak atau mengambil tindakan sendiri. Berhenti dan tanyakan kepada pengguna terlebih dahulu.**
