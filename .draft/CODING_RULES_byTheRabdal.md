@@ -268,3 +268,27 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Pertahankan pekerjaan manual.
 * Jaga setiap file source code agar idealnya tidak melebihi 300 baris.
 * Minta persetujuan eksplisit sebelum menjalankan Test Automation.
+
+19. Security Audit Skill
+
+19.1 Penggunaan Audit
+* Wajib jalankan audit keamanan sebelum rilis mayor: `security audit this codebase` (via Skills CLI).
+* Output wajib disimpan: `findings.json`, `REPORT.md`, `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md` di folder yang di-ignore VCS (mis. `~/security-audit-skill/<repo>/run-<N>`).
+* Audit berulang wajib dilakukan; setiap run menambah coverage. Catat versi run di changelog.
+
+19.2 Aturan Validasi Temuan
+* **Confirmed**: bukti sumber lengkap + hasil terbatas teramati. Harus divalidasi oleh agent independen (bukan pencari).
+* **Needs Validation**: fakta belum terpecahkan persis, tanpa severity. Jangan naikkan ke confirmed tanpa verifikasi independen.
+* **Rejected**: kandidat terbantahkan dengan bukti. Catat alasan penolakan.
+* Severity = likelihood × impact. Jangan beri severity tanpa bukti dampak nyata.
+* Gap defense-in-depth = hardening note, bukan vulnerability.
+
+19.3 Integrasi ke Workflow
+* Hasil audit wajib di-review manual sebelum merge ke branch rilis.
+* Temuan `confirmed` wajib diperbaiki sebelum deploy.
+* Temuan `needs_validation` wajib ditindaklanjuti (investigasi/mitigasi) dalam 1 sprint.
+* Jangan gunakan hasil audit sebagai pengganti code review biasa.
+
+19.4 Persetujuan Eksekusi
+* Setiap eksekusi audit otomatis wajib persetujuan eksplisit pengguna (sama aturan Test Automation bagian 11.2).
+* Jelaskan cakupan (file/modul/fitur), perintah yang dijalankan, dan artefak output sebelum minta izin.
