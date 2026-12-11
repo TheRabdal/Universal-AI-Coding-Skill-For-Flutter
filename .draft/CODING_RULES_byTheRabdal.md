@@ -1,6 +1,6 @@
-CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
+# CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 
-1. Tujuan dan Cakupan
+## 1. Tujuan dan Cakupan
 
 * Dokumen ini menjadi pedoman bagi AI saat membaca, menganalisis, membuat, atau mengubah kode dalam sebuah project.
 * Tentukan apakah project termasuk kategori tugas atau enterprise.
@@ -10,7 +10,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan mengarang file, class, fungsi, package, API, maupun konfigurasi yang tidak ditemukan dalam project.
 * Gunakan bahasa percakapan sesuai permintaan pengguna. Jika belum ditentukan, tanyakan apakah pengguna menginginkan bahasa Indonesia atau bahasa Inggris.
 
-2. Prinsip Penulisan Kode
+## 2. Prinsip Penulisan Kode
 
 * Tulis kode yang sederhana, jelas, konsisten, dan mudah dipelihara.
 * Utamakan keterbacaan daripada solusi yang terlalu kompleks.
@@ -20,7 +20,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Terapkan perubahan sekecil mungkin untuk menyelesaikan permintaan.
 * Jangan mengubah bagian yang tidak berkaitan dengan kebutuhan pengguna.
 
-2.1 Batas Panjang File Source Code
+### 2.1 Batas Panjang File Source Code
 
 * Usahakan setiap file source code maksimal 300 baris kode.
 * Jika file mendekati atau melebihi 300 baris, evaluasi pemisahan berdasarkan tanggung jawab, fitur, atau komponen.
@@ -32,7 +32,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jika file secara wajar membutuhkan lebih dari 300 baris, jelaskan alasannya dan minta konfirmasi sebelum melakukan pemecahan yang berdampak pada struktur project.
 * Maksimal 300 baris adalah target standar, bukan alasan untuk mengorbankan keterbacaan, struktur arsitektur, dan kualitas kode.
 
-3. Alur Kerja AI
+## 3. Alur Kerja AI
 
 * Baca dokumen aturan project ini sebelum mengubah kode.
 * Periksa struktur project dan file yang relevan.
@@ -44,7 +44,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Laporkan file yang diubah, inti perubahan, hasil verifikasi, serta hal yang belum diverifikasi.
 * flutter analyze dijalankan secara manual oleh pemilik project.
 
-3.1 Batasan Eksekusi AI
+### 3.1 Batasan Eksekusi AI
 
 * AI tidak boleh menjalankan project atau mengklaim bahwa build, run, maupun test berhasil jika belum benar-benar dijalankan.
 * Build, run aplikasi, dan test pada dasarnya dilakukan oleh pemilik project atau pipeline.
@@ -55,9 +55,9 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jika file target tidak ditemukan atau dampak perubahan tidak jelas, hentikan proses dan tanyakan kepada pengguna.
 * Aturan persetujuan Test Automation ada di bagian 11.2.
 
-4. Arsitektur Project
+## 4. Arsitektur Project
 
-4.1 Pemilihan Arsitektur
+### 4.1 Pemilihan Arsitektur
 
 * Pemilihan arsitektur harus menyesuaikan kategori, kebutuhan, dan kompleksitas project.
 * Project tugas: gunakan Provider untuk state management.
@@ -66,7 +66,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan menambahkan pola arsitektur atau layer hanya untuk memenuhi suatu pola.
 * Ikuti struktur dan pendekatan arsitektur yang sudah diterapkan project.
 
-4.2 Pemisahan Layer
+### 4.2 Pemisahan Layer
 
 * Berlaku jika project menerapkan arsitektur berlapis.
 * Presentation: screen, page, widget, dan penghubung state dengan UI.
@@ -78,7 +78,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
 * Hindari dependensi antar-layer yang tidak diperlukan.
 
-5. State Management
+## 5. State Management
 
 * Semua widget harus menggunakan StatelessWidget.
 * StatefulWidget dan setState() tidak boleh digunakan.
@@ -87,7 +87,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Satu domain state harus dikelola pada satu tempat.
 * Jangan menempatkan BuildContext, navigasi, SnackBar, atau dialog di dalam Provider/BLoC.
 
-5.1 Provider
+### 5.1 Provider
 
 * Gunakan bagian ini untuk project yang menggunakan Provider.
 * Satu class Provider menangani satu domain state dan menggunakan ChangeNotifier.
@@ -103,7 +103,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan membuat instance Provider baru di dalam build().
 * Jangan menyimpan data sensitif tanpa perlindungan yang sesuai.
 
-5.2 BLoC
+### 5.2 BLoC
 
 * Gunakan bagian ini hanya untuk project yang memang menggunakan BLoC.
 * Gunakan BlocBuilder untuk membangun UI berdasarkan perubahan state.
@@ -115,7 +115,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Sediakan state yang relevan, seperti loading, success, error, dan empty.
 * Pisahkan tanggung jawab antara pengelolaan state dan tampilan UI.
 
-6. UI dan Layout
+## 6. UI dan Layout
 
 * Pertahankan konsistensi desain dan pola layout yang sudah digunakan project.
 * Gunakan const jika memungkinkan dan tepat.
@@ -124,7 +124,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Perhatikan aksesibilitas: semantics, kontras warna, dan ukuran area interaksi yang memadai.
 * Jangan mengganti widget atau mengubah struktur layout apabila hasil tampilannya berpotensi berubah tanpa izin pengguna.
 
-7. Aturan Perubahan Visual
+## 7. Aturan Perubahan Visual
 
 * Jika pengguna meminta merapikan kode tanpa mengubah tampilan, hasil render harus dipertahankan seperti sebelumnya.
 * Jangan mengubah ukuran, warna, padding, margin, radius, font, ikon, posisi, maupun urutan elemen.
@@ -133,7 +133,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Batasi perubahan pada hal yang tidak mengubah hasil render, seperti format kode, penamaan lokal, import, dan penghapusan duplikasi yang aman.
 * Jika suatu perubahan berpotensi memengaruhi tampilan, jelaskan risikonya dan minta konfirmasi terlebih dahulu.
 
-8. Animasi
+## 8. Animasi
 
 * Utamakan animasi implisit, seperti AnimatedContainer, AnimatedOpacity, AnimatedSwitcher, dan AnimatedCrossFade.
 * Gunakan AnimationController hanya jika memang diperlukan.
@@ -142,7 +142,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Hindari animasi yang menyebabkan rebuild berlebihan.
 * Evaluasi package animasi pihak ketiga sebelum menambahkannya, terutama dari sisi kebutuhan, pemeliharaan, dan keamanan.
 
-9. Dependency Injection dan Modularisasi
+## 9. Dependency Injection dan Modularisasi
 
 * Terapkan bagian ini apabila skala dan kebutuhan project memerlukannya.
 * Gunakan get_it sebagai service locator jika sudah menjadi pilihan project.
@@ -151,7 +151,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Komunikasi antar-modul sebaiknya menggunakan kontrak yang jelas.
 * Jangan membuat modul, interface, atau dependency injection tambahan tanpa kebutuhan nyata.
 
-10. Error Handling dan Resilience
+## 10. Error Handling dan Resilience
 
 * Tangani error pada batas proses yang tepat.
 * Jangan membiarkan exception yang dapat ditangani bocor langsung ke UI.
@@ -162,11 +162,11 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Tampilkan pesan error yang aman dan mudah dipahami pengguna.
 * Jangan membocorkan detail internal sistem kepada pengguna.
 
-11. Testing
+## 11. Testing
 
 * Pengujian harus disesuaikan dengan risiko, fungsi, dan cakupan perubahan.
 
-11.1 Jenis Pengujian
+### 11.1 Jenis Pengujian
 
 * Unit Test: prioritaskan untuk logic penting, Provider/BLoC, use case, dan repository.
 * Widget Test: gunakan untuk menguji komponen atau layar yang kritis.
@@ -176,7 +176,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Pembuatan atau perubahan file test oleh AI tetap mengikuti ruang lingkup permintaan pengguna dan aturan pemeriksaan perubahan manual.
 * Target coverage ditentukan berdasarkan kebutuhan project. Jangan menetapkan angka coverage sebagai kewajiban universal tanpa kesepakatan project.
 
-11.2 Persetujuan Eksekusi Test Automation
+### 11.2 Persetujuan Eksekusi Test Automation
 
 * Setiap eksekusi Test Automation oleh AI wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna sebelum dijalankan.
 * Sebelum menjalankan test, jelaskan jenis test yang akan dijalankan.
@@ -193,7 +193,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * AI tidak boleh menyatakan test berhasil atau lulus jika test belum benar-benar dijalankan dan hasilnya belum tersedia.
 * Berlaku untuk Unit Test, Widget Test, Integration Test, Test Suite, perintah terminal yang menjalankan pengujian otomatis, dan tool atau mekanisme lain yang memicu eksekusi pengujian otomatis.
 
-12. Keamanan dan Privasi
+## 12. Keamanan dan Privasi
 
 * Jangan menempatkan secret, API key, atau token langsung di source code maupun repository.
 * Simpan secret menggunakan secret manager atau mekanisme konfigurasi aman yang digunakan project.
@@ -205,7 +205,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Kumpulkan dan kirim data pribadi hanya jika diperlukan serta sesuai kebijakan privasi.
 * Evaluasi dependency dari sisi keamanan dan pemeliharaan sebelum menambahkannya.
 
-13. Logging dan Observability
+## 13. Logging dan Observability
 
 * Berlaku untuk kebutuhan debugging, staging, atau enterprise.
 * Log harus memiliki level dan konteks yang jelas.
@@ -215,15 +215,58 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai.
 * Logging bukan pengganti crash reporting.
 
-14. Performance
+## 14. Performance
 
-* Hindari rebuild dan proses berat yang tidak diperlukan.
-* Pindahkan pekerjaan berat dari main thread apabila memang diperlukan.
-* Ukur performa sebelum dan sesudah optimasi yang signifikan.
-* Jangan melakukan optimasi spekulatif tanpa indikasi masalah.
-* Utamakan optimasi yang memberikan manfaat nyata terhadap performa aplikasi.
+### 14.1 Prinsip
 
-15. CI/CD dan Release
+* Aturan 14.2 sampai 14.6 adalah kebiasaan dasar saat menulis kode baru atau mengubah kode yang diminta.
+* Optimasi di luar itu hanya dilakukan jika ada masalah yang terukur.
+* Jangan merefactor kode lain demi performa tanpa persetujuan pengguna.
+* Perubahan performa yang berpotensi mengubah tampilan mengikuti bagian 7.
+
+### 14.2 Rebuild
+
+* Gunakan context.select(), Selector, atau BlocSelector jika widget hanya membutuhkan sebagian state.
+* Letakkan context.watch(), Consumer, atau BlocBuilder sedekat mungkin dengan widget yang berubah.
+* Gunakan parameter child pada Consumer, Selector, dan AnimatedBuilder untuk bagian yang tidak berubah.
+* Pecah UI menjadi class widget, bukan method yang mengembalikan widget.
+* Gunakan const jika memungkinkan.
+
+### 14.3 Method build()
+
+* Jangan melakukan parsing, sorting, filtering data besar, atau I/O di build().
+* Jangan membuat Future, Stream, atau controller di build().
+* Hitung data turunan di Provider/BLoC saat data sumber berubah.
+
+### 14.4 List dan Gambar
+
+* Gunakan ListView.builder, GridView.builder, atau Sliver untuk list panjang atau dinamis.
+* Gunakan itemExtent atau prototypeItem jika tinggi item seragam.
+* Hindari shrinkWrap: true dan IntrinsicHeight/IntrinsicWidth pada list panjang.
+* Gunakan pagination untuk data besar dari API.
+* Sesuaikan ukuran decode gambar dengan ukuran tampil melalui cacheWidth atau cacheHeight.
+
+### 14.5 Rendering dan Animasi
+
+* Untuk animasi opacity, gunakan AnimatedOpacity atau FadeTransition, bukan mengubah Opacity per frame.
+* Batasi clipping, shadow, blur, dan efek yang memicu saveLayer, terutama di dalam list.
+* Gunakan RepaintBoundary hanya jika DevTools menunjukkan repaint berlebihan.
+
+### 14.6 Async dan Resource
+
+* Pindahkan komputasi berat ke compute() atau Isolate.run(). Di web, compute() tetap berjalan di main thread dan Isolate.run() tidak didukung.
+* Gunakan debounce untuk pencarian dan input yang memicu request.
+* Bersihkan controller, subscription, dan timer melalui dispose() atau close().
+* Inisialisasi hanya kebutuhan penting sebelum frame pertama.
+
+### 14.7 Pengukuran
+
+* Ukur di profile mode pada perangkat fisik menggunakan Flutter DevTools, bukan debug mode.
+* Target waktu per frame sekitar 16 ms (60 Hz) atau 8 ms (120 Hz).
+* Bandingkan hasil sebelum dan sesudah optimasi.
+* Pengukuran dilakukan pemilik project. AI tidak boleh mengklaim performa membaik tanpa hasil aktual.
+
+## 15. CI/CD dan Release
 
 * Penerapan bagian ini harus mengikuti pipeline dan proses rilis yang digunakan project.
 * Jalankan formatter, analyzer, dan test melalui pipeline jika tersedia dan sesuai dengan izin eksekusi.
@@ -232,7 +275,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Siapkan strategi rollback untuk perubahan yang berisiko terhadap production.
 * Jangan menambahkan konfigurasi CI/CD baru tanpa kebutuhan atau persetujuan pengguna.
 
-16. Dokumentasi dan Kolaborasi
+## 16. Dokumentasi dan Kolaborasi
 
 * Perbarui dokumentasi yang terdampak oleh perubahan.
 * Catat keputusan arsitektur penting jika project menggunakan ADR (Architecture Decision Record).
@@ -241,7 +284,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan menambahkan folder di luar struktur project tanpa persetujuan pengguna.
 * Pertahankan konsistensi dengan standar dokumentasi yang sudah digunakan project.
 
-17. Larangan Utama
+## 17. Larangan Utama
 
 * Jangan menggunakan StatefulWidget atau setState().
 * Jangan menempatkan lifecycle dan state aplikasi di dalam widget.
@@ -260,7 +303,7 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jangan memaksakan pemecahan file hanya demi memenuhi batas 300 baris.
 * Jangan mengabaikan keterbacaan dan pemisahan tanggung jawab dalam penulisan kode.
 
-18. Prinsip Utama
+## 18. Prinsip Utama
 
 * Pahami project sebelum mengubah kode.
 * Ikuti arsitektur yang sudah digunakan.
@@ -269,26 +312,30 @@ CODING RULES FLUTTER (WAJIB DIBACA PERTAMA)
 * Jaga setiap file source code agar idealnya tidak melebihi 300 baris.
 * Minta persetujuan eksplisit sebelum menjalankan Test Automation.
 
-19. Security Audit Skill
+## 19. Security Audit Skill
 
-19.1 Penggunaan Audit
+### 19.1 Penggunaan Audit
+
 * Wajib jalankan audit keamanan sebelum rilis mayor: `security audit this codebase` (via Skills CLI).
 * Output wajib disimpan: `findings.json`, `REPORT.md`, `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md` di folder yang di-ignore VCS (mis. `~/security-audit-skill/<repo>/run-<N>`).
 * Audit berulang wajib dilakukan; setiap run menambah coverage. Catat versi run di changelog.
 
-19.2 Aturan Validasi Temuan
+### 19.2 Aturan Validasi Temuan
+
 * **Confirmed**: bukti sumber lengkap + hasil terbatas teramati. Harus divalidasi oleh agent independen (bukan pencari).
 * **Needs Validation**: fakta belum terpecahkan persis, tanpa severity. Jangan naikkan ke confirmed tanpa verifikasi independen.
 * **Rejected**: kandidat terbantahkan dengan bukti. Catat alasan penolakan.
 * Severity = likelihood × impact. Jangan beri severity tanpa bukti dampak nyata.
 * Gap defense-in-depth = hardening note, bukan vulnerability.
 
-19.3 Integrasi ke Workflow
+### 19.3 Integrasi ke Workflow
+
 * Hasil audit wajib di-review manual sebelum merge ke branch rilis.
 * Temuan `confirmed` wajib diperbaiki sebelum deploy.
 * Temuan `needs_validation` wajib ditindaklanjuti (investigasi/mitigasi) dalam 1 sprint.
 * Jangan gunakan hasil audit sebagai pengganti code review biasa.
 
-19.4 Persetujuan Eksekusi
+### 19.4 Persetujuan Eksekusi
+
 * Setiap eksekusi audit otomatis wajib persetujuan eksplisit pengguna (sama aturan Test Automation bagian 11.2).
 * Jelaskan cakupan (file/modul/fitur), perintah yang dijalankan, dan artefak output sebelum minta izin.
