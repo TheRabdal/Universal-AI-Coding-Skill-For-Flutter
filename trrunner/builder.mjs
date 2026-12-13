@@ -11,7 +11,9 @@ const PACKAGE_DATA_ROOT = path.join(CLI_DIR, 'resources');
 export const CONTENT_ROOT = existsSync(path.join(REPO_ROOT, '.draft', 'CODING_RULES_byTheRabdal.md'))
   ? REPO_ROOT
   : PACKAGE_DATA_ROOT;
-const DRAFT_ROOT = CONTENT_ROOT === REPO_ROOT ? '.draft' : 'draft';
+export const DRAFT_ROOT = CONTENT_ROOT === REPO_ROOT
+  ? '.draft'
+  : 'draft';
 
 export function loadVersion() {
   const packageJson = JSON.parse(readFileSync(path.join(CLI_DIR, 'package.json'), 'utf-8'));

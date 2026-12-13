@@ -25,7 +25,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 <div align="center">
 
-[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
+[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [🔌 MCP](#-integrasi-mcp) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
 
 </div>
 
@@ -36,15 +36,22 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 - [✨ Fitur Utama](#-fitur-utama)
 - [💡 Kenapa Proyek Ini Dibuat?](#-kenapa-proyek-ini-dibuat)
 - [⚡ Mulai Cepat](#-mulai-cepat)
-  - [1. Prasyarat](#1-prasyarat)
-  - [2. Instalasi](#2-instalasi)
+  - [0. Prasyarat](#0-prasyarat)
+  - [1. Pasang CLI](#1-pasang-cli)
+  - [2. Masuk ke Project Flutter](#2-masuk-ke-project-flutter)
   - [3. Jalankan Wizard](#3-jalankan-wizard)
-  - [4. Alur Wizard](#4-alur-wizard)
-  - [5. Hasil Instalasi](#5-hasil-instalasi)
+  - [4. Pilih Aksi](#4-pilih-aksi)
+  - [5. Pilih Bahasa](#5-pilih-bahasa)
+  - [6. Pilih Cakupan](#6-pilih-cakupan)
+  - [7. Pilih Platform AI](#7-pilih-platform-ai)
+  - [8. Tunggu & Verifikasi](#8-tunggu--verifikasi)
+  - [9. Setelah Instalasi](#9-setelah-instalasi)
+  - [10. Update atau Hapus](#10-update-atau-hapus)
 - [🧭 Perintah CLI](#-perintah-cli)
 - [📦 Cakupan Instalasi](#-cakupan-instalasi)
 - [📁 File yang Dihasilkan](#-file-yang-dihasilkan)
 - [🔄 Bagaimana Cara Kerjanya?](#-bagaimana-cara-kerjanya)
+- [🔌 Integrasi MCP](#-integrasi-mcp)
 - [🏛️ Pilar Standar Utama](#-pilar-standar-utama)
   - [1. Standar Wajib Flutter & Dart](#1-standar-wajib-flutter--dart)
   - [2. Alur Arsitektur Berlapis](#2-alur-arsitektur-berlapis)
@@ -70,6 +77,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 | 🔐 | **Security Audit** | Zero hardcoded secrets, secure storage, HTTPS, dan panduan pengerasan rilis. |
 | 🛑 | **Strict Execution** | AI tidak menjalankan project, `flutter analyze`, build, atau operasi Git tanpa persetujuan eksplisit. |
 | 🎯 | **Wizard interaktif** | Pilih aksi, bahasa, cakupan, dan platform AI lewat navigasi keyboard yang rapi. |
+| 🔌 | **MCP server** | Agent dapat membaca aturan dan membangun bundel `.trrunner` lewat protokol MCP (read-only). |
 | 🪶 | **Zero dependency** | CLI berjalan murni dengan Node.js bawaan — tanpa paket tambahan. |
 
 ---
@@ -89,7 +97,30 @@ Seringkali AI menghasilkan kode Flutter yang:
 
 ## ⚡ Mulai Cepat
 
-### 1. Prasyarat
+Panduan di bawah berjalan dari nol sampai aturan aktif di project Flutter Anda. Nomor langkah adalah urutan panduan, bukan nomor menu di wizard.
+
+> **TL;DR — 30 detik**
+>
+> ```bash
+> npm install -g trrunner
+> cd /path/ke/project-flutter
+> trrunner
+> ```
+>
+> Pilih `Install → Bahasa → Cakupan → Platform AI`, lalu tekan `Enter`.
+
+```mermaid
+flowchart LR
+    A[Pasang CLI] --> B[Masuk root project]
+    B --> C[Jalankan trrunner]
+    C --> D[Aksi]
+    D --> E[Bahasa]
+    E --> F[Cakupan]
+    F --> G[Platform AI]
+    G --> H[Verifikasi file]
+```
+
+### 0. Prasyarat
 
 | Kebutuhan | Versi / Catatan |
 |:---|:---|
@@ -97,61 +128,101 @@ Seringkali AI menghasilkan kode Flutter yang:
 | **Project Flutter** | Direkomendasikan; aturan berfokus pada Flutter & Dart |
 | **Terminal** | Mendukung tombol panah (`↑`/`↓`) dan raw mode |
 
-Cek versi Node:
-
 ```bash
 node --version
 ```
 
-### 2. Instalasi
+Pastikan hasilnya `v20.12.0` atau lebih baru.
 
-Pasang CLI secara global:
+### 1. Pasang CLI
+
+Pilih salah satu cara:
+
+| Cara | Perintah | Kapan dipakai |
+|:---|:---|:---|
+| **Global** (disarankan) | `npm install -g trrunner` | Ingin memakai `trrunner` di semua project |
+| **Sekali pakai** | `npx trrunner` | Tidak ingin instalasi permanen |
+| **Dari source** | `node trrunner/index.mjs` | Kontributor repo ini |
+| **Script repo** | `npm start` dari folder `trrunner/` | Menjalankan wizard lewat npm |
+
+> 💡 Semua cara menjalankan wizard yang sama. Untuk pemakaian sehari-hari, pilih **Global**.
+
+### 2. Masuk ke Project Flutter
+
+Wizard harus dijalankan dari **root project** (folder yang berisi `pubspec.yaml`), bukan dari folder `lib/`.
 
 ```bash
-npm install -g trrunner
+cd /path/ke/project-flutter-anda
+ls pubspec.yaml
 ```
 
-Tanpa instalasi global, jalankan langsung:
+Di Windows PowerShell:
 
-```bash
-npx trrunner
+```powershell
+cd C:\Projects\my_app
+Test-Path pubspec.yaml
 ```
 
-Dari source repo ini:
-
-```bash
-node trrunner/index.mjs
-```
+> ⚠️ Jangan jalankan dari root repo TRrunner. Wizard menolak cakupan **Project** di lokasi itu.
 
 ### 3. Jalankan Wizard
-
-Masuk ke **root project Flutter** Anda, lalu jalankan:
 
 ```bash
 trrunner
 ```
 
-> 💡 **Penting:** jalankan dari root project target (folder yang berisi `pubspec.yaml`), bukan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
-
-### 4. Alur Wizard
-
-Wizard berjalan berurutan dengan navigasi keyboard:
+Tampilan awal yang muncul (kurang lebih):
 
 ```text
-Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
+  ╭──────────────────────────────────────────────────────────╮
+  │  TRrunner v1.5.3                                         │
+  │  Universal AI Coding Skill for Flutter                   │
+  │  Clean code • Anti-slop • Security • Strict execution    │
+  ╰──────────────────────────────────────────────────────────╯
 ```
 
-| Langkah | Yang Ditanyakan | Pilihan |
-|:---:|:---|:---|
-| **1. Aksi** | Install atau Remove | `Install` / `Remove` |
-| **2. Bahasa** | Bahasa CLI & bahasa AI | Indonesia / English / Lainnya (bahasa kustom) |
-| **3. Cakupan** | Lokasi pemasangan | Project lokal (folder saat ini) / Global (`~`) |
-| **4. Platform AI** | Adapter yang dipasang | Multi-select checkbox (boleh lebih dari satu) |
-| **5. Selesai** | Ringkasan | Daftar file yang dibuat |
+### 4. Pilih Aksi
 
-> ℹ️ Langkah **Platform AI** hanya muncul pada alur **Install**. Pada alur **Remove**, wizard langsung mendeteksi file yang terpasang untuk dipilih dan dihapus.
+| Pilihan | Fungsi |
+|:---|:---|
+| **Install** | Memasang aturan baru atau memperbarui yang sudah ada. |
+| **Remove** | Menghapus aturan/adapter yang sudah terpasang. |
 
-**Kontrol keyboard:**
+Gunakan `↑`/`↓` lalu `Enter`, atau tekan `1`/`2`.
+
+### 5. Pilih Bahasa
+
+| Pilihan | Bahasa CLI | Bahasa aturan |
+|:---|:---|:---|
+| **Bahasa Indonesia** | Indonesia | Indonesia |
+| **English** | English | English |
+| **Lainnya / Other** | English | Bahasa kustom yang Anda ketik |
+
+Pilihan **Lainnya** meminta nama bahasa AI (mis. `Japanese`). Kosongkan untuk memakai English.
+
+### 6. Pilih Cakupan
+
+| Cakupan | Lokasi | Cocok untuk |
+|:---|:---|:---|
+| **Project Lokal** | Folder saat ini | Satu repository / tugas |
+| **Global** | Home directory (`~`) | Semua project di komputer |
+
+> 💡 Untuk kerja tim, pilih **Project Lokal** lalu commit `.trrunner` agar standar ikut tersimpan di repository.
+
+### 7. Pilih Platform AI
+
+Centang satu atau lebih adapter. `.trrunner` **selalu dibuat** meskipun tidak ada adapter yang dipilih.
+
+```text
+◆ Pilih platform AI (file .trrunner selalu dibuat)
+  › [✓] Cursor (.cursorrules)
+    [✓] Claude (CLAUDE.md & .claude/skills/)
+    [ ] GitHub Copilot & VS Code (.github/copilot-instructions.md)
+  ℹ Aturan otomatis untuk Cursor AI IDE
+  └ 2 platform dipilih • ↑/↓: pindah • Space: pilih • A: semua • Enter: konfirmasi • Esc: batal
+```
+
+**Kontrol keyboard (berlaku di semua menu):**
 
 | Tombol | Fungsi |
 |:---:|:---|
@@ -159,14 +230,14 @@ Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
 | `1`–`9` | Lompat cepat ke item (radio) |
 | `Space` | Pilih / lepas item (checkbox) |
 | `A` | Pilih semua / lepas semua (checkbox) |
-| `Enter` | Konfirmasi |
+| `Enter` | Konfirmasi / lanjut |
 | `Esc` / `Ctrl+C` | Batalkan |
 
-> ℹ️ File `.trrunner` **selalu dibuat**. Adapter platform bersifat opsional dan hanya menambahkan file konfigurasi AI tambahan. Jika tidak ada adapter yang dicentang, wizard tetap memasang `.trrunner`.
+Daftar file per platform ada di [File yang Dihasilkan](#-file-yang-dihasilkan).
 
-### 5. Hasil Instalasi
+### 8. Tunggu & Verifikasi
 
-Setelah selesai, wizard menampilkan daftar file yang dibuat, misalnya:
+Wizard menampilkan 7 tahap loading, lalu ringkasan file:
 
 ```text
 ✔ Selesai
@@ -179,11 +250,45 @@ File yang dibuat:
   → /path/ke/project-anda/.cursorrules
 ```
 
-Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan mendeteksi dan tunduk pada aturan tersebut.**
+Verifikasi dari terminal:
 
-**Memperbarui aturan:** jalankan `trrunner` (atau `trrunner install`) lagi — file akan ditimpa dengan versi terbaru.
+```bash
+ls -a
+```
 
-**Menghapus aturan:** jalankan `trrunner uninstall` (lihat [Perintah CLI](#-perintah-cli)).
+Di Windows PowerShell:
+
+```powershell
+Get-ChildItem -Force
+```
+
+Minimal harus ada `.trrunner`. File adapter mengikuti platform yang Anda centang.
+
+### 9. Setelah Instalasi
+
+1. **Mulai sesi/chat baru** di agent AI agar file aturan dibaca ulang.
+2. **Commit** `.trrunner` dan adapter pilihan bila digunakan untuk tim.
+3. **Opsional:** hubungkan agent lewat [MCP](#-integrasi-mcp) untuk membaca aturan secara dinamis.
+
+> ⚠️ Menjalankan wizard lagi akan **menimpa** `.trrunner` dan adapter yang dipilih. Simpan perubahan manual di tempat lain bila perlu.
+
+### 10. Update atau Hapus
+
+**Update** — jalankan wizard lagi dan pilih `Install`:
+
+```bash
+trrunner install
+```
+
+**Hapus** — jalankan:
+
+```bash
+trrunner uninstall
+```
+
+Alur hapus: pilih cakupan → wizard mendeteksi file terpasang → centang yang ingin dihapus → konfirmasi. Konfirmasi default adalah **No**, jadi file tidak terhapus tanpa persetujuan.
+
+Perintah alternatif dan opsinya ada di [Perintah CLI](#-perintah-cli).
 
 ---
 
@@ -280,6 +385,52 @@ flowchart TD
 1. **Aturan master pengguna (`.draft/CODING_RULES_byTheRabdal.md`)** — sumber utama dan otoritatif.
 2. **Aturan pendukung (`SKILL.md`)**
 3. **Semua referensi teknis (`references/`)**
+
+---
+
+## 🔌 Integrasi MCP
+
+TRrunner menyediakan **MCP server mode stdio** yang bersifat **read-only**. Agent dapat membaca aturan master, membangun bundel `.trrunner`, dan memeriksa adapter tanpa menulis file ke project.
+
+Konfigurasi siap pakai tersedia di [`TRrunner.json`](TRrunner.json):
+
+```json
+{
+  "mcpServers": {
+    "trrunner": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "trrunner/mcp-server.mjs"
+      ]
+    }
+  }
+}
+```
+
+Salin blok `mcpServers` ke konfigurasi MCP agent Anda (mis. `.mcp.json` untuk Claude Code atau `.cursor/mcp.json` untuk Cursor). Pastikan path `args` mengarah ke `trrunner/mcp-server.mjs`; jika agent dijalankan dari folder lain, gunakan path absolut.
+
+Jalankan server secara manual:
+
+```bash
+node trrunner/mcp-server.mjs
+```
+
+Atau lewat script npm dari folder `trrunner/`:
+
+```bash
+npm run mcp
+```
+
+| Tool | Fungsi |
+|:---|:---|
+| `trrunner_info` | Versi, lokasi sumber aturan, dan jumlah adapter. |
+| `trrunner_get_rules` | Isi aturan master `.draft/CODING_RULES_byTheRabdal.md`. |
+| `trrunner_build_bundle` | Membangun isi `.trrunner` (`lang`, `scope`, `aiLangName`) tanpa menulis file. |
+| `trrunner_list_adapters` | Daftar adapter dan file tujuan (`scope`, `projectRoot`). |
+| `trrunner_detect_installed` | Deteksi file yang sudah terpasang (`scope`, `projectRoot`). |
+
+> 🛡️ Semua tool MCP bersifat **read-only**: tidak ada tool yang menulis, menghapus, atau menjalankan project. Pemasangan tetap dilakukan manual lewat wizard `trrunner`.
 
 ---
 
@@ -604,6 +755,7 @@ Universal-AI-Coding-Skill/
 ├── .draft/
 │   └── CODING_RULES_byTheRabdal.md  # Aturan master; sumber utama semua aturan
 ├── SKILL.md                         # Aturan pendukung Universal AI Coding
+├── TRrunner.json                    # Konfigurasi MCP siap pakai (mcpServers)
 ├── references/                      # Modul referensi teknis spesifik
 │   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
 │   ├── architecture.md              # Clean Architecture (Presentation, Domain, Data)
@@ -620,6 +772,8 @@ Universal-AI-Coding-Skill/
 │   ├── installer.mjs                # Proses install & uninstall
 │   ├── ui.mjs                       # Komponen tampilan terminal
 │   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
+│   ├── mcp-server.mjs               # Server MCP mode stdio
+│   ├── mcp-tools.mjs                # Definisi tool MCP (read-only)
 │   ├── package.json                 # Metadata npm & sumber versi
 │   └── prepare-package.mjs          # Menyiapkan sumber aturan saat npm pack
 └── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)

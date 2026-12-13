@@ -4,7 +4,8 @@
   "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
-    "trrunner": "index.mjs"
+    "trrunner": "index.mjs",
+    "trrunner-mcp": "mcp-server.mjs"
   },
   "engines": {
     "node": ">=20.12.0"
@@ -16,10 +17,14 @@
     "builder.mjs",
     "adapters.mjs",
     "installer.mjs",
+    "mcp-server.mjs",
+    "mcp-tools.mjs",
     "prepare-package.mjs",
     "resources"
   ],
   "scripts": {
+    "start": "node index.mjs",
+    "mcp": "node mcp-server.mjs",
     "test": "node index.mjs --help",
     "prepack": "node prepare-package.mjs",
     "postpack": "node prepare-package.mjs --clean"
