@@ -1,6 +1,6 @@
 {
   "name": "trrunner",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
@@ -33,7 +33,7 @@
     "dart",
     "trrunner"
   ],
-    "repository": {
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git",
     "directory": "trrunner"

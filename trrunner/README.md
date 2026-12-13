@@ -18,6 +18,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](trrunner/package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
+[![Support Me](https://img.shields.io/badge/Support%20Me-Tiptap-FF5E5B?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://tiptap.gg/therabdal)
 
 </div>
 
@@ -25,7 +26,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 <div align="center">
 
-[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
+[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting) · [☕ Dukung Saya](#-dukung-saya)
 
 </div>
 
@@ -55,6 +56,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 - [📂 Struktur Proyek](#-struktur-proyek)
 - [🤖 Dukungan Agen & Ekosistem AI](#-dukungan-agen--ekosistem-ai)
 - [❓ FAQ & Troubleshooting](#-faq--troubleshooting)
+- [☕ Dukung Saya](#-dukung-saya)
 - [📄 Lisensi](#-lisensi)
 
 ---
@@ -705,6 +707,18 @@ Jalankan `trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihap
 
 CLI memakai fitur Node.js modern (ESM, `fs.cp`, dan API terminal) yang stabil pada versi tersebut. Tidak ada dependency npm tambahan.
 </details>
+
+---
+
+## ☕ Dukung Saya
+
+Jika **TRrunner** membantu pekerjaan Anda, dukung pengembangannya melalui Tiptap. Setiap dukungan sangat berarti untuk menjaga proyek ini terus diperbarui. 🙏
+
+<p align="center">
+  <a href="https://tiptap.gg/therabdal">
+    <img src="https://img.shields.io/badge/☕%20Dukung%20TheRabdal-tiptap.gg%2Ftherabdal-FF5E5B?style=for-the-badge" alt="Dukung TheRabdal di Tiptap" />
+  </a>
+</p>
 
 ---
 
