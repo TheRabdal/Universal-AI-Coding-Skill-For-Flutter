@@ -13,9 +13,9 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](trrunner/package.json)
-[![TRrunner](https://img.shields.io/badge/TRrunner-v1.5.3-blue.svg?style=for-the-badge)](trrunner/package.json)
-[![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](trrunner/package.json)
+[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
+[![TRrunner](https://img.shields.io/badge/TRrunner-v1.5.3-blue.svg?style=for-the-badge)](package.json)
+[![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
 
@@ -25,19 +25,45 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 <div align="center">
 
-[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [🔌 MCP](#-integrasi-mcp) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
+[✨ Fitur](#-fitur-utama) · [🎯 Dua Cara](#-dua-cara-menghubungkan) · [🔌 MCP](#-integrasi-mcp) · [🧭 CLI](#-mulai-cepat) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
 
 </div>
 
 ---
 
+## 🎯 Dua Cara Menghubungkan
+
+TRrunner bisa dipakai lewat **MCP** (agent membaca aturan secara langsung) atau **CLI** (aturan ditulis ke project). Keduanya memakai sumber aturan yang sama, jadi pilih yang paling cocok.
+
+| | 🔌 MCP | 🧭 CLI |
+|:---:|:---|:---|
+| **Dijalankan oleh** | Agent AI | Anda di terminal |
+| **Satu baris** | `npx -y trrunner mcp` | `npx trrunner` |
+| **Hasil** | Aturan dibaca lewat tool, tanpa menulis file | `.trrunner` + adapter ditulis ke project |
+| **Cocok untuk** | Cursor, Claude, OpenCode, agent MCP lainnya | Setup sekali, kerja tim, atau mesin tanpa MCP |
+| **Panduan** | [Integrasi MCP](#-integrasi-mcp) | [Mulai Cepat](#-mulai-cepat) |
+
+```mermaid
+flowchart LR
+    A[TRrunner] --> B{Mode}
+    B -->|MCP| C[Agent memanggil tool]
+    B -->|CLI| D[.trrunner di project]
+    C --> E[Aturan selalu terbaru]
+    D --> F[Dibaca otomatis oleh agent]
+```
+
+> 💡 **MCP** untuk aturan yang selalu segar tanpa generate file. **CLI** untuk aturan yang ikut ter-commit dan tetap bekerja tanpa konfigurasi MCP.
+
+---
+
 ## 📖 Daftar Isi
 
+- [🎯 Dua Cara Menghubungkan](#-dua-cara-menghubungkan)
 - [✨ Fitur Utama](#-fitur-utama)
 - [💡 Kenapa Proyek Ini Dibuat?](#-kenapa-proyek-ini-dibuat)
 - [⚡ Mulai Cepat](#-mulai-cepat)
   - [0. Prasyarat](#0-prasyarat)
-  - [1. Pasang CLI](#1-pasang-cli)
+  - [1. Tanpa Instalasi](#1-tanpa-instalasi)
   - [2. Masuk ke Project Flutter](#2-masuk-ke-project-flutter)
   - [3. Jalankan Wizard](#3-jalankan-wizard)
   - [4. Pilih Aksi](#4-pilih-aksi)
@@ -97,21 +123,20 @@ Seringkali AI menghasilkan kode Flutter yang:
 
 ## ⚡ Mulai Cepat
 
-Panduan di bawah berjalan dari nol sampai aturan aktif di project Flutter Anda. Nomor langkah adalah urutan panduan, bukan nomor menu di wizard.
+Jalur ini memakai **CLI**: aturan ditulis ke project Anda sebagai `.trrunner` dan adapter. Ingin agent membaca aturan lewat MCP? Lompat ke [Integrasi MCP](#-integrasi-mcp).
 
 > **TL;DR — 30 detik**
 >
 > ```bash
-> npm install -g trrunner
 > cd /path/ke/project-flutter
-> trrunner
+> npx trrunner
 > ```
 >
 > Pilih `Install → Bahasa → Cakupan → Platform AI`, lalu tekan `Enter`.
 
 ```mermaid
 flowchart LR
-    A[Pasang CLI] --> B[Masuk root project]
+    A[npx trrunner] --> B[Masuk root project]
     B --> C[Jalankan trrunner]
     C --> D[Aksi]
     D --> E[Bahasa]
@@ -134,18 +159,21 @@ node --version
 
 Pastikan hasilnya `v20.12.0` atau lebih baru.
 
-### 1. Pasang CLI
+### 1. Tanpa Instalasi
 
-Pilih salah satu cara:
+Tidak perlu `npm install`. Cukup jalankan:
 
-| Cara | Perintah | Kapan dipakai |
-|:---|:---|:---|
-| **Global** (disarankan) | `npm install -g trrunner` | Ingin memakai `trrunner` di semua project |
-| **Sekali pakai** | `npx trrunner` | Tidak ingin instalasi permanen |
-| **Dari source** | `node trrunner/index.mjs` | Kontributor repo ini |
-| **Script repo** | `npm start` dari folder `trrunner/` | Menjalankan wizard lewat npm |
+```bash
+npx trrunner
+```
 
-> 💡 Semua cara menjalankan wizard yang sama. Untuk pemakaian sehari-hari, pilih **Global**.
+Pertama kali, `npx` menanyakan konfirmasi unduh. Tambahkan `-y` untuk melewatinya:
+
+```bash
+npx -y trrunner
+```
+
+> 💡 `npx` mengunduh versi terbaru dari npm lalu menjalankannya langsung. Tidak ada paket yang tertinggal di komputer Anda.
 
 ### 2. Masuk ke Project Flutter
 
@@ -168,7 +196,7 @@ Test-Path pubspec.yaml
 ### 3. Jalankan Wizard
 
 ```bash
-trrunner
+npx trrunner
 ```
 
 Tampilan awal yang muncul (kurang lebih):
@@ -277,13 +305,13 @@ Minimal harus ada `.trrunner`. File adapter mengikuti platform yang Anda centang
 **Update** — jalankan wizard lagi dan pilih `Install`:
 
 ```bash
-trrunner install
+npx trrunner install
 ```
 
 **Hapus** — jalankan:
 
 ```bash
-trrunner uninstall
+npx trrunner uninstall
 ```
 
 Alur hapus: pilih cakupan → wizard mendeteksi file terpasang → centang yang ingin dihapus → konfirmasi. Konfirmasi default adalah **No**, jadi file tidak terhapus tanpa persetujuan.
@@ -294,14 +322,17 @@ Perintah alternatif dan opsinya ada di [Perintah CLI](#-perintah-cli).
 
 ## 🧭 Perintah CLI
 
+Semua perintah dijalankan lewat `npx` — tanpa instalasi global.
+
 | Perintah | Fungsi |
 |:---|:---|
-| `trrunner` | Wizard interaktif: Install / Remove. |
-| `trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
-| `trrunner uninstall` | Langsung masuk alur penghapusan. |
-| `trrunner --uninstall` / `-u` | Alias penghapusan. |
-| `trrunner --help` / `-h` | Tampilkan bantuan. |
-| `trrunner --version` / `-v` | Tampilkan versi CLI. |
+| `npx trrunner` | Wizard interaktif: Install / Remove. |
+| `npx trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
+| `npx trrunner uninstall` | Langsung masuk alur penghapusan. |
+| `npx trrunner mcp` | Jalankan MCP server mode stdio untuk agent. |
+| `npx trrunner --uninstall` / `-u` | Alias penghapusan. |
+| `npx trrunner --help` / `-h` | Tampilkan bantuan. |
+| `npx trrunner --version` / `-v` | Tampilkan versi CLI. |
 
 **Alur Remove** mendeteksi file TRrunner yang sudah terpasang pada cakupan yang dipilih, lalu menampilkan checkbox untuk memilih file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
 
@@ -386,41 +417,65 @@ flowchart TD
 2. **Aturan pendukung (`SKILL.md`)**
 3. **Semua referensi teknis (`references/`)**
 
+> 🔌 MCP memakai sumber yang sama: agent memanggil `trrunner_get_rules` atau `trrunner_build_bundle` sehingga aturan yang dibaca selalu versi terbaru, tanpa perlu file `.trrunner`.
+
 ---
 
 ## 🔌 Integrasi MCP
 
-TRrunner menyediakan **MCP server mode stdio** yang bersifat **read-only**. Agent dapat membaca aturan master, membangun bundel `.trrunner`, dan memeriksa adapter tanpa menulis file ke project.
+MCP membuat agent bisa **meminta aturan langsung** ke TRrunner — tanpa menunggu file `.trrunner` di-generate. Server berjalan lewat **stdio** dan bersifat **read-only**.
 
-Konfigurasi siap pakai tersedia di [`TRrunner.json`](TRrunner.json):
+### 1. Connect sekali, pakai di semua project
+
+Tambahkan blok berikut ke konfigurasi MCP agent Anda. File [`TRrunner.json`](TRrunner.json) di repo ini sudah berisi isi yang sama.
 
 ```json
 {
   "mcpServers": {
     "trrunner": {
       "type": "stdio",
-      "command": "node",
+      "command": "npx",
+      "args": ["-y", "trrunner", "mcp"]
+    }
+  }
+}
+```
+
+| Agent | Tempat menaruh konfigurasi |
+|:---|:---|
+| **Claude Code** | `.mcp.json` di project, atau scope `user` agar global |
+| **Cursor** | `~/.cursor/mcp.json` (global) atau `.cursor/mcp.json` (project) |
+| **VS Code / Copilot** | *MCP: Open User Configuration* |
+| **OpenCode** | `mcp.servers` pada config global |
+| **Agent lain** | File konfigurasi MCP masing-masing |
+
+> 🔒 **Privat secara default:** stdio tidak membuka port atau URL. Simpan konfigurasi di folder home user (`~` / `%USERPROFILE%`) agar tidak ikut ter-commit.
+
+> 🪟 **Windows:** jika agent gagal menemukan `npx`, bungkus dengan `cmd`:
+>
+> ```json
+> { "command": "cmd", "args": ["/c", "npx", "-y", "trrunner", "mcp"] }
+> ```
+
+### 2. Tanpa npm — langsung dari GitHub
+
+```json
+{
+  "mcpServers": {
+    "trrunner": {
+      "type": "stdio",
+      "command": "npx",
       "args": [
-        "trrunner/mcp-server.mjs"
+        "-y",
+        "github:TheRabdal/Universal-AI-Coding-Skill-For-Flutter",
+        "mcp"
       ]
     }
   }
 }
 ```
 
-Salin blok `mcpServers` ke konfigurasi MCP agent Anda (mis. `.mcp.json` untuk Claude Code atau `.cursor/mcp.json` untuk Cursor). Pastikan path `args` mengarah ke `trrunner/mcp-server.mjs`; jika agent dijalankan dari folder lain, gunakan path absolut.
-
-Jalankan server secara manual:
-
-```bash
-node trrunner/mcp-server.mjs
-```
-
-Atau lewat script npm dari folder `trrunner/`:
-
-```bash
-npm run mcp
-```
+### Tool yang tersedia
 
 | Tool | Fungsi |
 |:---|:---|
@@ -430,7 +485,7 @@ npm run mcp
 | `trrunner_list_adapters` | Daftar adapter dan file tujuan (`scope`, `projectRoot`). |
 | `trrunner_detect_installed` | Deteksi file yang sudah terpasang (`scope`, `projectRoot`). |
 
-> 🛡️ Semua tool MCP bersifat **read-only**: tidak ada tool yang menulis, menghapus, atau menjalankan project. Pemasangan tetap dilakukan manual lewat wizard `trrunner`.
+> 🛡️ Semua tool MCP bersifat **read-only**: tidak ada tool yang menulis, menghapus, atau menjalankan project. Pemasangan tetap dilakukan manual lewat wizard CLI.
 
 ---
 
@@ -765,25 +820,25 @@ Universal-AI-Coding-Skill/
 │   ├── security-audit.md            # Standar audit keamanan kode
 │   ├── strict-execution.md          # Ketentuan Strict Execution Mode
 │   └── anti-slop.md                 # Ringkasan filter anti-slop
-├── trrunner/                       # Zero-dependency CLI generator (.trrunner)
-│   ├── index.mjs                    # Entry point & wizard CLI
-│   ├── builder.mjs                  # Pembuat bundel .trrunner
-│   ├── adapters.mjs                 # Definisi adapter platform AI
-│   ├── installer.mjs                # Proses install & uninstall
-│   ├── ui.mjs                       # Komponen tampilan terminal
-│   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
-│   ├── mcp-server.mjs               # Server MCP mode stdio
-│   ├── mcp-tools.mjs                # Definisi tool MCP (read-only)
-│   ├── package.json                 # Metadata npm & sumber versi
-│   └── prepare-package.mjs          # Menyiapkan sumber aturan saat npm pack
-└── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)
+├── index.mjs                        # Entry point CLI & wizard
+├── builder.mjs                      # Pembuat bundel .trrunner
+├── adapters.mjs                     # Definisi adapter platform AI
+├── installer.mjs                    # Proses install & uninstall
+├── ui.mjs                           # Komponen tampilan terminal
+├── i18n.mjs                         # Teks antarmuka (ID/EN)
+├── mcp-server.mjs                   # Server MCP mode stdio
+├── mcp-tools.mjs                    # Definisi tool MCP (read-only)
+├── prepare-package.mjs              # Menyiapkan resources/ saat npm pack
+├── package.json                     # Metadata npm, bin, & sumber versi
+├── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)
+└── LICENSE
 ```
 
 ---
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
+Dengan menjalankan `npx trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
 
 | Platform AI | File / Adapter Otomatis | Status Dukungan |
 |:---|:---|:---:|
@@ -845,13 +900,13 @@ Pastikan `.trrunner` berada di **root project**. Beberapa agen hanya membaca fil
 <details>
 <summary><b>Bagaimana memperbarui aturan ke versi terbaru?</b></summary>
 
-Jalankan `trrunner` atau `trrunner install` lagi di project yang sama. File aturan akan ditimpa dengan bundel terbaru.
+Jalankan `npx trrunner` (atau `npx trrunner install`) lagi di project yang sama. File aturan akan ditimpa dengan bundel terbaru.
 </details>
 
 <details>
 <summary><b>Bagaimana menghapus aturan yang sudah terpasang?</b></summary>
 
-Jalankan `trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
+Jalankan `npx trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
 </details>
 
 <details>

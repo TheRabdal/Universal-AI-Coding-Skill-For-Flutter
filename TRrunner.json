@@ -2,9 +2,11 @@
   "mcpServers": {
     "trrunner": {
       "type": "stdio",
-      "command": "node",
+      "command": "npx",
       "args": [
-        "trrunner/mcp-server.mjs"
+        "-y",
+        "trrunner",
+        "mcp"
       ]
     }
   }

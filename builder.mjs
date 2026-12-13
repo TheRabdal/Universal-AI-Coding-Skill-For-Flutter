@@ -5,13 +5,13 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 export const CLI_DIR = path.dirname(__filename);
-export const REPO_ROOT = path.resolve(CLI_DIR, '..');
+export const REPO_ROOT = CLI_DIR;
 export const HOME_DIR = os.homedir();
 const PACKAGE_DATA_ROOT = path.join(CLI_DIR, 'resources');
-export const CONTENT_ROOT = existsSync(path.join(REPO_ROOT, '.draft', 'CODING_RULES_byTheRabdal.md'))
-  ? REPO_ROOT
+export const CONTENT_ROOT = existsSync(path.join(CLI_DIR, '.draft', 'CODING_RULES_byTheRabdal.md'))
+  ? CLI_DIR
   : PACKAGE_DATA_ROOT;
-export const DRAFT_ROOT = CONTENT_ROOT === REPO_ROOT
+export const DRAFT_ROOT = CONTENT_ROOT === CLI_DIR
   ? '.draft'
   : 'draft';
 

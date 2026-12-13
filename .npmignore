@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+.trrunner-resources-generated
+.DS_Store

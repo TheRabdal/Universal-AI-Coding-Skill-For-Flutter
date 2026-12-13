@@ -1,11 +1,10 @@
 {
   "name": "trrunner",
   "version": "1.5.3",
-  "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
+  "description": "Satu file .trrunner berisi semua aturan AI coding (anti-slop, security audit, Flutter standards) plus CLI dan MCP server untuk membagikannya ke agent.",
   "type": "module",
   "bin": {
-    "trrunner": "index.mjs",
-    "trrunner-mcp": "mcp-server.mjs"
+    "trrunner": "index.mjs"
   },
   "engines": {
     "node": ">=20.12.0"
@@ -26,9 +25,18 @@
     "start": "node index.mjs",
     "mcp": "node mcp-server.mjs",
     "test": "node index.mjs --help",
+    "prepare": "node prepare-package.mjs",
     "prepack": "node prepare-package.mjs",
     "postpack": "node prepare-package.mjs --clean"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues"
+  },
+  "homepage": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter#readme",
   "keywords": [
     "ai-coding",
     "agent-skills",
@@ -36,6 +44,8 @@
     "security-audit",
     "flutter",
     "dart",
+    "mcp",
+    "model-context-protocol",
     "trrunner"
   ],
   "license": "MIT",
