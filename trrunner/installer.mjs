@@ -2,7 +2,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { UI_MESSAGES } from './i18n.mjs';
 import { fmt, printCard, sleep, showLoadingStep } from './ui.mjs';
-import { HOME_DIR, buildKtrrunner } from './builder.mjs';
+import { HOME_DIR, buildTRrunner } from './builder.mjs';
 import { ADAPTERS, removeEmptyAncestors } from './adapters.mjs';
 
 export async function runInstallation(scope, targetKeys, lang = 'id', projectDir = process.cwd(), uiLang = 'id', aiLangName = null, version) {
@@ -27,10 +27,10 @@ export async function runInstallation(scope, targetKeys, lang = 'id', projectDir
   await showLoadingStep(t.stepAntiSlop, 300, 5, 7);
   await showLoadingStep(t.stepMaster, 360, 6, 7);
 
-  const content = await buildKtrrunner(lang, scope, langLabel, version);
-  const masterKtrrunner = path.join(targetRoot, '.ktrrunner');
-  await fs.writeFile(masterKtrrunner, content, 'utf-8');
-  const createdFiles = [masterKtrrunner];
+  const content = await buildTRrunner(lang, scope, langLabel, version);
+  const masterTRrunner = path.join(targetRoot, '.trrunner');
+  await fs.writeFile(masterTRrunner, content, 'utf-8');
+  const createdFiles = [masterTRrunner];
 
   await showLoadingStep(t.stepAdapters(adapterKeys.length), 360, 7, 7);
 

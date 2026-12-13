@@ -13,3 +13,13 @@
 - Perbarui dokumentasi yang terkait langsung bersamaan dengan perubahan kode.
 - AI tidak boleh menjalankan project, `flutter analyze`, atau build/run lokal; eksekusi Test Automation maupun operasi Git/penghapusan file wajib persetujuan eksplisit pengguna. Lihat `strict-execution.md`.
 - Laporkan perubahan, pemeriksaan yang benar-benar dilakukan, test yang belum dijalankan, pipeline yang belum berjalan, dan risiko tersisa. Jangan mengklaim hasil yang belum dibuktikan.
+
+## Gaya Kode Multi-line
+
+- Satu baris hanya berisi satu statement atau satu deklarasi.
+- Semua blok (`if`, `else`, `for`, `while`, `try`, `catch`, function, method, class) ditulis multi-line dan memakai `{}` jika sintaksnya mendukung.
+- Object, map, list, parameter, dan argument dengan lebih dari satu item ditulis satu item per baris, memakai trailing comma pada item terakhir jika didukung.
+- Method chaining dengan lebih dari satu pemanggilan dipecah per baris.
+- Kondisi panjang dan ternary dipecah per baris; ternary bersarang dilarang.
+- Beri satu baris kosong antar blok logic tanpa baris kosong berlebihan.
+- Terapkan pada kode baru atau kode yang diminta untuk diubah; jangan memformat ulang file lain tanpa persetujuan. Ikuti formatter project.

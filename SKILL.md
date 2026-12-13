@@ -34,6 +34,7 @@ Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Janga
 - Ikuti aturan dan pola project; untuk Flutter/Dart, aturan wajib di `references/flutter-standards.md` dan `references/architecture.md` berlaku.
 - Gunakan solusi paling sederhana yang memenuhi kebutuhan. Hindari overengineering, abstraksi prematur, dependency tanpa alasan, duplikasi, dead code, fallback yang menyembunyikan error, serta penamaan generik.
 - Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan atau mengorbankan keterbacaan.
+- Tulis kode multi-line: satu statement atau deklarasi per baris, semua blok memakai `{}`, object/list/parameter/argument multi-item satu per baris dengan trailing comma, condition/ternary panjang dipecah per baris, dan ternary bersarang dilarang. Ikuti formatter project dan jangan memformat ulang file lain tanpa persetujuan.
 - Jangan mengedit file hasil generate secara manual (misalnya `*.g.dart`, `*.freezed.dart`); jalankan `build_runner` hanya setelah persetujuan pengguna.
 - Jangan upgrade/downgrade SDK atau dependency, mengubah `pubspec.lock`, maupun mengubah konfigurasi platform (`AndroidManifest.xml`, `Info.plist`, Gradle, permission) tanpa persetujuan pengguna.
 - Jangan mengarang file, fungsi, class, package, API, path, versi, atau konfigurasi. Jika konteks penting belum tersedia, tanyakan atau nyatakan asumsi secara jelas sebelum mengubah kode.

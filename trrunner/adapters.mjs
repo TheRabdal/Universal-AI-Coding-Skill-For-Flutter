@@ -11,7 +11,7 @@ function buildSummaryRule(header, lang, scope, aiLangName) {
   return `${header}
 # Scope: ${scope.toUpperCase()}
 
-Anda WAJIB mematuhi seluruh aturan coding Flutter di file .ktrrunner.
+Anda WAJIB mematuhi seluruh aturan coding Flutter di file .trrunner.
 
 Ringkasan Aturan:
 ${langNote}
@@ -19,10 +19,11 @@ ${langNote}
 - Provider untuk project tugas, BLoC/Riverpod untuk enterprise sesuai kebutuhan (atau ikuti state management yang sudah ada, termasuk GetX tanpa navigasi/dialog di controller); jangan campur di satu domain.
 - Terapkan alur UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
 - Anti-slop aktif: Kode sederhana, maksimal 300 baris/file, tanpa komentar di dalam kode.
+- Gaya multi-line: Satu statement per baris, blok memakai {}, object/list/parameter multi-item satu per baris, tanpa ternary bersarang.
 - Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan secure storage (contoh: flutter_secure_storage).
 - Batasan Eksekusi: AI tidak boleh menjalankan project, flutter analyze, atau build/run; Test Automation & Security Audit wajib izin eksplisit pengguna.
 
-Aturan lengkap tersedia di: .ktrrunner
+Aturan lengkap tersedia di: .trrunner
 `;
 }
 
@@ -41,7 +42,7 @@ export const ADAPTERS = {
     install: (targetRoot, _content, lang, scope, aiLangName) =>
       writeSingleFile(
         path.join(targetRoot, '.cursorrules'),
-        buildSummaryRule('# .cursorrules - KtrRunner Flutter Standards', lang, scope, aiLangName),
+        buildSummaryRule('# .cursorrules - TRrunner Flutter Standards', lang, scope, aiLangName),
       ),
   },
   claude: {
@@ -52,7 +53,7 @@ export const ADAPTERS = {
     async install(targetRoot, content, lang, scope, aiLangName) {
       const md = await writeSingleFile(
         path.join(targetRoot, 'CLAUDE.md'),
-        buildSummaryRule('# CLAUDE.md - KtrRunner Flutter Standards', lang, scope, aiLangName),
+        buildSummaryRule('# CLAUDE.md - TRrunner Flutter Standards', lang, scope, aiLangName),
       );
       const skill = await writeSingleFile(
         path.join(targetRoot, '.claude', 'skills', 'universal-ai-coding', 'SKILL.md'),
@@ -69,7 +70,7 @@ export const ADAPTERS = {
     install: (targetRoot, _content, lang, scope, aiLangName) =>
       writeSingleFile(
         path.join(targetRoot, '.github', 'copilot-instructions.md'),
-        buildSummaryRule('# GitHub Copilot Custom Instructions - KtrRunner', lang, scope, aiLangName),
+        buildSummaryRule('# GitHub Copilot Custom Instructions - TRrunner', lang, scope, aiLangName),
       ),
   },
   gemini: {
@@ -105,12 +106,12 @@ export const ADAPTERS = {
   ollama: {
     id: 'ollama',
     icon: '[OLL]',
-    name: 'Ollama (Modelfile.ktrrunner)',
+    name: 'Ollama (Modelfile.trrunner)',
     desc: 'Modelfile siap pakai untuk local LLM (ollama create)',
     install(targetRoot, content) {
       const escaped = content.replace(/"""/g, "'''");
-      const modelFile = `# Modelfile - KtrRunner Flutter Model\n#   ollama create ktrrunner-flutter -f Modelfile.ktrrunner\n#   ollama run ktrrunner-flutter\n\nFROM qwen2.5-coder:latest\n\nPARAMETER temperature 0.2\nPARAMETER top_p 0.95\n\nSYSTEM """\n${escaped}\n"""\n`;
-      return writeSingleFile(path.join(targetRoot, 'Modelfile.ktrrunner'), modelFile);
+      const modelFile = `# Modelfile - TRrunner Flutter Model\n#   ollama create trrunner-flutter -f Modelfile.trrunner\n#   ollama run trrunner-flutter\n\nFROM qwen2.5-coder:latest\n\nPARAMETER temperature 0.2\nPARAMETER top_p 0.95\n\nSYSTEM """\n${escaped}\n"""\n`;
+      return writeSingleFile(path.join(targetRoot, 'Modelfile.trrunner'), modelFile);
     },
   },
   router: {
@@ -120,7 +121,7 @@ export const ADAPTERS = {
     desc: 'Prompt sistem untuk multi-model routing gateway',
     async install(targetRoot, content) {
       const f1 = await writeSingleFile(path.join(targetRoot, '.omniroute', 'system-prompt.txt'), content);
-      const f2 = await writeSingleFile(path.join(targetRoot, 'ktrrunner-system-prompt.txt'), content);
+      const f2 = await writeSingleFile(path.join(targetRoot, 'trrunner-system-prompt.txt'), content);
       return [...f1, ...f2];
     },
   },
@@ -136,7 +137,7 @@ export const ADAPTERS = {
     icon: '[CNT]',
     name: 'CommandCode & Continue.dev (.continue/rules/)',
     desc: 'Aturan kerja untuk CommandCode & Continue extension',
-    install: (targetRoot, content) => writeSingleFile(path.join(targetRoot, '.continue', 'rules', 'ktrrunner.md'), content),
+    install: (targetRoot, content) => writeSingleFile(path.join(targetRoot, '.continue', 'rules', 'trrunner.md'), content),
   },
   windsurf: {
     id: 'windsurf',
@@ -146,13 +147,13 @@ export const ADAPTERS = {
     install: (targetRoot, _content, lang, scope, aiLangName) =>
       writeSingleFile(
         path.join(targetRoot, '.windsurfrules'),
-        buildSummaryRule('# .windsurfrules - KtrRunner Flutter Standards', lang, scope, aiLangName),
+        buildSummaryRule('# .windsurfrules - TRrunner Flutter Standards', lang, scope, aiLangName),
       ),
   },
   universal: {
     id: 'universal',
     icon: '[ALL]',
-    name: 'Universal Master (.ktrrunner saja)',
+    name: 'Universal Master (.trrunner saja)',
     desc: 'Master single-file bundle untuk semua AI',
   },
 };
@@ -160,7 +161,7 @@ export const ADAPTERS = {
 export function getAdapterPaths(key, targetRoot) {
   switch (key) {
     case 'universal':
-      return [path.join(targetRoot, '.ktrrunner')];
+      return [path.join(targetRoot, '.trrunner')];
     case 'cursor':
       return [path.join(targetRoot, '.cursorrules')];
     case 'claude':
@@ -183,16 +184,16 @@ export function getAdapterPaths(key, targetRoot) {
     case 'kiro':
       return [path.join(targetRoot, '.kiro', 'rules.md')];
     case 'ollama':
-      return [path.join(targetRoot, 'Modelfile.ktrrunner')];
+      return [path.join(targetRoot, 'Modelfile.trrunner')];
     case 'router':
       return [
         path.join(targetRoot, '.omniroute', 'system-prompt.txt'),
-        path.join(targetRoot, 'ktrrunner-system-prompt.txt'),
+        path.join(targetRoot, 'trrunner-system-prompt.txt'),
       ];
     case 'nvidia':
       return [path.join(targetRoot, '.nvidia', 'prompt.md')];
     case 'commandcode':
-      return [path.join(targetRoot, '.continue', 'rules', 'ktrrunner.md')];
+      return [path.join(targetRoot, '.continue', 'rules', 'trrunner.md')];
     case 'windsurf':
       return [path.join(targetRoot, '.windsurfrules')];
     default:

@@ -1,23 +1,21 @@
 <p align="center">
-  <img src="assets/ktrrunner-banner.svg" alt="KtrRunner — Universal AI Coding Skill For Flutter" width="100%" />
+  <img src="assets/trrunner-banner.svg" alt="TRrunner — Universal AI Coding Skill For Flutter" width="100%" />
 </p>
 
 <div align="center">
 
-# 🚀 KtrRunner
+# 🚀 TRrunner
+
 ### Universal AI Coding Skill For Flutter
 
 **Standar AI coding presisi tinggi untuk ekosistem Flutter & Dart.**  
-Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution Mode** ke dalam satu file standar `.ktrrunner` yang dapat dipahami oleh AI mana pun.
-
-```bash
-ktrrunner
-```
+Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution Mode** ke dalam satu file standar `.trrunner` yang dapat dipahami oleh AI mana pun.
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](ktrrunner/package.json)
-[![KtrRunner](https://img.shields.io/badge/KtrRunner-v1.3.21-blue.svg?style=for-the-badge)](VERSION)
+[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](trrunner/package.json)
+[![TRrunner](https://img.shields.io/badge/TRrunner-v1.5.3-blue.svg?style=for-the-badge)](trrunner/package.json)
+[![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](trrunner/package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
 
@@ -25,26 +23,61 @@ ktrrunner
 
 ---
 
+<div align="center">
+
+[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting)
+
+</div>
+
+---
+
 ## 📖 Daftar Isi
-- [Kenapa Proyek Ini Dibuat?](#-kenapa-proyek-ini-dibuat)
-- [Cara Pakai Cepat](#-cara-pakai-cepat)
-- [Bagaimana Cara Kerjanya?](#-bagaimana-cara-kerjanya)
-- [Pilar Standar Utama](#-pilar-standar-utama)
+
+- [✨ Fitur Utama](#-fitur-utama)
+- [💡 Kenapa Proyek Ini Dibuat?](#-kenapa-proyek-ini-dibuat)
+- [⚡ Mulai Cepat](#-mulai-cepat)
+  - [1. Prasyarat](#1-prasyarat)
+  - [2. Instalasi](#2-instalasi)
+  - [3. Jalankan Wizard](#3-jalankan-wizard)
+  - [4. Alur Wizard](#4-alur-wizard)
+  - [5. Hasil Instalasi](#5-hasil-instalasi)
+- [🧭 Perintah CLI](#-perintah-cli)
+- [📦 Cakupan Instalasi](#-cakupan-instalasi)
+- [📁 File yang Dihasilkan](#-file-yang-dihasilkan)
+- [🔄 Bagaimana Cara Kerjanya?](#-bagaimana-cara-kerjanya)
+- [🏛️ Pilar Standar Utama](#-pilar-standar-utama)
   - [1. Standar Wajib Flutter & Dart](#1-standar-wajib-flutter--dart)
   - [2. Alur Arsitektur Berlapis](#2-alur-arsitektur-berlapis)
   - [3. Anti-Slop Filter](#3-anti-slop-filter)
   - [4. Security Audit Engine](#4-security-audit-engine)
-  - [5. Strict Execution Mode](#5-strict-execution-mode)
-- [Perbandingan Sebelum & Sesudah](#-perbandingan-sebelum--sesudah)
-- [Struktur Proyek](#-struktur-proyek)
-- [Dukungan Agen & Ekosistem AI](#-dukungan-agen--ekosistem-ai)
-- [Lisensi](#-lisensi)
+  - [5. Batasan Eksekusi & Persetujuan](#5-batasan-eksekusi--persetujuan)
+- [⚖️ Perbandingan Sebelum & Sesudah](#-perbandingan-sebelum--sesudah)
+- [📂 Struktur Proyek](#-struktur-proyek)
+- [🤖 Dukungan Agen & Ekosistem AI](#-dukungan-agen--ekosistem-ai)
+- [❓ FAQ & Troubleshooting](#-faq--troubleshooting)
+- [📄 Lisensi](#-lisensi)
+
+---
+
+## ✨ Fitur Utama
+
+| | Fitur | Penjelasan |
+|:---:|:---|:---|
+| 🧩 | **Satu file, semua aturan** | Semua standar dibundel menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
+| 🤖 | **11 platform + universal** | Cursor, Claude, Copilot/VS Code, Gemini, OpenCode, Kiro, Ollama, 9router, Nvidia NIM, Continue.dev, Windsurf, plus `.trrunner`. |
+| 🏛️ | **Clean Architecture** | Alur `UI → State → UseCase → Repository → DataSource` dijaga ketat; UI dilarang menyentuh DataSource. |
+| 🧹 | **Anti-Slop Filter** | Tanpa komentar di kode, tanpa boilerplate, tanpa penamaan generik, maksimal 300 baris per file. |
+| 🔐 | **Security Audit** | Zero hardcoded secrets, secure storage, HTTPS, dan panduan pengerasan rilis. |
+| 🛑 | **Strict Execution** | AI tidak menjalankan project, `flutter analyze`, build, atau operasi Git tanpa persetujuan eksplisit. |
+| 🎯 | **Wizard interaktif** | Pilih aksi, bahasa, cakupan, dan platform AI lewat navigasi keyboard yang rapi. |
+| 🪶 | **Zero dependency** | CLI berjalan murni dengan Node.js bawaan — tanpa paket tambahan. |
 
 ---
 
 ## 💡 Kenapa Proyek Ini Dibuat?
 
 Seringkali AI menghasilkan kode Flutter yang:
+
 - ❌ **Penuh Boilerplate & Slop**: Menggunakan `StatefulWidget` dan `setState()` sembarangan.
 - ❌ **Overengineered**: Mencampur logika bisnis, HTTP request, dan navigasi langsung di dalam Widget UI.
 - ❌ **Mengabaikan Keamanan**: Hardcoded API keys, data sensitif disimpan di storage biasa, dan tanpa audit SAST.
@@ -54,29 +87,154 @@ Seringkali AI menghasilkan kode Flutter yang:
 
 ---
 
-## ⚡ Cara Pakai Cepat
+## ⚡ Mulai Cepat
 
-Setelah KtrRunner tersedia di `PATH`, jalankan satu-satunya perintah CLI ini di root project Flutter Anda:
+### 1. Prasyarat
+
+| Kebutuhan | Versi / Catatan |
+|:---|:---|
+| **Node.js** | `>= 20.12.0` |
+| **Project Flutter** | Direkomendasikan; aturan berfokus pada Flutter & Dart |
+| **Terminal** | Mendukung tombol panah (`↑`/`↓`) dan raw mode |
+
+Cek versi Node:
 
 ```bash
-ktrrunner
+node --version
 ```
 
-Untuk menghapus skill dan adapter yang sudah terpasang:
+### 2. Instalasi
+
+Pasang CLI secara global:
 
 ```bash
-ktrrunner --uninstall
+npm install -g trrunner
 ```
 
-Wizard berjalan berurutan: **Welcome -> Install / Remove -> Bahasa (`Indonesia / English / Lainnya`, bahasa CLI otomatis mengikuti pilihan dan default ke `English` untuk pilihan `Lainnya`) -> Cakupan instalasi -> Platform AI -> Loading -> Selesai**. Pilihan platform menggunakan checkbox.
+Tanpa instalasi global, jalankan langsung:
 
-### Apa yang Terjadi?
-Setelah pilihan selesai, satu file `.ktrrunner` dibuat dengan urutan sumber:
-1. **Aturan master pengguna (`.draft/CODING_RULES_byTheRabdal.md`)** — sumber utama dan otoritatif.
-2. **Aturan pendukung (`SKILL.md`)**
-3. **Semua referensi teknis (`references/`)**
+```bash
+npx trrunner
+```
 
-Setelah file `.ktrrunner` ada di project Anda, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan otomatis mendeteksi dan tunduk pada aturan tersebut!**
+Dari source repo ini:
+
+```bash
+node trrunner/index.mjs
+```
+
+### 3. Jalankan Wizard
+
+Masuk ke **root project Flutter** Anda, lalu jalankan:
+
+```bash
+trrunner
+```
+
+> 💡 **Penting:** jalankan dari root project target (folder yang berisi `pubspec.yaml`), bukan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
+
+### 4. Alur Wizard
+
+Wizard berjalan berurutan dengan navigasi keyboard:
+
+```text
+Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
+```
+
+| Langkah | Yang Ditanyakan | Pilihan |
+|:---:|:---|:---|
+| **1. Aksi** | Install atau Remove | `Install` / `Remove` |
+| **2. Bahasa** | Bahasa CLI & bahasa AI | Indonesia / English / Lainnya (bahasa kustom) |
+| **3. Cakupan** | Lokasi pemasangan | Project lokal (folder saat ini) / Global (`~`) |
+| **4. Platform AI** | Adapter yang dipasang | Multi-select checkbox (boleh lebih dari satu) |
+| **5. Selesai** | Ringkasan | Daftar file yang dibuat |
+
+> ℹ️ Langkah **Platform AI** hanya muncul pada alur **Install**. Pada alur **Remove**, wizard langsung mendeteksi file yang terpasang untuk dipilih dan dihapus.
+
+**Kontrol keyboard:**
+
+| Tombol | Fungsi |
+|:---:|:---|
+| `↑` / `↓` | Pindah pilihan |
+| `1`–`9` | Lompat cepat ke item (radio) |
+| `Space` | Pilih / lepas item (checkbox) |
+| `A` | Pilih semua / lepas semua (checkbox) |
+| `Enter` | Konfirmasi |
+| `Esc` / `Ctrl+C` | Batalkan |
+
+> ℹ️ File `.trrunner` **selalu dibuat**. Adapter platform bersifat opsional dan hanya menambahkan file konfigurasi AI tambahan. Jika tidak ada adapter yang dicentang, wizard tetap memasang `.trrunner`.
+
+### 5. Hasil Instalasi
+
+Setelah selesai, wizard menampilkan daftar file yang dibuat, misalnya:
+
+```text
+✔ Selesai
+  Cakupan   Project Lokal
+  Folder    /path/ke/project-anda
+  Bahasa    Bahasa Indonesia
+
+File yang dibuat:
+  → /path/ke/project-anda/.trrunner
+  → /path/ke/project-anda/.cursorrules
+```
+
+Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan mendeteksi dan tunduk pada aturan tersebut.**
+
+**Memperbarui aturan:** jalankan `trrunner` (atau `trrunner install`) lagi — file akan ditimpa dengan versi terbaru.
+
+**Menghapus aturan:** jalankan `trrunner uninstall` (lihat [Perintah CLI](#-perintah-cli)).
+
+---
+
+## 🧭 Perintah CLI
+
+| Perintah | Fungsi |
+|:---|:---|
+| `trrunner` | Wizard interaktif: Install / Remove. |
+| `trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
+| `trrunner uninstall` | Langsung masuk alur penghapusan. |
+| `trrunner --uninstall` / `-u` | Alias penghapusan. |
+| `trrunner --help` / `-h` | Tampilkan bantuan. |
+| `trrunner --version` / `-v` | Tampilkan versi CLI. |
+
+**Alur Remove** mendeteksi file TRrunner yang sudah terpasang pada cakupan yang dipilih, lalu menampilkan checkbox untuk memilih file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
+
+> ⚠️ Perintah `Remove` menghapus file aturan yang terpasang (`.trrunner`, adapter, dan skill), bukan kode project Anda.
+
+---
+
+## 📦 Cakupan Instalasi
+
+| Cakupan | Lokasi Tujuan | Cocok Untuk | Catatan |
+|:---|:---|:---|:---|
+| **Project Lokal** | Folder saat ini (`process.cwd()`) | Satu repository / tugas tertentu | Aturan hanya berlaku di project tersebut; aman untuk di-commit. |
+| **Global** | Home directory (`~`) | Semua project di komputer ini | Berlaku lintas project; tidak ikut ter-commit ke repository mana pun. |
+
+> 💡 Untuk kerja tim, gunakan **Project Lokal** lalu commit `.trrunner` (dan adapter pilihan) agar seluruh anggota tim memakai standar yang sama.
+
+---
+
+## 📁 File yang Dihasilkan
+
+`.trrunner` adalah bundel lengkap. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
+
+| Platform | File (relatif ke cakupan) | Isi |
+|:---|:---|:---|
+| **Universal** | `.trrunner` | Bundel penuh — selalu dibuat |
+| **Cursor** | `.cursorrules` | Ringkasan + rujukan |
+| **Claude** | `CLAUDE.md`<br/>`.claude/skills/universal-ai-coding/SKILL.md` | Ringkasan + bundel penuh |
+| **GitHub Copilot / VS Code** | `.github/copilot-instructions.md` | Ringkasan + rujukan |
+| **Gemini / Antigravity** | `.gemini/skills/universal-ai-coding/SKILL.md` | Bundel penuh |
+| **OpenCode** | `.opencode/skills/universal-ai-coding/SKILL.md`<br/>`.opencode/instructions.md` | Bundel penuh |
+| **Kiro AI** | `.kiro/rules.md` | Bundel penuh |
+| **Ollama** | `Modelfile.trrunner` | Modelfile siap `ollama create` |
+| **9router / OmniRoute** | `.omniroute/system-prompt.txt`<br/>`trrunner-system-prompt.txt` | Bundel penuh |
+| **Nvidia NIM / AI Workbench** | `.nvidia/prompt.md` | Bundel penuh |
+| **CommandCode / Continue.dev** | `.continue/rules/trrunner.md` | Bundel penuh |
+| **Windsurf Cascade** | `.windsurfrules` | Ringkasan + rujukan |
+
+> ℹ️ Pada cakupan **Global**, OpenCode juga menulis salinan skill ke `~/.config/opencode/skills/universal-ai-coding/SKILL.md` agar terbaca oleh konfigurasi OpenCode global.
 
 ---
 
@@ -90,12 +248,12 @@ flowchart TD
         C[references/<br/>Referensi Teknis]
     end
 
-    subgraph CLI[" CLI ktrrunner "]
-        E["ktrrunner"]
+    subgraph CLI[" CLI trrunner "]
+        E["trrunner"]
     end
 
     subgraph Target[" Project Target "]
-        F[(".ktrrunner<br/>(Single Source of Truth)")]
+        F[(".trrunner<br/>(Single Source of Truth)")]
     end
 
     subgraph Agents[" AI Coding Agents "]
@@ -117,6 +275,12 @@ flowchart TD
     F -->|Dibaca & Dipatuhi| G5
 ```
 
+**Urutan sumber bundel `.trrunner`:**
+
+1. **Aturan master pengguna (`.draft/CODING_RULES_byTheRabdal.md`)** — sumber utama dan otoritatif.
+2. **Aturan pendukung (`SKILL.md`)**
+3. **Semua referensi teknis (`references/`)**
+
 ---
 
 ## 🏛️ Pilar Standar Utama
@@ -124,6 +288,7 @@ flowchart TD
 > **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, `.draft` selalu menang. Detail teknis di `references/` bersifat turunan dan subordinat, bukan aturan master tambahan.
 
 ### 1. Standar Wajib Flutter & Dart
+
 - **Standar `StatelessWidget`**: `StatelessWidget` adalah standar utama. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal.
 - **Pemisahan State**: State dikelola lewat `Provider` (default tugas), `BLoC` / `Riverpod` (enterprise), atau ikuti state management yang sudah dipakai project (termasuk `GetX` dengan aturan ketat tanpa logic UI/navigasi di controller). Tidak boleh mencampur state management berbeda pada satu domain.
 - **Animasi Bersih**: Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` sesuai aturan state UI (bukan di Provider/BLoC) dan pastikan `dispose()`.
@@ -158,9 +323,12 @@ sequenceDiagram
 > **Larangan Keras:** Widget atau State dilarang mengakses DataSource secara langsung!
 
 ### 3. Anti-Slop Filter
+
 AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
+
 - Tidak ada komentar di dalam kode.
 - Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan.
+- Satu statement atau deklarasi per baris, blok multi-line dengan `{}`, object/list/parameter multi-item satu per baris, dan tanpa ternary bersarang.
 - Tidak ada nama variabel generik seperti `data1`, `temp`, `myHandler`.
 - Tidak ada fallback silent yang menyembunyikan error.
 - Jangan mengarang file, API, atau konfigurasi; tanyakan jika target tidak ada atau konteks ambigu.
@@ -168,13 +336,16 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 - UI tidak boleh generik dengan layout membosankan.
 
 ### 4. Security Audit Engine
+
 - **Zero Hardcoded Secrets**: Dilarang meletakkan token, API key, atau password di kode sumber.
 - **Penyimpanan Aman**: Data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
 - **Network Resilience**: Wajib HTTPS/TLS, timeout request, dan sanitasi input. Detail pengerasan seperti certificate pinning ada di `references/security-audit.md`.
 - **Obfuscation**: Detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di `references/security-audit.md`.
 
 ### 5. Batasan Eksekusi & Persetujuan
+
 AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi** secara lokal.
+
 - AI melakukan inspeksi dan review statis; `flutter analyze` dijalankan manual oleh pemilik project.
 - Eksekusi **Test Automation** dan **Security Audit Skill** oleh AI wajib mendapatkan persetujuan eksplisit pengguna (setelah AI menjelaskan jenis, cakupan, dan perintahnya).
 - Operasi Git yang mengubah repository (commit, push, merge, rebase, reset, stash, ganti branch) maupun hapus/pindah/rename file juga wajib persetujuan eksplisit pengguna.
@@ -183,14 +354,14 @@ AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikas
 
 ## ⚖️ Perbandingan Sebelum & Sesudah
 
-Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **KtrRunner**:
+Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **TRrunner**:
 
 ### 1. State Management & Widget Lifecycle
 
 <table>
 <tr>
 <th width="50%">❌ Sebelum (AI Slop Default)</th>
-<th width="50%">✅ Sesudah (Standar KtrRunner)</th>
+<th width="50%">✅ Sesudah (Standar TRrunner)</th>
 </tr>
 <tr>
 <td>
@@ -352,7 +523,7 @@ ElevatedButton(
 
 ### 3. Keamanan & Manajemen Kredensial
 
-| Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar KtrRunner) |
+| Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar TRrunner) |
 | :--- | :--- | :--- |
 | **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan secure storage (mis. `FlutterSecureStorage`) yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
 | **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
@@ -426,7 +597,7 @@ AnimatedContainer(
 
 ---
 
-## 📁 Struktur Proyek
+## 📂 Struktur Proyek
 
 ```text
 Universal-AI-Coding-Skill/
@@ -442,19 +613,23 @@ Universal-AI-Coding-Skill/
 │   ├── security-audit.md            # Standar audit keamanan kode
 │   ├── strict-execution.md          # Ketentuan Strict Execution Mode
 │   └── anti-slop.md                 # Ringkasan filter anti-slop
-├── ktrrunner/                       # Zero-dependency CLI generator (.ktrrunner)
-│   ├── index.mjs                    # Source code CLI
-│   ├── package.json                 # Metadata npm
+├── trrunner/                       # Zero-dependency CLI generator (.trrunner)
+│   ├── index.mjs                    # Entry point & wizard CLI
+│   ├── builder.mjs                  # Pembuat bundel .trrunner
+│   ├── adapters.mjs                 # Definisi adapter platform AI
+│   ├── installer.mjs                # Proses install & uninstall
+│   ├── ui.mjs                       # Komponen tampilan terminal
+│   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
+│   ├── package.json                 # Metadata npm & sumber versi
 │   └── prepare-package.mjs          # Menyiapkan sumber aturan saat npm pack
-├── assets/                          # Banner resmi KtrRunner (ktrrunner-banner.svg)
-└── VERSION                          # Sumber versi tunggal
+└── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)
 ```
 
 ---
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `ktrrunner` dan memilih platform yang Anda inginkan, **KtrRunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
+Dengan menjalankan `trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
 
 | Platform AI | File / Adapter Otomatis | Status Dukungan |
 |:---|:---|:---:|
@@ -464,13 +639,72 @@ Dengan menjalankan `ktrrunner` dan memilih platform yang Anda inginkan, **KtrRun
 | **Google Antigravity & Gemini CLI** | `.gemini/skills/universal-ai-coding/` | ✅ Penuh (Native) |
 | **OpenCode** | `.opencode/skills/` & `instructions.md` | ✅ Penuh (Native) |
 | **Kiro AI** | `.kiro/rules.md` | ✅ Penuh (Native) |
-| **Ollama (Local LLM)** | `Modelfile.ktrrunner` (Ollama Model Builder) | ✅ Penuh (Native) |
-| **9router & OmniRoute** | `.omniroute/` & `ktrrunner-system-prompt.txt` | ✅ Penuh (Native) |
+| **Ollama (Local LLM)** | `Modelfile.trrunner` (Ollama Model Builder) | ✅ Penuh (Native) |
+| **9router & OmniRoute** | `.omniroute/` & `trrunner-system-prompt.txt` | ✅ Penuh (Native) |
 | **Nvidia NIM & AI Workbench** | `.nvidia/prompt.md` | ✅ Penuh (Native) |
-| **CommandCode & Continue.dev** | `.continue/rules/ktrrunner.md` | ✅ Penuh (Native) |
+| **CommandCode & Continue.dev** | `.continue/rules/trrunner.md` | ✅ Penuh (Native) |
 | **Windsurf Cascade** | `.windsurfrules` | ✅ Penuh (Native) |
-| **Universal Codex Agent** | `.agents/skills/universal-ai-coding/` | ✅ Penuh (Native) |
-| **Universal Master** | `.ktrrunner` (Single Source of Truth) | ✅ Penuh (Semua AI) |
+| **Universal Master** | `.trrunner` (Single Source of Truth) | ✅ Penuh (Semua AI) |
+
+> ℹ️ Agen lain yang tidak memiliki adapter khusus (mis. Codex) tetap dapat membaca `.trrunner` langsung sebagai sumber aturan.
+
+---
+
+## ❓ FAQ & Troubleshooting
+
+<details>
+<summary><b>Apakah TRrunner mengubah kode project saya?</b></summary>
+
+Tidak. CLI hanya **menulis file aturan** (`.trrunner` dan adapter yang dipilih). CLI tidak memodifikasi source code, tidak menjalankan project, dan tidak menjalankan build.
+</details>
+
+<details>
+<summary><b>Apa bedanya <code>.trrunner</code> dengan adapter lain?</b></summary>
+
+`.trrunner` adalah **bundel lengkap** berisi seluruh aturan. Adapter seperti `.cursorrules` atau `CLAUDE.md` berisi **ringkasan + rujukan** ke `.trrunner` (beberapa adapter menyalin bundel penuh). Keduanya dibuat otomatis oleh wizard.
+</details>
+
+<details>
+<summary><b>Haruskah file hasil generate di-commit?</b></summary>
+
+Untuk kerja tim, ya — commit `.trrunner` dan adapter yang dipakai agar seluruh anggota tim dan CI memakai standar yang sama. Untuk eksperimen pribadi, Anda bisa memasukkannya ke `.gitignore`.
+</details>
+
+<details>
+<summary><b>Pilih cakupan Project atau Global?</b></summary>
+
+Pilih **Project** untuk aturan spesifik satu repository. Pilih **Global** jika ingin aturan yang sama berlaku di semua project pada komputer Anda. Lihat [Cakupan Instalasi](#-cakupan-instalasi).
+</details>
+
+<details>
+<summary><b>Muncul error saat memilih cakupan Project</b></summary>
+
+Wizard menolak cakupan Project jika dijalankan di root repo TRrunner ini. Jalankan dari root project Flutter target (folder yang berisi `pubspec.yaml`), atau pilih cakupan Global.
+</details>
+
+<details>
+<summary><b>AI tetap tidak mengikuti aturan. Apa yang salah?</b></summary>
+
+Pastikan `.trrunner` berada di **root project**. Beberapa agen hanya membaca file adapter spesifik (mis. `.cursorrules` atau `.github/copilot-instructions.md`), jadi pasang adapter yang sesuai. Setelah itu, mulai sesi/chat baru agar agen membaca ulang konteks.
+</details>
+
+<details>
+<summary><b>Bagaimana memperbarui aturan ke versi terbaru?</b></summary>
+
+Jalankan `trrunner` atau `trrunner install` lagi di project yang sama. File aturan akan ditimpa dengan bundel terbaru.
+</details>
+
+<details>
+<summary><b>Bagaimana menghapus aturan yang sudah terpasang?</b></summary>
+
+Jalankan `trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
+</details>
+
+<details>
+<summary><b>Kenapa butuh Node.js 20.12+?</b></summary>
+
+CLI memakai fitur Node.js modern (ESM, `fs.cp`, dan API terminal) yang stabil pada versi tersebut. Tidak ada dependency npm tambahan.
+</details>
 
 ---
 
@@ -482,4 +716,8 @@ Didistribusikan di bawah lisensi **MIT License**. Lihat file [LICENSE](LICENSE) 
 
 <p align="center">
   Dibuat dengan ❤️ untuk ekosistem developer Flutter yang mendambakan kode berkualitas tinggi dari AI.
+</p>
+
+<p align="center">
+  <a href="#-trrunner">⬆️ Kembali ke atas</a>
 </p>

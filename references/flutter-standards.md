@@ -61,6 +61,7 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULE
 - AI tidak boleh menjalankan `flutter analyze`; pemeriksaan tersebut dijalankan manual oleh pemilik project.
 - Jangan menambahkan komentar di dalam kode.
 - Usahakan setiap file source code maksimal 300 baris tanpa pemecahan berlebihan.
+- Tulis kode multi-line sesuai `coding-standards.md`: satu statement atau deklarasi per baris, blok memakai `{}`, object/list/parameter/argument multi-item satu per baris, tanpa ternary bersarang.
 
 ## Testing dan ketahanan
 

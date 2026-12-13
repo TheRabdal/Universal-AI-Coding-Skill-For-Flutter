@@ -1,10 +1,10 @@
 {
-  "name": "ktrrunner",
+  "name": "trrunner",
   "version": "1.5.3",
-  "description": "Generate satu file .ktrrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
+  "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
-    "ktrrunner": "index.mjs"
+    "trrunner": "index.mjs"
   },
   "engines": {
     "node": ">=20.12.0"
@@ -31,7 +31,7 @@
     "security-audit",
     "flutter",
     "dart",
-    "ktrrunner"
+    "trrunner"
   ],
   "license": "MIT",
   "author": "TheRabdal"

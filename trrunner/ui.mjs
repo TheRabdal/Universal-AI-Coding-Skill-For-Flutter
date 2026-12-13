@@ -29,7 +29,7 @@ export function printCard(lines, borderColor = fmt.cyan) {
 export function showWelcome(version) {
   console.log('');
   printCard([
-    `${fmt.bold(fmt.cyan('KtrRunner'))} ${fmt.slate(`v${version}`)}`,
+    `${fmt.bold(fmt.cyan('TRrunner'))} ${fmt.slate(`v${version}`)}`,
     fmt.dim('Universal AI Coding Skill for Flutter'),
     fmt.slate('Clean code • Anti-slop • Security • Strict execution'),
   ]);
@@ -160,7 +160,9 @@ export async function selectRadioItem(items, {
         draw();
         return;
       }
-      if (!/^[1-9]$/.test(character || '')) return;
+      if (!/^[1-9]$/.test(character || '')) {
+        return;
+      }
       const idx = Number(character) - 1;
       if (idx >= items.length) {
         draw();
