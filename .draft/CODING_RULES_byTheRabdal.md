@@ -32,6 +32,25 @@
 * Jika file secara wajar membutuhkan lebih dari 300 baris, jelaskan alasannya dan minta konfirmasi sebelum melakukan pemecahan yang berdampak pada struktur project.
 * Maksimal 300 baris adalah target standar, bukan alasan untuk mengorbankan keterbacaan, struktur arsitektur, dan kualitas kode.
 
+### 2.2 File Hasil Generate
+
+* Jangan mengedit file hasil generate secara manual, seperti *.g.dart dan *.freezed.dart. Ubah file sumbernya.
+* AI hanya boleh menjalankan build_runner atau code generator setelah mendapat persetujuan pengguna.
+
+### 2.3 Versi SDK dan Dependency
+
+* Jangan upgrade atau downgrade Flutter SDK, Dart SDK, maupun dependency tanpa persetujuan pengguna.
+* Jangan mengubah pubspec.lock secara manual.
+
+### 2.4 Konvensi Project
+
+* Ikuti penamaan file dan class, routing, theme, serta lokalisasi yang sudah digunakan project.
+* Jika belum ada konvensi, ikuti Effective Dart: snake_case untuk file dan PascalCase untuk class.
+
+### 2.5 Konfigurasi Platform
+
+* Perubahan AndroidManifest.xml, Info.plist, file Gradle, dan permission wajib dikonfirmasi terlebih dahulu.
+
 ## 3. Alur Kerja AI
 
 * Baca dokumen aturan project ini sebelum mengubah kode.
@@ -55,11 +74,21 @@
 * Jika file target tidak ditemukan atau dampak perubahan tidak jelas, hentikan proses dan tanyakan kepada pengguna.
 * Aturan persetujuan Test Automation ada di bagian 11.2.
 
+### 3.2 Git dan Penghapusan File
+
+* AI tidak boleh commit, push, merge, rebase, reset, stash, atau berganti branch tanpa persetujuan eksplisit pengguna.
+* AI tidak boleh menghapus, memindahkan, atau mengganti nama file tanpa persetujuan eksplisit pengguna.
+* Sebelum meminta persetujuan, jelaskan perintah, file yang terdampak, dan risikonya.
+
 ## 4. Arsitektur Project
 
 ### 4.1 Pemilihan Arsitektur
 
 * Pemilihan arsitektur harus menyesuaikan kategori, kebutuhan, dan kompleksitas project.
+* Project tugas: project untuk belajar, kuliah, atau latihan yang tidak dipakai pengguna nyata.
+* Project enterprise: project untuk production, dipakai pengguna nyata, atau dikerjakan tim.
+* Jika kategori tidak jelas, tanyakan kepada pengguna.
+* Project yang sudah memakai state management lain, seperti Riverpod atau GetX, tetap mengikutinya.
 * Project tugas: gunakan Provider untuk state management.
 * Project enterprise: gunakan BLoC apabila memang dibutuhkan oleh skala dan kompleksitas project.
 * Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
@@ -80,9 +109,10 @@
 
 ## 5. State Management
 
-* Semua widget harus menggunakan StatelessWidget.
-* StatefulWidget dan setState() tidak boleh digunakan.
-* State dan lifecycle dikelola melalui Provider atau BLoC, bukan di dalam widget.
+* Gunakan StatelessWidget sebagai standar.
+* StatefulWidget hanya boleh untuk state dan lifecycle yang murni milik UI, seperti AnimationController, TextEditingController, FocusNode, dan ScrollController.
+* setState() hanya boleh untuk state visual lokal, bukan data aplikasi atau logic bisnis.
+* State aplikasi dikelola melalui state management yang digunakan project.
 * Widget bertugas membaca state dan menampilkan UI.
 * Satu domain state harus dikelola pada satu tempat.
 * Jangan menempatkan BuildContext, navigasi, SnackBar, atau dialog di dalam Provider/BLoC.
@@ -137,7 +167,7 @@
 
 * Utamakan animasi implisit, seperti AnimatedContainer, AnimatedOpacity, AnimatedSwitcher, dan AnimatedCrossFade.
 * Gunakan AnimationController hanya jika memang diperlukan.
-* Pengelolaan controller dan lifecycle animasi ditempatkan pada pengelola state yang sesuai, karena widget harus StatelessWidget.
+* Controller dan lifecycle animasi boleh dikelola di StatefulWidget sesuai bagian 5, bukan di Provider/BLoC.
 * Pastikan controller dibersihkan dengan benar.
 * Hindari animasi yang menyebabkan rebuild berlebihan.
 * Evaluasi package animasi pihak ketiga sebelum menambahkannya, terutama dari sisi kebutuhan, pemeliharaan, dan keamanan.
@@ -204,6 +234,37 @@
 * Jangan mencatat token, password, atau data pribadi ke dalam log.
 * Kumpulkan dan kirim data pribadi hanya jika diperlukan serta sesuai kebijakan privasi.
 * Evaluasi dependency dari sisi keamanan dan pemeliharaan sebelum menambahkannya.
+* Key yang memang ikut di aplikasi, seperti Firebase API key, bukan secret. Batasi penggunaannya dan lindungi data dengan rules.
+* --dart-define dan file .env yang ikut dibundel tidak membuat secret aman. Secret asli disimpan di backend.
+
+### 12.1 Database Wajib Dikunci
+
+* Semua database wajib dikunci: tolak semua akses secara default, lalu buka hanya yang benar-benar diperlukan.
+* Berlaku untuk development, staging, dan production.
+
+#### 12.1.1 Database Remote
+
+* Firebase (Firestore, Realtime Database, Storage): Security Rules wajib default deny.
+* Dilarang menggunakan `allow read, write: if true` atau test mode.
+* Setiap rule yang membuka akses ke data non-publik wajib memeriksa autentikasi serta kepemilikan data atau role. Login saja tidak cukup.
+* Supabase: Row Level Security (RLS) wajib aktif di semua tabel pada schema yang terekspos, disertai policy sesuai kebutuhan.
+* service_role key atau secret key dengan hak penuh tidak boleh ada di aplikasi Flutter.
+* MySQL, PostgreSQL, MongoDB, dan sejenisnya tidak boleh diakses langsung dari aplikasi. Gunakan backend API dengan autentikasi dan otorisasi.
+* Port database tidak boleh terbuka ke publik.
+
+#### 12.1.2 Database Lokal
+
+* Data sensitif di database lokal wajib dienkripsi, misalnya dengan SQLCipher untuk SQLite atau HiveAesCipher untuk Hive.
+* Kunci enkripsi dibuat acak per perangkat dan disimpan di secure storage. Dilarang hardcode.
+* Jangan menyimpan token, password, atau data pribadi di SharedPreferences.
+* Untuk target web, hindari menyimpan data sensitif di browser.
+* Penambahan package enkripsi wajib mendapat persetujuan pengguna.
+
+#### 12.1.3 Batasan AI
+
+* AI tidak boleh melonggarkan rules atau policy untuk mengatasi error akses.
+* AI tidak boleh deploy rules, menjalankan migrasi, atau mengubah data database tanpa persetujuan eksplisit pengguna.
+* Jika mengenkripsi database yang sudah berisi data, AI wajib menjelaskan rencana migrasi dan risiko kehilangan data sebelum mengubah kode.
 
 ## 13. Logging dan Observability
 
@@ -286,8 +347,8 @@
 
 ## 17. Larangan Utama
 
-* Jangan menggunakan StatefulWidget atau setState().
-* Jangan menempatkan lifecycle dan state aplikasi di dalam widget.
+* Jangan menggunakan StatefulWidget atau setState() di luar ketentuan bagian 5.
+* Jangan menempatkan state aplikasi dan logic bisnis di dalam widget.
 * Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
 * Jangan menempatkan BuildContext atau logic UI di dalam Provider/BLoC.
 * Jangan mengakses datasource secara langsung dari UI.
@@ -302,6 +363,12 @@
 * Jangan menambahkan dependency, konfigurasi, folder, atau layer tanpa kebutuhan yang jelas.
 * Jangan memaksakan pemecahan file hanya demi memenuhi batas 300 baris.
 * Jangan mengabaikan keterbacaan dan pemisahan tanggung jawab dalam penulisan kode.
+* Jangan membiarkan database terbuka tanpa aturan akses.
+* Jangan melonggarkan, menonaktifkan, atau melewati penguncian database.
+* Jangan menjalankan operasi Git yang mengubah repository tanpa persetujuan.
+* Jangan menghapus, memindahkan, atau mengganti nama file tanpa persetujuan.
+* Jangan mengedit file hasil generate secara manual.
+* Jangan mengubah versi SDK, dependency, atau konfigurasi platform tanpa persetujuan.
 
 ## 18. Prinsip Utama
 
@@ -319,6 +386,8 @@
 * Wajib jalankan audit keamanan sebelum rilis mayor: `security audit this codebase` (via Skills CLI).
 * Output wajib disimpan: `findings.json`, `REPORT.md`, `FINDINGS-DETAIL.md`, `NEEDS-VALIDATION.md` di folder yang di-ignore VCS (mis. `~/security-audit-skill/<repo>/run-<N>`).
 * Audit berulang wajib dilakukan; setiap run menambah coverage. Catat versi run di changelog.
+* Jika skill atau tool audit belum tersedia, tanyakan nama, sumber, dan cara instalnya. Jangan menebak atau menginstal tanpa persetujuan.
+* Jika tidak ada agent independen, pemilik project memvalidasi secara manual. Sebelum divalidasi, status temuan tetap Needs Validation.
 
 ### 19.2 Aturan Validasi Temuan
 
