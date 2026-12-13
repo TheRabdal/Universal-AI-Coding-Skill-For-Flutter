@@ -18,6 +18,7 @@
 * Jangan menambahkan komentar di dalam kode.
 * Gunakan formatter dan ikuti konvensi bahasa pemrograman serta framework yang digunakan project.
 * Terapkan perubahan sekecil mungkin untuk menyelesaikan permintaan.
+* Hindari if bersarang lebih dari 2 tingkat. Gunakan guard clause, switch, atau pisahkan ke method.
 * Jangan mengubah bagian yang tidak berkaitan dengan kebutuhan pengguna.
 
 ### 2.1 Batas Panjang File Source Code
@@ -115,7 +116,7 @@
 * State aplikasi dikelola melalui state management yang digunakan project.
 * Widget bertugas membaca state dan menampilkan UI.
 * Satu domain state harus dikelola pada satu tempat.
-* Jangan menempatkan BuildContext, navigasi, SnackBar, atau dialog di dalam Provider/BLoC.
+* Jangan menempatkan BuildContext, navigasi, SnackBar, atau dialog di dalam Provider/BLoC/Notifier/GetxController.
 
 ### 5.1 Provider
 
@@ -183,7 +184,7 @@
 
 * Utamakan animasi implisit, seperti AnimatedContainer, AnimatedOpacity, AnimatedSwitcher, dan AnimatedCrossFade.
 * Gunakan AnimationController hanya jika memang diperlukan.
-* Controller dan lifecycle animasi boleh dikelola di StatefulWidget sesuai bagian 5, bukan di Provider/BLoC.
+* Controller dan lifecycle animasi boleh dikelola di StatefulWidget sesuai bagian 5, bukan di class state management.
 * Pastikan controller dibersihkan dengan benar.
 * Hindari animasi yang menyebabkan rebuild berlebihan.
 * Evaluasi package animasi pihak ketiga sebelum menambahkannya, terutama dari sisi kebutuhan, pemeliharaan, dan keamanan.
@@ -214,7 +215,7 @@
 
 ### 11.1 Jenis Pengujian
 
-* Unit Test: prioritaskan untuk logic penting, Provider/BLoC, use case, dan repository.
+* Unit Test: prioritaskan untuk logic penting, Provider/BLoC/Notifier/GetxController, use case, dan repository.
 * Widget Test: gunakan untuk menguji komponen atau layar yang kritis.
 * Integration Test: gunakan untuk menguji alur utama yang membutuhkan verifikasi antarbagian sistem.
 * Buat test sesuai risiko dan fungsi yang diubah.
@@ -241,7 +242,7 @@
 
 ## 12. Keamanan dan Privasi
 
-* Jangan menempatkan secret, API key, atau token langsung di source code maupun repository.
+* Jangan menempatkan secret, secret API key, atau token langsung di source code maupun repository.
 * Simpan secret menggunakan secret manager atau mekanisme konfigurasi aman yang digunakan project.
 * Simpan token dan kredensial menggunakan secure storage, bukan penyimpanan biasa.
 * Gunakan HTTPS/TLS untuk komunikasi jaringan.
@@ -313,7 +314,7 @@
 
 * Jangan melakukan parsing, sorting, filtering data besar, atau I/O di build().
 * Jangan membuat Future, Stream, atau controller di build().
-* Hitung data turunan di Provider/BLoC saat data sumber berubah.
+* Hitung data turunan di layer state management saat data sumber berubah.
 
 ### 14.4 List dan Gambar
 
@@ -333,7 +334,7 @@
 
 * Pindahkan komputasi berat ke compute() atau Isolate.run(). Di web, compute() tetap berjalan di main thread dan Isolate.run() tidak didukung.
 * Gunakan debounce untuk pencarian dan input yang memicu request.
-* Bersihkan controller, subscription, dan timer melalui dispose() atau close().
+* Bersihkan controller, subscription, dan timer melalui dispose(), close(), onClose(), atau ref.onDispose().
 * Inisialisasi hanya kebutuhan penting sebelum frame pertama.
 
 ### 14.7 Pengukuran
@@ -368,7 +369,7 @@
 * Jangan mencampur Provider, BLoC, Riverpod, atau GetX untuk mengelola domain state yang sama.
 * Jangan menempatkan BuildContext atau logic UI (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`, SnackBar, dialog) di dalam Provider/BLoC/Notifier/GetxController.
 * Jangan mengakses datasource secara langsung dari UI.
-* Jangan membuat instance Provider di dalam build().
+* Jangan membuat instance Provider, BLoC, atau GetxController baru di dalam build().
 * Jangan mengarang struktur project, API, package, atau file yang tidak tersedia.
 * Jangan menjalankan project atau mengklaim verifikasi yang belum dilakukan.
 * Jangan menjalankan flutter analyze. Pemeriksaan ini dilakukan secara manual oleh pemilik project.
@@ -407,8 +408,8 @@
 
 ### 19.2 Aturan Validasi Temuan
 
-* **Confirmed**: bukti sumber lengkap + hasil terbatas teramati. Harus divalidasi oleh agent independen (bukan pencari).
-* **Needs Validation**: fakta belum terpecahkan persis, tanpa severity. Jangan naikkan ke confirmed tanpa verifikasi independen.
+* **Confirmed**: bukti sumber lengkap + hasil terbatas teramati. Harus divalidasi oleh agent independen (bukan pencari), atau manual oleh pemilik project sesuai 19.1.
+* **Needs Validation**: fakta belum terpecahkan persis, tanpa severity. Jangan naikkan ke confirmed tanpa verifikasi sesuai aturan Confirmed.
 * **Rejected**: kandidat terbantahkan dengan bukti. Catat alasan penolakan.
 * Severity = likelihood × impact. Jangan beri severity tanpa bukti dampak nyata.
 * Gap defense-in-depth = hardening note, bukan vulnerability.
