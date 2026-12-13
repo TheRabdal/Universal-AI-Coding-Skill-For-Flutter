@@ -18,8 +18,8 @@ ${langNote}
 - Standar StatelessWidget (StatefulWidget hanya untuk state/lifecycle murni UI; setState hanya untuk state visual lokal).
 - Provider untuk project tugas, BLoC/Riverpod untuk enterprise sesuai kebutuhan (atau ikuti state management yang sudah ada, termasuk GetX tanpa navigasi/dialog di controller); jangan campur di satu domain.
 - Terapkan alur UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
-- Anti-slop aktif: Kode sederhana, maksimal ~300 baris/file, tanpa komentar di dalam kode.
-- Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan flutter_secure_storage.
+- Anti-slop aktif: Kode sederhana, maksimal 300 baris/file, tanpa komentar di dalam kode.
+- Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan secure storage (contoh: flutter_secure_storage).
 - Batasan Eksekusi: AI tidak boleh menjalankan project, flutter analyze, atau build/run; Test Automation & Security Audit wajib izin eksplisit pengguna.
 
 Aturan lengkap tersedia di: .ktrrunner

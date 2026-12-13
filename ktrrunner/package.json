@@ -1,6 +1,6 @@
 {
   "name": "ktrrunner",
-  "version": "1.3.21",
+  "version": "1.5.3",
   "description": "Generate satu file .ktrrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {

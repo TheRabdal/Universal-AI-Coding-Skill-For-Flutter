@@ -152,20 +152,22 @@ export async function selectRadioItem(items, {
       }
       if (key && key.name === 'up') {
         activeIndex = (activeIndex - 1 + items.length) % items.length;
-      } else if (key && key.name === 'down') {
-        activeIndex = (activeIndex + 1) % items.length;
-      } else if (/^[1-9]$/.test(character || '')) {
-        const idx = Number(character) - 1;
-        if (idx < items.length) {
-          activeIndex = idx;
-          finish(items[activeIndex]);
-          return;
-        }
-      } else {
+        draw();
         return;
       }
-
-      draw();
+      if (key && key.name === 'down') {
+        activeIndex = (activeIndex + 1) % items.length;
+        draw();
+        return;
+      }
+      if (!/^[1-9]$/.test(character || '')) return;
+      const idx = Number(character) - 1;
+      if (idx >= items.length) {
+        draw();
+        return;
+      }
+      activeIndex = idx;
+      finish(items[activeIndex]);
     };
 
     emitKeypressEvents(input);
@@ -260,6 +262,23 @@ export async function selectCheckboxItems(items, {
       resolve(result);
     };
 
+    const toggleSelection = () => {
+      const idToToggle = ids[activeIndex];
+      if (selected.has(idToToggle)) {
+        selected.delete(idToToggle);
+        return;
+      }
+      selected.add(idToToggle);
+    };
+
+    const toggleAll = () => {
+      if (selected.size === items.length) {
+        selected.clear();
+        return;
+      }
+      ids.forEach((id) => selected.add(id));
+    };
+
     const onKeypress = (character, key) => {
       if ((key && key.ctrl && key.name === 'c') || (key && key.name === 'escape')) {
         finish(null);
@@ -271,20 +290,24 @@ export async function selectCheckboxItems(items, {
       }
       if (key && key.name === 'up') {
         activeIndex = (activeIndex - 1 + items.length) % items.length;
-      } else if (key && key.name === 'down') {
-        activeIndex = (activeIndex + 1) % items.length;
-      } else if ((key && key.name === 'space') || character === ' ') {
-        const idToToggle = ids[activeIndex];
-        if (selected.has(idToToggle)) selected.delete(idToToggle);
-        else selected.add(idToToggle);
-      } else if ((character || '').toLowerCase() === 'a') {
-        if (selected.size === items.length) selected.clear();
-        else ids.forEach((id) => selected.add(id));
-      } else {
+        draw();
         return;
       }
-
-      draw();
+      if (key && key.name === 'down') {
+        activeIndex = (activeIndex + 1) % items.length;
+        draw();
+        return;
+      }
+      if ((key && key.name === 'space') || character === ' ') {
+        toggleSelection();
+        draw();
+        return;
+      }
+      if ((character || '').toLowerCase() === 'a') {
+        toggleAll();
+        draw();
+        return;
+      }
     };
 
     emitKeypressEvents(input);

@@ -52,6 +52,19 @@
 
 * Perubahan AndroidManifest.xml, Info.plist, file Gradle, dan permission wajib dikonfirmasi terlebih dahulu.
 
+### 2.6 Multi-line Code Style
+
+* Satu baris hanya berisi satu statement atau satu deklarasi.
+* Semua blok (if, else, for, while, try, catch, function, method, class) wajib dipecah ke beberapa baris dan memakai {} jika sintaksnya mendukung.
+* Object, map, list, parameter, dan argument dengan lebih dari satu item ditulis satu item per baris.
+* Gunakan trailing comma pada item terakhir jika bahasanya mendukung.
+* Method chaining dengan lebih dari satu pemanggilan dipecah per baris.
+* Kondisi panjang dan ternary dipecah per baris. Ternary bersarang dilarang.
+* Beri satu baris kosong antar blok logic agar mudah dibaca.
+* Jangan menambahkan baris kosong berlebihan.
+* Terapkan pada kode baru atau kode yang diminta untuk diubah. Jangan memformat ulang file lain tanpa persetujuan.
+* Ikuti formatter project.
+
 ## 3. Alur Kerja AI
 
 * Baca dokumen aturan project ini sebelum mengubah kode.

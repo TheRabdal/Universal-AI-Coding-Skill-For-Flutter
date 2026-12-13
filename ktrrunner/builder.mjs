@@ -40,11 +40,12 @@ async function readAllMd(dirPath) {
     const full = path.join(dirPath, entry.name);
     if (entry.isDirectory()) {
       results.push(...await readAllMd(full));
-    } else if (entry.isFile() && entry.name.endsWith('.md')) {
-      if (IGNORE_MD.test(entry.name)) continue;
-      const content = await fs.readFile(full, 'utf-8');
-      results.push({ name: path.relative(CONTENT_ROOT, full), content });
+      continue;
     }
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+    if (IGNORE_MD.test(entry.name)) continue;
+    const content = await fs.readFile(full, 'utf-8');
+    results.push({ name: path.relative(CONTENT_ROOT, full), content });
   }
   return results;
 }

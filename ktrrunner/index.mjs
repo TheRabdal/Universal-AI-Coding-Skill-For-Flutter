@@ -26,26 +26,84 @@ async function selectAdapters(keys, uiLang = 'id') {
   });
 }
 
+async function promptAction() {
+  const chosen = await selectRadioItem([
+    { id: 'install', label: 'Install', desc: 'Pasang atau perbarui KtrRunner / Install or update' },
+    { id: 'uninstall', label: 'Remove', desc: 'Hapus KtrRunner yang terpasang / Uninstall installed rules' },
+  ], {
+    title: 'LANGKAH 1 · Pilih aksi / Select action',
+    prompt: 'Pilihan / Choice [1/2] (default: 1): ',
+    defaultIndex: 0,
+    controlsHint: '↑/↓: pindah • 1-2: cepat • Enter: pilih • Esc: batal',
+    uiLang: 'id',
+  });
+  return chosen ? chosen.id : null;
+}
+
+async function resolveLanguage(choice, action) {
+  if (choice === 'en') return { uiLang: 'en', selectedLang: 'en', langLabel: 'English' };
+  if (choice !== 'other') return { uiLang: 'id', selectedLang: 'id', langLabel: 'Bahasa Indonesia' };
+
+  const uiLang = 'en';
+  if (action === 'uninstall') return { uiLang, selectedLang: 'en', langLabel: 'English' };
+
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const customLang = (await new Promise((r) => {
+    rl.question(`  ${fmt.slate('│')}  Specify AI language (leave blank for English): `, r);
+  })).trim();
+  rl.close();
+  console.log(`  ${fmt.slate('│')}`);
+  return customLang
+    ? { uiLang, selectedLang: 'other', langLabel: customLang }
+    : { uiLang, selectedLang: 'en', langLabel: 'English' };
+}
+
+async function handleUninstall(scope, projectRoot, uiLang, t) {
+  const targetRoot = scope === 'global' ? HOME_DIR : projectRoot;
+  const detected = detectInstalledTargets(targetRoot);
+  if (detected.length === 0) {
+    console.log(fmt.yellow(t.uninstallNone(targetRoot)));
+    return;
+  }
+
+  const chosenIds = await selectCheckboxItems(detected, {
+    initiallySelected: detected.map((d) => d.id),
+    prompt: t.uninstallSelectPrompt,
+    emptyInputSelection: [],
+    selectionName: t.uninstallSelectName,
+    uiLang,
+  });
+  if (!chosenIds || chosenIds.length === 0) {
+    console.log(fmt.yellow(t.cancelled));
+    return;
+  }
+
+  const toRemove = detected.filter((d) => chosenIds.includes(d.id));
+  const confirmItem = await selectRadioItem([
+    { id: 'yes', label: t.uninstallConfirmYes },
+    { id: 'no', label: t.uninstallConfirmNo },
+  ], {
+    title: t.uninstallConfirmTitle(toRemove.length, targetRoot),
+    prompt: t.uninstallConfirmPrompt,
+    defaultIndex: 1,
+    uiLang,
+  });
+  if (!confirmItem || confirmItem.id !== 'yes') {
+    console.log(fmt.yellow(t.cancelled));
+    return;
+  }
+
+  await runUninstallation(scope, toRemove, projectRoot, uiLang);
+}
+
 async function showInteractiveMenu(projectRoot, forcedAction = null) {
   showWelcome(VERSION);
 
   let action = forcedAction;
+  if (!action) action = await promptAction();
   if (!action) {
-    const chosenActionItem = await selectRadioItem([
-      { id: 'install', label: 'Install', desc: 'Pasang atau perbarui KtrRunner / Install or update' },
-      { id: 'uninstall', label: 'Remove', desc: 'Hapus KtrRunner yang terpasang / Uninstall installed rules' },
-    ], {
-      title: 'LANGKAH 1 · Pilih aksi / Select action',
-      prompt: 'Pilihan / Choice [1/2] (default: 1): ',
-      defaultIndex: 0,
-      controlsHint: '↑/↓: pindah • 1-2: cepat • Enter: pilih • Esc: batal',
-      uiLang: 'id',
-    });
-    if (!chosenActionItem) {
-      console.log(fmt.yellow('  ✖ Pemilihan dibatalkan.'));
-      return;
-    }
-    action = chosenActionItem.id;
+    console.log(fmt.yellow('  ✖ Pemilihan dibatalkan.'));
+    return;
   }
 
   const chosenLangItem = await selectRadioItem([
@@ -65,30 +123,7 @@ async function showInteractiveMenu(projectRoot, forcedAction = null) {
     return;
   }
 
-  let uiLang = 'id';
-  let selectedLang = 'id';
-  let langLabel = 'Bahasa Indonesia';
-
-  if (chosenLangItem.id === 'en') {
-    uiLang = 'en';
-    selectedLang = 'en';
-    langLabel = 'English';
-  } else if (chosenLangItem.id === 'other') {
-    uiLang = 'en';
-    if (action !== 'uninstall') {
-      const rl = createInterface({ input: process.stdin, output: process.stdout });
-      const customLang = (await new Promise((r) => {
-        rl.question(`  ${fmt.slate('│')}  Specify AI language (leave blank for English): `, r);
-      })).trim();
-      rl.close();
-      selectedLang = customLang ? 'other' : 'en';
-      langLabel = customLang || 'English';
-      console.log(`  ${fmt.slate('│')}`);
-    } else {
-      selectedLang = 'en';
-      langLabel = 'English';
-    }
-  }
+  const { uiLang, selectedLang, langLabel } = await resolveLanguage(chosenLangItem.id, action);
 
   const t = UI_MESSAGES[uiLang];
   const chosenScopeItem = await selectRadioItem([
@@ -113,41 +148,7 @@ async function showInteractiveMenu(projectRoot, forcedAction = null) {
   }
 
   if (action === 'uninstall') {
-    const targetRoot = selectedScope === 'global' ? HOME_DIR : projectRoot;
-    const detected = detectInstalledTargets(targetRoot);
-    if (detected.length === 0) {
-      console.log(fmt.yellow(t.uninstallNone(targetRoot)));
-      return;
-    }
-
-    const chosenIds = await selectCheckboxItems(detected, {
-      initiallySelected: detected.map((d) => d.id),
-      prompt: t.uninstallSelectPrompt,
-      emptyInputSelection: [],
-      selectionName: t.uninstallSelectName,
-      uiLang,
-    });
-    if (!chosenIds || chosenIds.length === 0) {
-      console.log(fmt.yellow(t.cancelled));
-      return;
-    }
-
-    const toRemove = detected.filter((d) => chosenIds.includes(d.id));
-    const confirmItem = await selectRadioItem([
-      { id: 'yes', label: t.uninstallConfirmYes },
-      { id: 'no', label: t.uninstallConfirmNo },
-    ], {
-      title: t.uninstallConfirmTitle(toRemove.length, targetRoot),
-      prompt: t.uninstallConfirmPrompt,
-      defaultIndex: 1,
-      uiLang,
-    });
-    if (!confirmItem || confirmItem.id !== 'yes') {
-      console.log(fmt.yellow(t.cancelled));
-      return;
-    }
-
-    await runUninstallation(selectedScope, toRemove, projectRoot, uiLang);
+    await handleUninstall(selectedScope, projectRoot, uiLang, t);
     return;
   }
 

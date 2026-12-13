@@ -121,6 +121,8 @@ flowchart TD
 
 ## 🏛️ Pilar Standar Utama
 
+> **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, `.draft` selalu menang. Detail teknis di `references/` bersifat turunan dan subordinat, bukan aturan master tambahan.
+
 ### 1. Standar Wajib Flutter & Dart
 - **Standar `StatelessWidget`**: `StatelessWidget` adalah standar utama. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal.
 - **Pemisahan State**: State dikelola lewat `Provider` (default tugas), `BLoC` / `Riverpod` (enterprise), atau ikuti state management yang sudah dipakai project (termasuk `GetX` dengan aturan ketat tanpa logic UI/navigasi di controller). Tidak boleh mencampur state management berbeda pada satu domain.
@@ -167,9 +169,9 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 
 ### 4. Security Audit Engine
 - **Zero Hardcoded Secrets**: Dilarang meletakkan token, API key, atau password di kode sumber.
-- **Penyimpanan Aman**: Wajib menggunakan `flutter_secure_storage` untuk data rahasia (bukan `SharedPreferences`).
-- **Network Resilience**: Wajib HTTPS/TLS, Certificate Pinning untuk endpoint kritis, timeout request, dan sanitasi input.
-- **Obfuscation**: Release build wajib menyertakan flag `--obfuscate --split-debug-info`.
+- **Penyimpanan Aman**: Data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
+- **Network Resilience**: Wajib HTTPS/TLS, timeout request, dan sanitasi input. Detail pengerasan seperti certificate pinning ada di `references/security-audit.md`.
+- **Obfuscation**: Detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di `references/security-audit.md`.
 
 ### 5. Batasan Eksekusi & Persetujuan
 AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi** secara lokal.
@@ -352,10 +354,10 @@ ElevatedButton(
 
 | Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar KtrRunner) |
 | :--- | :--- | :--- |
-| **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan `FlutterSecureStorage` yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
+| **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan secure storage (mis. `FlutterSecureStorage`) yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
 | **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
-| **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, Certificate Pinning untuk endpoint kritis, timeout eksplisit, sanitasi respons. |
-| **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Wajib mengaktifkan `--obfuscate --split-debug-info=symbols/` pada release build. |
+| **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, timeout eksplisit, sanitasi respons (detail pengerasan seperti certificate pinning di `references/security-audit.md`). |
+| **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Detail pengerasan rilis (`--obfuscate --split-debug-info=symbols/`) ada di `references/security-audit.md`. |
 
 ---
 
