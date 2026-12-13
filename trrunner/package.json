@@ -33,6 +33,13 @@
     "dart",
     "trrunner"
   ],
+    "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git",
+    "directory": "trrunner"
+  },
+  "homepage": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter#readme",
+  "bugs": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues",
   "license": "MIT",
   "author": "TheRabdal"
 }
