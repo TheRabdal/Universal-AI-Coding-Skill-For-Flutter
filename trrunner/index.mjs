@@ -279,10 +279,9 @@ async function main() {
   if (args.includes('--help') || args.includes('-h')) {
     showWelcome(VERSION);
     console.log(`${fmt.bold('PENGGUNAAN')}
-  npx trrunner            Jalankan wizard interaktif (Install / Remove)
-  npx trrunner install    Langsung masuk ke wizard pasang / perbarui skill
-  npx trrunner uninstall  Langsung masuk ke wizard hapus skill terpasang
-  npx trrunner mcp        Jalankan MCP server mode stdio (untuk agent)
+  trrunner               Jalankan wizard interaktif (Install / Remove)
+  trrunner install       Langsung masuk ke wizard pasang / perbarui skill
+  trrunner uninstall     Langsung masuk ke wizard hapus skill terpasang
 
   Urutan:
     Welcome -> Install / Remove -> Bahasa -> Cakupan -> Platform AI -> Loading -> Selesai
@@ -300,11 +299,6 @@ async function main() {
     return;
   }
 
-  if (args[0] === 'mcp') {
-    await import('./mcp-server.mjs');
-    return;
-  }
-
   const projectRoot = process.cwd();
   if (args.includes('--uninstall') || args.includes('-u') || args[0] === 'uninstall') {
     await showInteractiveMenu(projectRoot, 'uninstall');
@@ -317,7 +311,7 @@ async function main() {
   }
 
   if (args.length > 0) {
-    throw new Error('Gunakan perintah trrunner, install, uninstall, mcp, --uninstall, --help, atau --version.');
+    throw new Error('Gunakan perintah trrunner, install, uninstall, --uninstall, --help, atau --version.');
   }
 
   await showInteractiveMenu(projectRoot);

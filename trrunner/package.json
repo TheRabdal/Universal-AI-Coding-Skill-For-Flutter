@@ -1,0 +1,38 @@
+{
+  "name": "trrunner",
+  "version": "1.5.3",
+  "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
+  "type": "module",
+  "bin": {
+    "trrunner": "index.mjs"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "files": [
+    "index.mjs",
+    "i18n.mjs",
+    "ui.mjs",
+    "builder.mjs",
+    "adapters.mjs",
+    "installer.mjs",
+    "prepare-package.mjs",
+    "resources"
+  ],
+  "scripts": {
+    "test": "node index.mjs --help",
+    "prepack": "node prepare-package.mjs",
+    "postpack": "node prepare-package.mjs --clean"
+  },
+  "keywords": [
+    "ai-coding",
+    "agent-skills",
+    "anti-slop",
+    "security-audit",
+    "flutter",
+    "dart",
+    "trrunner"
+  ],
+  "license": "MIT",
+  "author": "TheRabdal"
+}
