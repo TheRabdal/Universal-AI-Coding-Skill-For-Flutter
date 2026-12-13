@@ -2,18 +2,18 @@
 
 ## Flutter/Dart
 
-Untuk project Flutter/Dart, gunakan layer wajib:
+Untuk project Flutter/Dart yang menerapkan arsitektur berlapis, gunakan layer:
 
-- **Presentation:** screen/page, widget, dan Provider/BLoC.
-- **Domain:** entity/model, usecase, dan interface repository.
+- **Presentation:** screen/page, widget, dan penghubung state dengan UI (Provider/BLoC).
+- **Domain:** entity/model, usecase, dan kontrak/interface repository.
 - **Data:** implementasi repository, datasource remote/local, DTO, dan mapper.
 
-Alur wajib adalah **UI -> state -> usecase -> repository interface -> datasource**. UI dan state tidak boleh mengakses datasource langsung. Setiap layer bergantung pada layer di bawahnya melalui interface.
+Alur dependensi yang diutamakan adalah **UI -> State Management -> Use Case -> Repository -> Data Source**. UI tidak boleh mengakses datasource secara langsung, dan domain harus bergantung pada abstraksi, bukan implementasi data. Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
 
-- Gunakan `get_it` untuk service, repository, dan usecase. Registrasikan dependency di satu service locator, bukan tersebar.
-- Setiap fitur adalah modul mandiri dengan batas yang jelas. Komunikasi antar-modul melalui interface; hindari import langsung implementasi modul lain.
+- Gunakan `get_it` sebagai service locator jika sudah menjadi pilihan project atau dibutuhkan skalanya; daftarkan dependency pada satu tempat yang jelas. Untuk project Riverpod yang mengelola dependency via Provider atau GetX yang memakai `Bindings`, jangan menambah `get_it` secara ganda.
+- Pisahkan fitur berdasarkan tanggung jawab dan batas modul yang masuk akal dengan kontrak komunikasi yang jelas; jangan membuat modul atau DI tambahan tanpa kebutuhan nyata.
 - Interface repository berada di domain; implementasinya di data agar dapat diganti tanpa mengubah domain.
-- Satu domain state dimiliki satu Provider atau satu BLoC, tidak keduanya.
+- Satu domain state dimiliki satu state management (Provider, BLoC, Riverpod, atau GetX), tidak boleh dicampur.
 - Terapkan lifecycle sesuai aturan Flutter di `flutter-standards.md`.
 
 Sebelum perubahan, petakan arsitektur existing. Terapkan aturan wajib ini pada kode baru dan perubahan yang diminta. Jangan melakukan migrasi besar atau memindahkan kode yang tidak terkait secara diam-diam; jelaskan bukti/dampak dan minta persetujuan untuk perubahan luas.

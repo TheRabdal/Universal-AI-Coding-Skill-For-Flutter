@@ -1,22 +1,22 @@
 <p align="center">
-  <img src="assets/krunner-banner.svg" alt="KRunner — Universal AI Coding Skill For Flutter" width="100%" />
+  <img src="assets/ktrrunner-banner.svg" alt="KtrRunner — Universal AI Coding Skill For Flutter" width="100%" />
 </p>
 
 <div align="center">
 
-# 🚀 KRunner
+# 🚀 KtrRunner
 ### Universal AI Coding Skill For Flutter
 
 **Standar AI coding presisi tinggi untuk ekosistem Flutter & Dart.**  
-Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution Mode** ke dalam satu file standar `.krunner` yang dapat dipahami oleh AI mana pun.
+Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution Mode** ke dalam satu file standar `.ktrrunner` yang dapat dipahami oleh AI mana pun.
 
 ```bash
-krunner
+ktrrunner
 ```
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](krunner/package.json)
+[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](ktrrunner/package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
 
@@ -55,22 +55,21 @@ Seringkali AI menghasilkan kode Flutter yang:
 
 ## ⚡ Cara Pakai Cepat
 
-Setelah KRunner tersedia di `PATH`, jalankan satu-satunya perintah CLI ini di root project Flutter Anda:
+Setelah KtrRunner tersedia di `PATH`, jalankan satu-satunya perintah CLI ini di root project Flutter Anda:
 
 ```bash
-krunner
+ktrrunner
 ```
 
-Wizard berjalan berurutan: **Welcome -> Bahasa -> Cakupan instalasi -> Platform AI -> Additional Skills opsional -> Loading instalasi -> Selesai**. Pilihan platform dan additional-skill menggunakan checkbox; jika tidak ada additional-skill, langkah tersebut otomatis dilewati.
+Wizard berjalan berurutan: **Welcome -> Bahasa (`Indonesia / English / Lainnya`, bahasa CLI otomatis mengikuti pilihan dan default ke `English` untuk pilihan `Lainnya`) -> Cakupan instalasi -> Platform AI -> Loading instalasi -> Selesai**. Pilihan platform menggunakan checkbox.
 
 ### Apa yang Terjadi?
-Setelah pilihan selesai, satu file `.krunner` dibuat dengan urutan sumber:
-1. **Aturan master pengguna (`.draft/rules coding by TheRabdal.md`)** — sumber utama dan otoritatif.
+Setelah pilihan selesai, satu file `.ktrrunner` dibuat dengan urutan sumber:
+1. **Aturan master pengguna (`.draft/CODING_RULES_byTheRabdal.md`)** — sumber utama dan otoritatif.
 2. **Aturan pendukung (`SKILL.md`)**
 3. **Semua referensi teknis (`references/`)**
-4. **Additional-skill yang dipilih (`additional-skills/`)** — satu folder skill atau file Markdown per skill; opsional, jika tidak ada langkahnya dilewati.
 
-Setelah file `.krunner` ada di project Anda, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan otomatis mendeteksi dan tunduk pada aturan tersebut!**
+Setelah file `.ktrrunner` ada di project Anda, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan otomatis mendeteksi dan tunduk pada aturan tersebut!**
 
 ---
 
@@ -82,15 +81,14 @@ flowchart TD
         A[.draft/<br/>Aturan Master]
         B[SKILL.md<br/>Aturan Pendukung]
         C[references/<br/>Referensi Teknis]
-        D[additional-skills/<br/>Opsional, dipilih pengguna]
     end
 
-    subgraph CLI[" CLI krunner "]
-        E["krunner"]
+    subgraph CLI[" CLI ktrrunner "]
+        E["ktrrunner"]
     end
 
     subgraph Target[" Project Target "]
-        F[(".krunner<br/>(Single Source of Truth)")]
+        F[(".ktrrunner<br/>(Single Source of Truth)")]
     end
 
     subgraph Agents[" AI Coding Agents "]
@@ -104,7 +102,6 @@ flowchart TD
     A --> E
     B --> E
     C --> E
-    D -.->|Opsional| E
     E -->|Bundling Bersih| F
     F -->|Dibaca & Dipatuhi| G1
     F -->|Dibaca & Dipatuhi| G2
@@ -118,10 +115,10 @@ flowchart TD
 ## 🏛️ Pilar Standar Utama
 
 ### 1. Standar Wajib Flutter & Dart
-- **100% `StatelessWidget`**: Penggunaan `StatefulWidget` dan `setState()` dilarang keras.
-- **Pemisahan State**: State dikelola lewat `Provider` (untuk tugas/ringan) atau `BLoC` (untuk skala enterprise). Tidak boleh dicampur pada satu domain yang sama.
-- **Animasi Bersih**: Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, dll.). `AnimationController` dikelola di Provider/BLoC dengan lifecycle dan dispose yang valid.
-- **Service Locator**: Wajib menggunakan `get_it` secara terpusat.
+- **Standar `StatelessWidget`**: `StatelessWidget` adalah standar utama. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal.
+- **Pemisahan State**: State dikelola lewat `Provider` (default tugas), `BLoC` / `Riverpod` (enterprise), atau ikuti state management yang sudah dipakai project (termasuk `GetX` dengan aturan ketat tanpa logic UI/navigasi di controller). Tidak boleh mencampur state management berbeda pada satu domain.
+- **Animasi Bersih**: Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` sesuai aturan state UI (bukan di Provider/BLoC) dan pastikan `dispose()`.
+- **Service Locator**: Gunakan `get_it` secara terpusat jika sudah menjadi pilihan atau dibutuhkan skala project.
 
 ### 2. Alur Arsitektur Berlapis
 
@@ -153,7 +150,8 @@ sequenceDiagram
 
 ### 3. Anti-Slop Filter
 AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
-- Tidak ada komentar untuk hal yang obvious.
+- Tidak ada komentar di dalam kode.
+- Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan.
 - Tidak ada nama variabel generik seperti `data1`, `temp`, `myHandler`.
 - Tidak ada fallback silent yang menyembunyikan error.
 - Jangan mengarang file, API, atau konfigurasi; tanyakan jika target tidak ada atau konteks ambigu.
@@ -166,24 +164,24 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 - **Network Resilience**: Wajib HTTPS/TLS, Certificate Pinning untuk endpoint kritis, timeout request, dan sanitasi input.
 - **Obfuscation**: Release build wajib menyertakan flag `--obfuscate --split-debug-info`.
 
-### 5. Strict Execution Mode
-AI **tidak menjalankan aplikasi/project secara lokal** dan **tidak menjalankan server atau build lokal**. 
-- AI melakukan inspeksi statis dan review; pemeriksaan format/analyze dapat dilakukan sesuai tooling project.
-- AI tidak menjalankan test; test dijalankan manual oleh pemilik project dan melalui pipeline CI/CD.
-- Build, compile, dan end-to-end quality gate sepenuhnya diserahkan kepada **CI/CD Pipeline**.
+### 5. Batasan Eksekusi & Persetujuan
+AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi** secara lokal.
+- AI melakukan inspeksi dan review statis; `flutter analyze` dijalankan manual oleh pemilik project.
+- Eksekusi **Test Automation** dan **Security Audit Skill** oleh AI wajib mendapatkan persetujuan eksplisit pengguna (setelah AI menjelaskan jenis, cakupan, dan perintahnya).
+- Operasi Git yang mengubah repository (commit, push, merge, rebase, reset, stash, ganti branch) maupun hapus/pindah/rename file juga wajib persetujuan eksplisit pengguna.
 
 ---
 
 ## ⚖️ Perbandingan Sebelum & Sesudah
 
-Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **KRunner**:
+Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **KtrRunner**:
 
 ### 1. State Management & Widget Lifecycle
 
 <table>
 <tr>
 <th width="50%">❌ Sebelum (AI Slop Default)</th>
-<th width="50%">✅ Sesudah (Standar KRunner)</th>
+<th width="50%">✅ Sesudah (Standar KtrRunner)</th>
 </tr>
 <tr>
 <td>
@@ -234,8 +232,8 @@ class _ProductPageState extends State<ProductPage> {
 <td>
 
 ```dart
-// 100% StatelessWidget!
-// UI hanya membaca state & menampilkan 4 status wajib
+// Standar StatelessWidget!
+// UI hanya membaca state & menampilkan status yang relevan
 class ProductScreen extends StatelessWidget {
   const ProductScreen({super.key});
 
@@ -274,7 +272,7 @@ class ProductScreen extends StatelessWidget {
 🔴 <b>Kelemahan:</b> Memory leak, logika bercampur di UI, tidak ada unit test, setState memicu re-render seluruh halaman.
 </td>
 <td>
-🟢 <b>Keunggulan:</b> 100% Stateless, rendering reaktif terarah, 4 status terjamin (loading, empty, error, success), testable.
+🟢 <b>Keunggulan:</b> Standar Stateless, rendering reaktif terarah, status UI jelas (loading, empty, error, success), testable.
 </td>
 </tr>
 </table>
@@ -345,10 +343,10 @@ ElevatedButton(
 
 ### 3. Keamanan & Manajemen Kredensial
 
-| Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar KRunner) |
+| Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar KtrRunner) |
 | :--- | :--- | :--- |
 | **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan `FlutterSecureStorage` yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
-| **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Diambil melalui environment variables / runtime secrets (`--dart-define`). |
+| **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
 | **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, Certificate Pinning untuk endpoint kritis, timeout eksplisit, sanitasi respons. |
 | **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Wajib mengaktifkan `--obfuscate --split-debug-info=symbols/` pada release build. |
 
@@ -424,7 +422,7 @@ AnimatedContainer(
 ```text
 Universal-AI-Coding-Skill/
 ├── .draft/
-│   └── rules coding by TheRabdal.md # Aturan master; sumber utama semua aturan
+│   └── CODING_RULES_byTheRabdal.md  # Aturan master; sumber utama semua aturan
 ├── SKILL.md                         # Aturan pendukung Universal AI Coding
 ├── references/                      # Modul referensi teknis spesifik
 │   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
@@ -435,12 +433,11 @@ Universal-AI-Coding-Skill/
 │   ├── security-audit.md            # Standar audit keamanan kode
 │   ├── strict-execution.md          # Ketentuan Strict Execution Mode
 │   └── anti-slop.md                 # Ringkasan filter anti-slop
-├── krunner/                         # Zero-dependency CLI generator (.krunner)
+├── ktrrunner/                       # Zero-dependency CLI generator (.ktrrunner)
 │   ├── index.mjs                    # Source code CLI
 │   ├── package.json                 # Metadata npm
 │   └── prepare-package.mjs          # Menyiapkan sumber aturan saat npm pack
-├── additional-skills/               # Skill tambahan opsional (jika tersedia)
-├── assets/                          # Banner resmi KRunner (krunner-banner.svg)
+├── assets/                          # Banner resmi KtrRunner (ktrrunner-banner.svg)
 └── VERSION                          # Sumber versi tunggal
 ```
 
@@ -448,7 +445,7 @@ Universal-AI-Coding-Skill/
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `krunner` dan memilih platform yang Anda inginkan, **KRunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
+Dengan menjalankan `ktrrunner` dan memilih platform yang Anda inginkan, **KtrRunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
 
 | Platform AI | File / Adapter Otomatis | Status Dukungan |
 |:---|:---|:---:|
@@ -458,13 +455,13 @@ Dengan menjalankan `krunner` dan memilih platform yang Anda inginkan, **KRunner*
 | **Google Antigravity & Gemini CLI** | `.gemini/skills/universal-ai-coding/` | ✅ Penuh (Native) |
 | **OpenCode** | `.opencode/skills/` & `instructions.md` | ✅ Penuh (Native) |
 | **Kiro AI** | `.kiro/rules.md` | ✅ Penuh (Native) |
-| **Ollama (Local LLM)** | `Modelfile.krunner` (Ollama Model Builder) | ✅ Penuh (Native) |
-| **9router & OmniRoute** | `.omniroute/` & `krunner-system-prompt.txt` | ✅ Penuh (Native) |
+| **Ollama (Local LLM)** | `Modelfile.ktrrunner` (Ollama Model Builder) | ✅ Penuh (Native) |
+| **9router & OmniRoute** | `.omniroute/` & `ktrrunner-system-prompt.txt` | ✅ Penuh (Native) |
 | **Nvidia NIM & AI Workbench** | `.nvidia/prompt.md` | ✅ Penuh (Native) |
-| **CommandCode & Continue.dev** | `.continue/rules/krunner.md` | ✅ Penuh (Native) |
+| **CommandCode & Continue.dev** | `.continue/rules/ktrrunner.md` | ✅ Penuh (Native) |
 | **Windsurf Cascade** | `.windsurfrules` | ✅ Penuh (Native) |
 | **Universal Codex Agent** | `.agents/skills/universal-ai-coding/` | ✅ Penuh (Native) |
-| **Universal Master** | `.krunner` (Single Source of Truth) | ✅ Penuh (Semua AI) |
+| **Universal Master** | `.ktrrunner` (Single Source of Truth) | ✅ Penuh (Semua AI) |
 
 ---
 

@@ -88,10 +88,10 @@
 * Project tugas: project untuk belajar, kuliah, atau latihan yang tidak dipakai pengguna nyata.
 * Project enterprise: project untuk production, dipakai pengguna nyata, atau dikerjakan tim.
 * Jika kategori tidak jelas, tanyakan kepada pengguna.
-* Project yang sudah memakai state management lain, seperti Riverpod atau GetX, tetap mengikutinya.
-* Project tugas: gunakan Provider untuk state management.
-* Project enterprise: gunakan BLoC apabila memang dibutuhkan oleh skala dan kompleksitas project.
-* Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
+* Project yang sudah memakai state management tertentu, seperti Provider, BLoC, Riverpod, atau GetX, wajib tetap mengikutinya.
+* Project tugas: gunakan Provider sebagai default; Riverpod (untuk belajar/pola reaktif) atau GetX (untuk MVP cepat dengan aturan ketat) dapat digunakan jika dipilih/diminta.
+* Project enterprise: gunakan BLoC atau Riverpod apabila dibutuhkan oleh skala dan kompleksitas project. GetX tidak disarankan sebagai pilihan awal enterprise baru, tetapi tetap didukung dengan aturan ketat jika project existing sudah memakainya.
+* Jangan mencampur state management berbeda (Provider, BLoC, Riverpod, GetX) untuk mengelola domain state yang sama.
 * Jangan menambahkan pola arsitektur atau layer hanya untuk memenuhi suatu pola.
 * Ikuti struktur dan pendekatan arsitektur yang sudah diterapkan project.
 
@@ -145,6 +145,22 @@
 * Sediakan state yang relevan, seperti loading, success, error, dan empty.
 * Pisahkan tanggung jawab antara pengelolaan state dan tampilan UI.
 
+### 5.3 Riverpod
+
+* Gunakan bagian ini untuk project yang menggunakan Riverpod.
+* Gunakan `ConsumerWidget` atau `Consumer` sebagai standar (`ConsumerStatefulWidget` hanya untuk state dan lifecycle yang murni milik UI).
+* Gunakan `ref.watch()` di `build()` untuk membaca state, `ref.read()` hanya di callback untuk menjalankan aksi, dan `ref.listen()` di UI untuk efek satu kali (navigasi, SnackBar, dialog).
+* Gunakan `Notifier` atau `AsyncNotifier` (atau `StateNotifier` jika kode existing memakainya) untuk state kompleks, dan tangani `AsyncValue` (`loading`, `data`, `error`) dengan jelas.
+* Jangan memicu mutasi state atau side-effect langsung di dalam `build()`, dan jangan menyimpan `BuildContext` di dalam Provider/Notifier.
+
+### 5.4 GetX
+
+* Gunakan bagian ini untuk project yang menggunakan GetX.
+* Gunakan `StatelessWidget` atau `GetView<T>` dengan `Obx` atau `GetBuilder` (hindari `StatefulWidget` untuk data aplikasi).
+* Satu `GetxController` menangani satu domain state; bersihkan stream, timer, dan resource di `onClose()`.
+* Dilarang memanggil `Get.to()`, `Get.snackbar()`, `Get.dialog()`, atau menyimpan `BuildContext` di dalam `GetxController`; efek UI tetap ditangani di layer UI.
+* Daftarkan dependency melalui `Bindings` (atau `get_it` jika sudah menjadi standar project) dan hindari pemanggilan `Get.find()` liar di dalam `build()`.
+
 ## 6. UI dan Layout
 
 * Pertahankan konsistensi desain dan pola layout yang sudah digunakan project.
@@ -175,7 +191,7 @@
 ## 9. Dependency Injection dan Modularisasi
 
 * Terapkan bagian ini apabila skala dan kebutuhan project memerlukannya.
-* Gunakan get_it sebagai service locator jika sudah menjadi pilihan project.
+* Gunakan `get_it` sebagai service locator jika sudah menjadi pilihan project. Untuk project Riverpod yang sudah mengelola dependency via Provider atau GetX yang memakai `Bindings`, jangan menambah `get_it` secara ganda.
 * Daftarkan dependency pada satu tempat yang jelas.
 * Pisahkan fitur berdasarkan tanggung jawab dan batas modul yang masuk akal.
 * Komunikasi antar-modul sebaiknya menggunakan kontrak yang jelas.
@@ -287,8 +303,8 @@
 
 ### 14.2 Rebuild
 
-* Gunakan context.select(), Selector, atau BlocSelector jika widget hanya membutuhkan sebagian state.
-* Letakkan context.watch(), Consumer, atau BlocBuilder sedekat mungkin dengan widget yang berubah.
+* Gunakan `context.select()`, `Selector`, `BlocSelector`, atau `ref.select()` jika widget hanya membutuhkan sebagian state.
+* Letakkan `context.watch()`, `Consumer`, `BlocBuilder`, atau `Obx` sedekat mungkin dengan widget terkecil yang berubah.
 * Gunakan parameter child pada Consumer, Selector, dan AnimatedBuilder untuk bagian yang tidak berubah.
 * Pecah UI menjadi class widget, bukan method yang mengembalikan widget.
 * Gunakan const jika memungkinkan.
@@ -349,8 +365,8 @@
 
 * Jangan menggunakan StatefulWidget atau setState() di luar ketentuan bagian 5.
 * Jangan menempatkan state aplikasi dan logic bisnis di dalam widget.
-* Jangan mencampur Provider dan BLoC untuk mengelola domain state yang sama.
-* Jangan menempatkan BuildContext atau logic UI di dalam Provider/BLoC.
+* Jangan mencampur Provider, BLoC, Riverpod, atau GetX untuk mengelola domain state yang sama.
+* Jangan menempatkan BuildContext atau logic UI (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`, SnackBar, dialog) di dalam Provider/BLoC/Notifier/GetxController.
 * Jangan mengakses datasource secara langsung dari UI.
 * Jangan membuat instance Provider di dalam build().
 * Jangan mengarang struktur project, API, package, atau file yang tidak tersedia.

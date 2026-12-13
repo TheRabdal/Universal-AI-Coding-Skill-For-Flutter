@@ -1,16 +1,16 @@
 # Standar Flutter dan Dart
 
-Berlaku wajib untuk project Flutter/Dart. Baca aturan project seperti `rules coding by TheRabdal.txt` sebelum perubahan; jika ada aturan project yang lebih ketat, ikuti aturan tersebut. Jangan melemahkan larangan di bawah berdasarkan preferensi pribadi.
+Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULES_byTheRabdal.md` sebelum perubahan; jika ada aturan project yang lebih ketat, ikuti aturan tersebut. Jangan melemahkan larangan di bawah berdasarkan preferensi pribadi.
 
 ## Konteks dan state
 
-- Sebelum coding, tentukan apakah project/tugas termasuk tugas biasa atau enterprise. Jika tidak jelas dan pilihan memengaruhi implementasi, tanyakan kepada pengguna.
-- Semua widget wajib `StatelessWidget`. `StatefulWidget` dan `setState()` dilarang.
-- Pindahkan state dan lifecycle ke Provider untuk tugas serta state ringan/shared seperti theme, session, atau setting; gunakan BLoC untuk enterprise/bahan belajar. Jangan mencampur Provider dan BLoC pada domain state yang sama.
-- Provider adalah satu-satunya state management untuk tugas biasa. Jangan menambah state management lain ke domain yang sudah dikelola.
+- Sebelum coding, tentukan apakah project termasuk kategori tugas (belajar/kuliah/latihan) atau enterprise (production/dipakai pengguna nyata/tim). Jika tidak jelas, tanyakan kepada pengguna.
+- Gunakan `StatelessWidget` sebagai standar. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal, bukan data aplikasi atau business logic.
+- Project tugas menggunakan Provider sebagai default (atau Riverpod/GetX jika dipilih); project enterprise menggunakan BLoC atau Riverpod apabila dibutuhkan oleh skala dan kompleksitas project. GetX tidak disarankan sebagai pilihan awal enterprise baru, tetapi tetap didukung dengan aturan ketat jika project existing sudah memakainya. Jangan mencampur state management berbeda pada domain state yang sama.
+- Satu domain state dikelola satu state management; jangan menambah state management lain ke domain yang sudah dikelola.
 - Widget hanya menampilkan state dan meneruskan aksi; jangan letakkan business logic atau lifecycle widget di dalam widget.
 - State harus private dan diakses lewat getter. Perubahan state dilakukan lewat method yang jelas dan `notifyListeners()` atau `emit`.
-- Provider/BLoC tidak boleh menyimpan `BuildContext` atau menjalankan navigasi, dialog, dan SnackBar.
+- Provider/BLoC/Notifier/GetxController tidak boleh menyimpan `BuildContext` atau menjalankan navigasi, dialog, dan SnackBar (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`).
 - Jangan panggil `notifyListeners()` saat state tidak berubah, di `build()`, atau di getter.
 
 ## Provider
@@ -31,40 +31,49 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan project seperti `rules cod
 - UI harus menangani loading, success, error, dan empty state.
 - Test BLoC dan perilaku builder/listener/consumer yang digunakan.
 
+## Riverpod
+
+- Gunakan `ConsumerWidget` atau `Consumer` sebagai standar (`ConsumerStatefulWidget` hanya untuk state dan lifecycle murni UI).
+- `ref.watch()` hanya di `build()` untuk membaca state; `ref.read()` hanya di callback aksi; `ref.listen()` di UI untuk efek sekali jalan (navigasi, SnackBar, dialog).
+- Gunakan `Notifier` atau `AsyncNotifier` (atau `StateNotifier` jika kode existing memakainya) dan tangani `AsyncValue` (`loading`, `data`, `error`). Jangan memicu mutasi state langsung di `build()` atau menyimpan `BuildContext` di Provider/Notifier.
+
+## GetX
+
+- Gunakan `StatelessWidget` atau `GetView<T>` dengan `Obx` atau `GetBuilder` (hindari `StatefulWidget` untuk data aplikasi).
+- Satu `GetxController` untuk satu domain state; bersihkan stream, timer, dan resource di `onClose()`.
+- Dilarang memanggil `Get.to()`, `Get.snackbar()`, `Get.dialog()`, atau menyimpan `BuildContext` di dalam `GetxController`.
+- Daftarkan dependency melalui `Bindings` (atau `get_it` jika sudah standar project—jangan dobel) dan hindari `Get.find()` liar di dalam `build()`.
+
 ## Arsitektur, DI, dan animasi
 
-- Ikuti arsitektur wajib pada `architecture.md`: presentation, domain, data; alur UI -> state -> usecase -> repository -> datasource.
-- Gunakan `get_it` untuk service, repository, dan usecase; daftarkan di satu service locator.
-- Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, jangan tempatkan di widget; kelola di Provider/BLoC dengan mekanisme `vsync_provider` atau yang setara dan dispose dengan benar.
-- Package animasi pihak ketiga hanya boleh digunakan setelah evaluasi keamanan dan pemeliharaan.
+- Terapkan arsitektur pada `architecture.md` (presentation, domain, data; alur `UI -> State Management -> Use Case -> Repository -> Data Source`) bila project menerapkan arsitektur berlapis. Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
+- Gunakan `get_it` sebagai service locator jika sudah menjadi pilihan project atau dibutuhkan skalanya (hindari double DI jika dependency sudah dikelola Riverpod Provider atau GetX `Bindings`).
+- Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` (bukan di Provider/BLoC) dan pastikan controller dibersihkan melalui `dispose()`.
+- Package animasi pihak ketiga hanya boleh digunakan setelah evaluasi kebutuhan, pemeliharaan, dan keamanan.
 - Animasi tidak boleh menyebabkan rebuild berlebihan.
 
-## UI dan kualitas
+## UI, kualitas, dan performance
 
-- Prioritaskan `Container` bila sesuai. Gunakan `Expanded` saat diperlukan agar flex layout benar; jangan menggantinya jika mengakibatkan overflow atau ukuran tidak terkontrol.
-- Gunakan `const` bila valid.
-- Layout harus responsif untuk web dan mobile. Sediakan loading, success, error, dan empty state untuk alur data yang relevan.
-- Penuhi aksesibilitas: semantics, ukuran tap minimum, dan kontras warna. Siapkan internasionalisasi dengan `intl` sejak awal.
-- Ikuti `dart format` dan `dart analyze` tanpa warning melalui pipeline yang ditetapkan. AI tidak menjalankan test; pemilik project menjalankan test secara manual.
-- Hindari komentar untuk hal obvious. Tambahkan komentar untuk alasan bisnis dan dokumentasikan API publik sesuai kebutuhan.
-- Bug yang ditemukan wajib mendapat regression test.
+- Pertahankan konsistensi desain dan pola layout project; gunakan `const` jika memungkinkan dan tepat.
+- Layout harus responsif untuk mobile dan web apabila keduanya menjadi target project. Sediakan state loading, error, dan empty ketika kondisi tersebut mungkin terjadi.
+- Penuhi aksesibilitas: semantics, ukuran tap minimum, dan kontras warna memadai. Siapkan internasionalisasi (`intl`) jika dibutuhkan project.
+- Gunakan `context.select()`, `Selector`, `BlocSelector`, atau `ref.select()` jika widget hanya butuh sebagian state; letakkan `context.watch()`, `Consumer`, `BlocBuilder`, atau `Obx` sedekat mungkin dengan widget terkecil yang berubah; pecah UI menjadi class widget dan gunakan `ListView.builder`/`itemExtent` untuk list panjang.
+- AI tidak boleh menjalankan `flutter analyze`; pemeriksaan tersebut dijalankan manual oleh pemilik project.
+- Jangan menambahkan komentar di dalam kode.
+- Usahakan setiap file source code maksimal 300 baris tanpa pemecahan berlebihan.
 
 ## Testing dan ketahanan
 
-- Wajib unit test untuk Provider, BLoC, usecase, repository, dan datasource.
-- Wajib widget test untuk layar kritis dan integration test untuk alur utama end-to-end. Golden test untuk komponen UI stabil dan contract test untuk API jika kontraknya tersedia.
-- CI wajib menerapkan coverage gate 70-80% untuk modul inti. Test harus deterministik dan tidak bergantung pada waktu/jaringan nyata.
-- AI boleh menulis atau memperbarui test regresi, tetapi tidak menjalankan test; pemilik project menjalankannya secara manual dan pipeline menjalankan quality gate.
-- Semua operasi async wajib menggunakan `try/catch` dan memetakan error dengan jelas; operasi jaringan wajib memiliki timeout. Retry dengan backoff hanya untuk operasi yang aman diulang.
-- Terapkan caching untuk data yang relevan serta sediakan offline mode dan fallback UI. Jangan biarkan exception yang tidak tertangani sampai ke UI.
+- Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (unit test untuk logic penting/Provider/BLoC/usecase/repository, widget test untuk komponen/layar kritis, integration test untuk alur utama).
+- Target coverage ditentukan berdasarkan kebutuhan project; jangan menetapkan angka coverage wajib universal tanpa kesepakatan project. Test harus deterministik dan sebisa mungkin tidak bergantung pada waktu/jaringan nyata.
+- Eksekusi Test Automation oleh AI wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna (setelah menjelaskan jenis, cakupan, dan perintah) sebelum dijalankan.
+- Tangani error pada batas proses yang tepat dan jangan biarkan exception bocor ke UI; operasi jaringan wajib memiliki timeout, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
 
 ## Logger, observability, dan proses rilis
 
-- Jika floating logger digunakan, aktif hanya di debug/staging, nonaktif di production, satu instance di atas `MaterialApp`, dan tidak dibuat di widget yang di-rebuild. Log request API, state penting, dan error dengan level yang jelas tanpa data sensitif. Test harus memastikan logger nonaktif di production dan tidak mencatat data sensitif.
-- Logger harus memakai level yang jelas dan tidak mencatat token, password, atau data pribadi. Floating logger bukan crash reporting.
-- Project wajib memiliki structured logging, crash reporting, analytics fitur utama sesuai kebijakan privasi, tracing alur kritis, dan alerting error/performa.
-- Pipeline wajib menjalankan format, analyze, unit/widget/integration test, coverage gate, SAST, dan DAST sesuai konfigurasi project. Pemilik project menjalankan test secara manual dan pipeline menjalankan quality gate; AI tidak menjalankan test. Jangan commit, merge, atau rilis kode yang gagal analyze atau test. Build otomatis untuk dev/staging/production.
-- Gunakan semantic versioning, changelog setiap rilis, dan rollback plan. AI tidak menjalankan aplikasi/project atau build/run lokal; lihat `strict-execution.md`.
+- Jika floating logger digunakan, aktif hanya di debug/staging, nonaktif di production, satu instance di cakupan aplikasi yang tepat. Log harus memiliki level dan konteks jelas tanpa data sensitif (token, password, data pribadi).
+- Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai; logging bukan pengganti crash reporting.
+- Ikuti pipeline, versioning, changelog, dan rollback strategy project. AI tidak boleh menjalankan project, `flutter analyze`, atau build/run lokal; lihat `strict-execution.md`.
 
 ## Keamanan dan perubahan visual
 

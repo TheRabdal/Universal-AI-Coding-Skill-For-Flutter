@@ -7,8 +7,10 @@ Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi pr
 - Jangan menghapus validasi atau kontrol keamanan untuk membuat perubahan tampak lulus.
 - Jangan membuat file/class/method/test yang tidak dibutuhkan.
 - Jangan membuat test yang tidak deterministik atau bergantung pada waktu/jaringan nyata.
-- Jangan menambahkan komentar untuk hal obvious; komentar harus menjelaskan alasan bisnis atau keputusan non-obvious.
-- Jangan tinggalkan TODO tanpa tiket.
+- Jangan menambahkan komentar di dalam kode.
+- Jangan tinggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
+- Usahakan setiap file source code maksimal 300 baris tanpa memecah file secara berlebihan atau mengorbankan keterbacaan.
+- Jangan edit file hasil generate (`*.g.dart`, `*.freezed.dart`) secara manual; jangan jalankan `build_runner` tanpa persetujuan.
 - Jangan lakukan Extract Widget otomatis; perubahan itu harus dilakukan manual oleh pemilik modul.
 - Jangan menambah folder di luar struktur wajib tanpa persetujuan.
 - Jangan mengklaim test, security, performa, atau kesiapan production tanpa bukti yang sesuai.

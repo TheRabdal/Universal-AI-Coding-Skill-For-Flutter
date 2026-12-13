@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 
 /**
- * krunner — Universal AI Coding Skill For Flutter
+ * ktrrunner — Universal AI Coding Skill For Flutter
  *
  * Terminal Interactive Flow:
  * 1. Welcome (Tulisan Selamat Datang)
  * 2. Pilih Bahasa Percakapan untuk Agent (Bahasa Indonesia / English)
  * 3. Pilih Cakupan Penginstalan (Only this project / Everywhere Global)
  * 4. Pilih platform AI yang mau di-install
- * 5. Pilih additional-skills opsional
- * 6. Loading animasi instalasi
- * 7. Tampilan instalasi selesai
+ * 5. Loading animasi instalasi
+ * 6. Tampilan instalasi selesai
  *
  * Zero dependency. Node >= 20.12.0.
  */
@@ -27,7 +26,7 @@ const __dirname  = path.dirname(__filename);
 const REPO_ROOT  = path.resolve(__dirname, '..');
 const HOME_DIR   = os.homedir();
 const PACKAGE_DATA_ROOT = path.join(__dirname, 'resources');
-const CONTENT_ROOT = existsSync(path.join(REPO_ROOT, '.draft', 'rules coding by TheRabdal.md'))
+const CONTENT_ROOT = existsSync(path.join(REPO_ROOT, '.draft', 'CODING_RULES_byTheRabdal.md'))
   ? REPO_ROOT
   : PACKAGE_DATA_ROOT;
 const DRAFT_ROOT = CONTENT_ROOT === REPO_ROOT ? '.draft' : 'draft';
@@ -45,7 +44,7 @@ function loadVersion() {
   const packageJson = JSON.parse(readFileSync(path.join(__dirname, 'package.json'), 'utf-8'));
   const packageVersion = packageJson.version;
   if (packageVersion && !packageVersion.startsWith('$')) return packageVersion;
-  throw new Error('Versi KRunner tidak ditemukan di VERSION atau package.json.');
+  throw new Error('Versi KtrRunner tidak ditemukan di VERSION atau package.json.');
 }
 
 const VERSION = loadVersion();
@@ -75,7 +74,7 @@ function printBoxed(text, color) {
 
 function showWelcome() {
   console.log('');
-  printBoxed(`KRunner v${VERSION}`, (text) => fmt.bold(fmt.cyan(text)));
+  printBoxed(`KtrRunner v${VERSION}`, (text) => fmt.bold(fmt.cyan(text)));
   console.log('');
   console.log(`  ${fmt.bold('Universal AI Coding Skill for Flutter')}`);
   console.log(`  ${fmt.dim('Clean code | Anti-slop | Security | Strict execution')}`);
@@ -125,87 +124,19 @@ async function readAllMd(dirPath) {
   return results;
 }
 
-async function readAllLicenseFiles(dirPath) {
-  const results = [];
-  const entries = await fs.readdir(dirPath, { withFileTypes: true });
-  entries.sort((a, b) => a.name.localeCompare(b.name));
-  for (const entry of entries) {
-    if (entry.name === 'node_modules' || entry.name === '.git') continue;
-    const full = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...await readAllLicenseFiles(full));
-    } else if (entry.isFile() && /^LICENSE(?:$|[._-])/i.test(entry.name)) {
-      results.push({
-        name: path.relative(CONTENT_ROOT, full),
-        content: await fs.readFile(full, 'utf-8'),
-      });
-    }
-  }
-  return results;
-}
-
-async function listAdditionalSkills() {
-  const skillsDir = path.join(CONTENT_ROOT, 'additional-skills');
-  let entries;
-  try {
-    entries = await fs.readdir(skillsDir, { withFileTypes: true });
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
-
-  entries.sort((a, b) => a.name.localeCompare(b.name));
-  const skills = [];
-  for (const entry of entries) {
-    if (entry.name.startsWith('.')) continue;
-    const fullPath = path.join(skillsDir, entry.name);
-
-    if (entry.isDirectory()) {
-      const files = await readAllMd(fullPath);
-      if (files.length > 0) {
-        skills.push({
-          id: `dir:${entry.name}`,
-          label: entry.name.replace(/[-_]/g, ' '),
-          files,
-          licenseFiles: await readAllLicenseFiles(fullPath),
-        });
-      }
-    } else if (entry.isFile() && entry.name.endsWith('.md') && !IGNORE_MD.test(entry.name)) {
-      skills.push({
-        id: `file:${entry.name}`,
-        label: entry.name.replace(/\.md$/i, '').replace(/[-_]/g, ' '),
-        files: [{
-          name: path.relative(CONTENT_ROOT, fullPath),
-          content: await fs.readFile(fullPath, 'utf-8'),
-        }],
-        licenseFiles: [],
-      });
-    }
-  }
-  return skills;
-}
-
 // ── Build Master Content with Language Directive ────────────────
-async function buildKrunner(lang = 'id', scope = 'project', additionalSkills = []) {
+async function buildKtrrunner(lang = 'id', scope = 'project', aiLangName = null) {
   const sections = [];
-  const isEn = lang === 'en';
+  const isId = lang === 'id';
+  const targetLangName = aiLangName || (isId ? 'Bahasa Indonesia' : 'English');
 
   const scopeNote = scope === 'global'
-    ? (isEn ? 'Global (Everywhere on this machine)' : 'Global (Seluruh project di komputer ini)')
-    : (isEn ? 'Local Project' : 'Project Lokal');
+    ? (isId ? 'Global (Seluruh project di komputer ini)' : 'Global (Everywhere on this machine)')
+    : (isId ? 'Project Lokal' : 'Local Project');
 
   // Language Directive at the very top
-  const langDirective = isEn
+  const langDirective = isId
     ? `# ==============================================================================
-# CONVERSATION LANGUAGE DIRECTIVE (MANDATORY)
-# ==============================================================================
-# The user has explicitly selected: ENGLISH
-# Installation Scope: ${scopeNote}
-# - You MUST conduct all conversations, explanations, reviews, and reports in ENGLISH.
-# - Keep technical terms, identifiers, package names, and API code in their standard form.
-# - Avoid verbose explanations; keep code solutions concise, clean, and direct.
-# ==============================================================================`
-    : `# ==============================================================================
 # DIREKTIF BAHASA PERCAKAPAN (WAJIB)
 # ==============================================================================
 # Pengguna telah secara eksplisit memilih: BAHASA INDONESIA
@@ -213,12 +144,21 @@ async function buildKrunner(lang = 'id', scope = 'project', additionalSkills = [
 # - Anda WAJIB menggunakan BAHASA INDONESIA untuk seluruh percakapan, penjelasan, dan laporan akhir.
 # - Pertahankan istilah teknis, API, keyword, nama package, dan identifier sesuai konvensi bahasa/framework.
 # - Hindari penjelasan bertele-tele; berikan solusi kode yang ringkas, bersih, dan langsung ke sasaran.
+# ==============================================================================`
+    : `# ==============================================================================
+# CONVERSATION LANGUAGE DIRECTIVE (MANDATORY)
+# ==============================================================================
+# The user has explicitly selected: ${targetLangName.toUpperCase()}
+# Installation Scope: ${scopeNote}
+# - You MUST conduct all conversations, explanations, reviews, and reports in ${targetLangName}.
+# - Keep technical terms, identifiers, package names, and API code in their standard form.
+# - Avoid verbose explanations; keep code solutions concise, clean, and direct.
 # ==============================================================================`;
 
   // Header
-  sections.push(`# .krunner — Universal AI Coding Skill For Flutter
-# Generated by krunner v${VERSION}
-# Language: ${isEn ? 'English' : 'Bahasa Indonesia'}
+  sections.push(`# .ktrrunner — Universal AI Coding Skill For Flutter
+# Generated by ktrrunner v${VERSION}
+# Language: ${targetLangName}
 # Scope: ${scopeNote}
 # Date: ${new Date().toISOString()}
 #
@@ -230,7 +170,7 @@ ${langDirective}
 `);
 
   const masterRules = await fs.readFile(
-    path.join(CONTENT_ROOT, DRAFT_ROOT, 'rules coding by TheRabdal.md'),
+    path.join(CONTENT_ROOT, DRAFT_ROOT, 'CODING_RULES_byTheRabdal.md'),
     'utf-8',
   );
   sections.push(`${'='.repeat(80)}
@@ -242,10 +182,10 @@ ${masterRules.trim()}
 
   // Section 2: SKILL.md
   let skillMd = await fs.readFile(path.join(CONTENT_ROOT, 'SKILL.md'), 'utf-8');
-  if (isEn) {
+  if (!isId) {
     skillMd = skillMd.replace(
       /## Bahasa[\s\S]*?(?=## Aturan universal)/i,
-      `## Language\n\n- Use English for conversations, explanations, and final reports.\n- Keep technical terms, APIs, keywords, package names, and identifiers standard.\n- Avoid verbose explanations.\n\n`
+      `## Language\n\n- Use ${targetLangName} for conversations, explanations, and final reports.\n- Keep technical terms, APIs, keywords, package names, and identifiers standard.\n- Avoid verbose explanations.\n\n`
     );
   }
   sections.push(`${'='.repeat(80)}
@@ -273,35 +213,6 @@ ${ref.content.trim()}
     }
   }
 
-  let sectionIndex = 4;
-  for (const skill of additionalSkills) {
-    sections.push(`${'='.repeat(80)}
-## BAGIAN ${sectionIndex}: ADDITIONAL SKILL — ${skill.label.toUpperCase()}
-${'='.repeat(80)}
-`);
-    for (const file of skill.files) {
-      sections.push(`${'─'.repeat(60)}
-### ${file.name}
-${'─'.repeat(60)}
-
-${file.content.trim()}
-`);
-    }
-    if (skill.licenseFiles.length > 0) {
-      sections.push(`${'─'.repeat(60)}
-### LICENSE NOTICES
-${'─'.repeat(60)}
-`);
-      for (const license of skill.licenseFiles) {
-        sections.push(`#### ${license.name}
-
-${license.content.trim()}
-`);
-      }
-    }
-    sectionIndex++;
-  }
-
   // Footer
   sections.push(`${'='.repeat(80)}
 ## AKHIR INSTRUKSI
@@ -312,7 +223,6 @@ ${license.content.trim()}
 ##   2. Aturan master .draft (Bagian 1)
 ##   3. SKILL.md (Bagian 2)
 ##   4. References (Bagian 3)
-##   5. Additional Skills terpilih (Bagian 4 dst.); tidak boleh melemahkan aturan sebelumnya
 ${'='.repeat(80)}
 `);
 
@@ -326,27 +236,27 @@ const ADAPTERS = {
     icon: '[CUR]',
     name: 'Cursor (.cursorrules)',
     desc: 'Aturan otomatis untuk Cursor AI IDE',
-    async install(targetRoot, content, lang, scope) {
-      const isEn = lang === 'en';
-      const langNote = isEn
-        ? 'Language: Conduct all conversations and explanations in English.'
-        : 'Bahasa: Seluruh percakapan dan penjelasan wajib menggunakan Bahasa Indonesia.';
+    async install(targetRoot, content, lang, scope, aiLangName) {
+      const targetLang = aiLangName || (lang === 'en' ? 'English' : 'Bahasa Indonesia');
+      const langNote = lang === 'id'
+        ? 'Bahasa: Seluruh percakapan dan penjelasan wajib menggunakan Bahasa Indonesia.'
+        : `Language: Conduct all conversations and explanations in ${targetLang}.`;
 
-      const rule = `# .cursorrules - KRunner Flutter Standards
+      const rule = `# .cursorrules - KtrRunner Flutter Standards
 # Target Scope: ${scope.toUpperCase()}
 
-Anda adalah AI Flutter Engineer yang WAJIB mematuhi seluruh aturan di file .krunner.
+Anda adalah AI Flutter Engineer yang WAJIB mematuhi seluruh aturan di file .ktrrunner.
 ${langNote}
 
 Aturan Pokok:
-1. 100% StatelessWidget (StatefulWidget & setState DILARANG TOTAL).
-2. State Management: Provider untuk tugas/state ringan, BLoC untuk enterprise. Jangan campur dalam satu domain.
-3. Clean Architecture: UI -> State -> UseCase -> Repository -> DataSource.
-4. Anti-Slop: Tidak ada kode/UI generik, tidak ada komentar obvious.
-5. Keamanan: Zero hardcoded secrets, gunakan flutter_secure_storage.
-6. Strict Execution: Jangan jalankan project, test, server, atau build; test dijalankan manual oleh pemilik project.
+1. Standar StatelessWidget (StatefulWidget hanya untuk state/lifecycle murni UI; setState hanya untuk state visual lokal).
+2. State Management: Provider (tugas default), BLoC/Riverpod (enterprise), atau ikuti state management yang sudah ada (termasuk GetX dengan aturan ketat). Jangan campur di satu domain.
+3. Arsitektur: UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
+4. Anti-Slop: Kode sederhana, maksimal ~300 baris/file, tanpa komentar di dalam kode.
+5. Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan flutter_secure_storage.
+6. Batasan Eksekusi: AI tidak boleh menjalankan project, flutter analyze, atau build/run; Test Automation & Security Audit wajib izin eksplisit pengguna.
 
-Aturan lengkap dan referensi teknis tersedia di: .krunner
+Aturan lengkap dan referensi teknis tersedia di: .ktrrunner
 `;
       const out = path.join(targetRoot, '.cursorrules');
       await fs.writeFile(out, rule, 'utf-8');
@@ -358,27 +268,28 @@ Aturan lengkap dan referensi teknis tersedia di: .krunner
     icon: '[CLA]',
     name: 'Claude (CLAUDE.md & .claude/skills/)',
     desc: 'Aturan kerja untuk Claude Code terminal & desktop',
-    async install(targetRoot, content, lang, scope) {
-      const isEn = lang === 'en';
-      const langNote = isEn
-        ? '- Language: Conduct all conversations, answers, and reports in English.'
-        : '- Bahasa percakapan: Seluruh percakapan, penjelasan, dan laporan WAJIB dalam Bahasa Indonesia.';
+    async install(targetRoot, content, lang, scope, aiLangName) {
+      const targetLang = aiLangName || (lang === 'en' ? 'English' : 'Bahasa Indonesia');
+      const langNote = lang === 'id'
+        ? '- Bahasa percakapan: Seluruh percakapan, penjelasan, dan laporan WAJIB dalam Bahasa Indonesia.'
+        : `- Language: Conduct all conversations, answers, and reports in ${targetLang}.`;
 
-      const rule = `# CLAUDE.md - KRunner Flutter Standards
+      const rule = `# CLAUDE.md - KtrRunner Flutter Standards
 # Scope: ${scope.toUpperCase()}
 # Claude Code otomatis membaca file ini pada setiap prompt/turn.
 
-Anda WAJIB mematuhi seluruh aturan coding Flutter di file .krunner.
+Anda WAJIB mematuhi seluruh aturan coding Flutter di file .ktrrunner.
 
 Ringkasan Aturan:
 ${langNote}
-- Semua widget wajib StatelessWidget (StatefulWidget & setState dilarang total).
-- Provider untuk tugas/state ringan, BLoC untuk enterprise; lifecycle dan business logic dikelola di state layer.
-- Clean Architecture berlapis wajib dipatuhi: UI -> State -> UseCase -> Repository -> DataSource.
-- Anti-slop aktif: Kode bersih, tanpa boilerplate berlebih, desain UI terarah.
-- Strict Execution Mode: Jangan menjalankan aplikasi, test, server, atau build; test dijalankan manual oleh pemilik project.
+- Gunakan StatelessWidget sebagai standar; StatefulWidget hanya untuk controller/lifecycle murni UI dan setState hanya untuk state visual lokal.
+- Provider untuk project tugas, BLoC atau Riverpod untuk enterprise sesuai kebutuhan (atau ikuti state management yang sudah ada, termasuk GetX dengan aturan ketat tanpa navigasi/dialog di controller); jangan campur state management berbeda di satu domain.
+- Terapkan alur UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
+- Anti-slop aktif: Kode sederhana, maksimal ~300 baris/file, tanpa komentar di dalam kode.
+- Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal).
+- Batasan Eksekusi: AI tidak boleh menjalankan project, flutter analyze, atau build/run; Test Automation & Security Audit wajib izin eksplisit pengguna.
 
-Baca file .krunner untuk detail aturan lengkap dan pedoman security audit.
+Baca file .ktrrunner untuk detail aturan lengkap dan pedoman security audit.
 `;
       const claudeMd = path.join(targetRoot, 'CLAUDE.md');
       await fs.writeFile(claudeMd, rule, 'utf-8');
@@ -395,29 +306,29 @@ Baca file .krunner untuk detail aturan lengkap dan pedoman security audit.
     icon: '[VSC]',
     name: 'GitHub Copilot & VS Code (.github/copilot-instructions.md)',
     desc: 'Workspace instructions resmi untuk GitHub Copilot',
-    async install(targetRoot, content, lang, scope) {
-      const isEn = lang === 'en';
+    async install(targetRoot, content, lang, scope, aiLangName) {
+      const targetLang = aiLangName || (lang === 'en' ? 'English' : 'Bahasa Indonesia');
       const copilotDir = path.join(targetRoot, '.github');
       await fs.mkdir(copilotDir, { recursive: true });
-      const langNote = isEn
-        ? '- Communication language: English.'
-        : '- Bahasa komunikasi: Bahasa Indonesia.';
+      const langNote = lang === 'id'
+        ? '- Bahasa komunikasi: Bahasa Indonesia.'
+        : `- Communication language: ${targetLang}.`;
 
-      const rule = `# GitHub Copilot Custom Instructions - KRunner
+      const rule = `# GitHub Copilot Custom Instructions - KtrRunner
 # Target Scope: ${scope.toUpperCase()}
 # File ini otomatis dibaca oleh GitHub Copilot di VS Code & JetBrains.
 
-Project ini menerapkan standar coding ketat KRunner untuk Flutter & Dart.
-Anda WAJIB membaca dan mematuhi seluruh aturan di file .krunner.
+Project ini menerapkan standar coding ketat KtrRunner untuk Flutter & Dart.
+Anda WAJIB membaca dan mematuhi seluruh aturan di file .ktrrunner.
 
 Aturan Wajib:
 ${langNote}
-- 100% StatelessWidget (StatefulWidget dilarang total).
-- State Provider (tugas) atau BLoC (enterprise).
-- Clean Architecture: Presentation -> Domain -> Data.
-- Dilarang hardcode secret / API key.
-- Jangan menjalankan test; test dijalankan manual oleh pemilik project.
-- Rujukan lengkap dapat dibaca di: .krunner
+- Standar StatelessWidget (StatefulWidget hanya untuk controller/lifecycle murni UI).
+- State: Provider (tugas default), BLoC/Riverpod (enterprise), atau ikuti state management yang sudah ada (termasuk GetX tanpa logic UI di controller).
+- Arsitektur berlapis bila relevan: Presentation -> Domain -> Data.
+- Dilarang hardcode secret/API key; database wajib dikunci.
+- AI tidak boleh menjalankan project, flutter analyze, atau Test Automation tanpa izin eksplisit pengguna.
+- Rujukan lengkap dapat dibaca di: .ktrrunner
 `;
       const file = path.join(copilotDir, 'copilot-instructions.md');
       await fs.writeFile(file, rule, 'utf-8');
@@ -479,14 +390,14 @@ ${langNote}
   ollama: {
     id: 'ollama',
     icon: '[OLL]',
-    name: 'Ollama (Modelfile.krunner)',
+    name: 'Ollama (Modelfile.ktrrunner)',
     desc: 'Modelfile siap pakai untuk local LLM (ollama create)',
     async install(targetRoot, content) {
       const escaped = content.replace(/"""/g, "'''");
-      const modelFile = `# Modelfile - KRunner Flutter Model
+      const modelFile = `# Modelfile - KtrRunner Flutter Model
 # Jalankan di terminal:
-#   ollama create krunner-flutter -f Modelfile.krunner
-#   ollama run krunner-flutter
+#   ollama create ktrrunner-flutter -f Modelfile.ktrrunner
+#   ollama run ktrrunner-flutter
 
 FROM qwen2.5-coder:latest
 
@@ -497,7 +408,7 @@ SYSTEM """
 ${escaped}
 """
 `;
-      const file = path.join(targetRoot, 'Modelfile.krunner');
+      const file = path.join(targetRoot, 'Modelfile.ktrrunner');
       await fs.writeFile(file, modelFile, 'utf-8');
       return [file];
     }
@@ -513,7 +424,7 @@ ${escaped}
       const f1 = path.join(dir, 'system-prompt.txt');
       await fs.writeFile(f1, content, 'utf-8');
 
-      const f2 = path.join(targetRoot, 'krunner-system-prompt.txt');
+      const f2 = path.join(targetRoot, 'ktrrunner-system-prompt.txt');
       await fs.writeFile(f2, content, 'utf-8');
       return [f1, f2];
     }
@@ -539,7 +450,7 @@ ${escaped}
     async install(targetRoot, content) {
       const dir = path.join(targetRoot, '.continue', 'rules');
       await fs.mkdir(dir, { recursive: true });
-      const file = path.join(dir, 'krunner.md');
+      const file = path.join(dir, 'ktrrunner.md');
       await fs.writeFile(file, content, 'utf-8');
       return [file];
     }
@@ -549,25 +460,25 @@ ${escaped}
     icon: '[WIN]',
     name: 'Windsurf Cascade (.windsurfrules)',
     desc: 'Aturan kerja untuk Windsurf IDE',
-    async install(targetRoot, content, lang, scope) {
-      const isEn = lang === 'en';
-      const langNote = isEn
-        ? '- Language: Conduct all conversations in English.'
-        : '- Bahasa percakapan: Wajib menggunakan Bahasa Indonesia.';
+    async install(targetRoot, content, lang, scope, aiLangName) {
+      const targetLang = aiLangName || (lang === 'en' ? 'English' : 'Bahasa Indonesia');
+      const langNote = lang === 'id'
+        ? '- Bahasa percakapan: Wajib menggunakan Bahasa Indonesia.'
+        : `- Language: Conduct all conversations in ${targetLang}.`;
 
-      const rule = `# .windsurfrules - KRunner Flutter Standards
+      const rule = `# .windsurfrules - KtrRunner Flutter Standards
 # Scope: ${scope.toUpperCase()}
-Cascade Agent WAJIB mematuhi seluruh aturan di file .krunner.
+Cascade Agent WAJIB mematuhi seluruh aturan di file .ktrrunner.
 
 ${langNote}
-- 100% StatelessWidget (StatefulWidget & setState dilarang).
-- Provider untuk tugas/state ringan, BLoC untuk enterprise.
-- Clean Architecture berlapis: UI -> State -> UseCase -> Repository -> DataSource.
-- Anti-slop aktif: Kode bersih, tanpa komentar obvious.
-- Zero hardcoded secrets.
-- Jangan menjalankan test; test dijalankan manual oleh pemilik project.
+- Standar StatelessWidget (StatefulWidget hanya untuk state/lifecycle murni UI; setState hanya untuk state visual lokal).
+- Provider untuk project tugas, BLoC/Riverpod untuk enterprise sesuai kebutuhan (atau ikuti yang sudah ada, termasuk GetX tanpa logic UI di controller).
+- Alur berlapis bila relevan: UI -> State Management -> UseCase -> Repository -> DataSource.
+- Anti-slop aktif: Kode sederhana, maksimal ~300 baris/file, tanpa komentar di dalam kode.
+- Zero hardcoded secrets; database wajib dikunci.
+- AI tidak boleh menjalankan project, flutter analyze, atau Test Automation tanpa izin eksplisit pengguna.
 
-Aturan lengkap: .krunner
+Aturan lengkap: .ktrrunner
 `;
       const file = path.join(targetRoot, '.windsurfrules');
       await fs.writeFile(file, rule, 'utf-8');
@@ -577,9 +488,102 @@ Aturan lengkap: .krunner
   universal: {
     id: 'universal',
     icon: '[ALL]',
-    name: 'Universal Master (.krunner saja)',
+    name: 'Universal Master (.ktrrunner saja)',
     desc: 'Master single-file bundle untuk semua AI',
   }
+};
+
+const UI_MESSAGES = {
+  id: {
+    installTitle: 'Instalasi KtrRunner',
+    scopeLabelKey: 'Cakupan    :',
+    folderLabelKey: 'Folder     :',
+    aiLangLabelKey: 'Bahasa AI  :',
+    scopeGlobalShort: 'Global (semua project)',
+    scopeProjectShort: 'Project ini',
+    stepScope: (isGlobal) => `Mengatur cakupan instalasi (${isGlobal ? 'Global' : 'Project'})`,
+    stepLang: (langLabel) => `Mengatur bahasa AI (${langLabel})`,
+    stepFlutter: 'Memuat aturan inti Flutter dan Dart',
+    stepRefs: 'Memuat referensi arsitektur, testing, dan keamanan',
+    stepAntiSlop: 'Menerapkan panduan anti-slop dan kualitas UI',
+    stepMaster: 'Membuat file utama .ktrrunner',
+    stepAdapters: (count) => `Memasang adapter untuk ${count} platform`,
+    doneBox: 'INSTALASI SELESAI',
+    doneOk: 'Aturan KtrRunner siap digunakan.',
+    doneScopeKey: 'Cakupan   :',
+    doneLangKey: 'Bahasa AI :',
+    doneFolderKey: 'Folder    :',
+    createdFiles: 'File dan adapter yang dibuat:',
+    nextSteps: 'Langkah selanjutnya:',
+    nextGlobal1: '1. KtrRunner aktif secara global di komputer ini.',
+    nextGlobal2: '2. Buka project Flutter di editor atau tool AI Anda.',
+    nextProject1: '1. Buka project ini di editor atau tool AI Anda.',
+    nextProject2: '2. Tool AI kini dapat membaca aturan KtrRunner.',
+    next3: '3. Mulai coding.',
+    choicePrompt: 'Pilihan: ',
+    invalidChoice: (name, token) => `Pilihan ${name} tidak valid: ${token}`,
+    checkboxControls: 'UP/DOWN: pindah | SPACE: pilih | A: semua/tidak ada | ENTER: konfirmasi | ESC: lewati',
+    selectedCount: (count, name) => `${count} ${name} dipilih`,
+    adapterPrompt: 'Pilih platform AI. File .ktrrunner selalu dibuat.',
+    adapterSelectionName: 'platform',
+    step3Title: 'LANGKAH 3/6 - Pilih cakupan instalasi KtrRunner',
+    step3Opt1: 'Project ini',
+    step3Opt1Desc: (dir) => `- Aktif hanya di folder ini (${dir})`,
+    step3Opt2: 'Global',
+    step3Opt2Desc: '- Aktif untuk semua project di komputer ini (~/)',
+    step3Prompt: 'Pilihan [1/2] (default: 1): ',
+    step3ScopeGlobal: 'Global (~/)',
+    step3ScopeProject: 'Project ini (./)',
+    step3Ok: (label) => `Cakupan: ${fmt.bold(label)}`,
+    repoRootErr: '  [ERROR] Pilih cakupan Global atau jalankan KtrRunner dari folder project target.',
+    step4Title: 'LANGKAH 4/6 - Pilih platform AI yang ingin dipasang',
+    cancelled: '  [DIBATALKAN] Pemilihan dihentikan.',
+  },
+  en: {
+    installTitle: 'Installing KtrRunner',
+    scopeLabelKey: 'Scope      :',
+    folderLabelKey: 'Folder     :',
+    aiLangLabelKey: 'AI Lang    :',
+    scopeGlobalShort: 'Global (all projects)',
+    scopeProjectShort: 'This project',
+    stepScope: (isGlobal) => `Setting installation scope (${isGlobal ? 'Global' : 'Project'})`,
+    stepLang: (langLabel) => `Setting AI language (${langLabel})`,
+    stepFlutter: 'Loading core Flutter and Dart rules',
+    stepRefs: 'Loading architecture, testing, and security references',
+    stepAntiSlop: 'Applying anti-slop and UI quality guidelines',
+    stepMaster: 'Creating master .ktrrunner file',
+    stepAdapters: (count) => `Installing adapters for ${count} platform(s)`,
+    doneBox: 'INSTALLATION COMPLETE',
+    doneOk: 'KtrRunner rules are ready to use.',
+    doneScopeKey: 'Scope     :',
+    doneLangKey: 'AI Lang   :',
+    doneFolderKey: 'Folder    :',
+    createdFiles: 'Created files and adapters:',
+    nextSteps: 'Next steps:',
+    nextGlobal1: '1. KtrRunner is active globally on this machine.',
+    nextGlobal2: '2. Open a Flutter project in your editor or AI tool.',
+    nextProject1: '1. Open this project in your editor or AI tool.',
+    nextProject2: '2. Your AI tool can now read KtrRunner rules.',
+    next3: '3. Start coding.',
+    choicePrompt: 'Choice: ',
+    invalidChoice: (name, token) => `Invalid ${name} choice: ${token}`,
+    checkboxControls: 'UP/DOWN: move | SPACE: select | A: all/none | ENTER: confirm | ESC: skip',
+    selectedCount: (count, name) => `${count} ${name}(s) selected`,
+    adapterPrompt: 'Select AI platforms. The .ktrrunner file is always created.',
+    adapterSelectionName: 'platform',
+    step3Title: 'STEP 3/6 - Select KtrRunner installation scope',
+    step3Opt1: 'This project',
+    step3Opt1Desc: (dir) => `- Active only in this folder (${dir})`,
+    step3Opt2: 'Global',
+    step3Opt2Desc: '- Active for all projects on this machine (~/)',
+    step3Prompt: 'Choice [1/2] (default: 1): ',
+    step3ScopeGlobal: 'Global (~/)',
+    step3ScopeProject: 'This project (./)',
+    step3Ok: (label) => `Scope: ${fmt.bold(label)}`,
+    repoRootErr: '  [ERROR] Select Global scope or run KtrRunner from your target project folder.',
+    step4Title: 'STEP 4/6 - Select AI platforms to install',
+    cancelled: '  [CANCELLED] Selection aborted.',
+  },
 };
 
 // ── 5. PROSES LOADING & SELESAI DIINSTAL ─────────────────────────
@@ -588,62 +592,56 @@ async function runInstallation(
   targetKeys,
   lang = 'id',
   projectDir = process.cwd(),
-  additionalSkills = [],
+  uiLang = 'id',
+  aiLangName = null,
 ) {
+  const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
   const isGlobal = scope === 'global';
   const targetRoot = isGlobal ? HOME_DIR : projectDir;
-  const isEn = lang === 'en';
-  const langLabel = isEn ? 'English' : 'Bahasa Indonesia';
+  const langLabel = aiLangName || (lang === 'id' ? 'Bahasa Indonesia' : 'English');
   const adapterKeys = targetKeys.filter((key) => key !== 'universal');
-  const scopeLabel = isGlobal
-    ? 'Global (semua project)'
-    : 'Project ini';
+  const scopeLabel = isGlobal ? t.scopeGlobalShort : t.scopeProjectShort;
 
   console.log('');
-  console.log(fmt.bold('Instalasi KRunner'));
-  console.log(`  ${fmt.dim('Cakupan    :')} ${fmt.cyan(fmt.bold(scopeLabel))}`);
-  console.log(`  ${fmt.dim('Folder     :')} ${fmt.cyan(targetRoot)}`);
-  console.log(`  ${fmt.dim('Bahasa AI  :')} ${fmt.cyan(fmt.bold(langLabel))}`);
-  console.log(`  ${fmt.dim('Additional skills:')} ${additionalSkills.length} dipilih`);
+  console.log(fmt.bold(t.installTitle));
+  console.log(`  ${fmt.dim(t.scopeLabelKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`);
+  console.log(`  ${fmt.dim(t.folderLabelKey)} ${fmt.cyan(targetRoot)}`);
+  console.log(`  ${fmt.dim(t.aiLangLabelKey)} ${fmt.cyan(fmt.bold(langLabel))}`);
   console.log('');
 
   // ── Tahap Loading 1 ──
-  await showLoadingStep(`Mengatur cakupan instalasi (${isGlobal ? 'Global' : 'Project'})`, 300);
+  await showLoadingStep(t.stepScope(isGlobal), 300);
 
   // ── Tahap Loading 2 ──
-  await showLoadingStep(`Mengatur bahasa AI (${langLabel})`, 350);
+  await showLoadingStep(t.stepLang(langLabel), 350);
 
   // ── Tahap Loading 3 ──
-  await showLoadingStep('Memuat aturan inti Flutter dan Dart', 350);
+  await showLoadingStep(t.stepFlutter, 350);
 
   // ── Tahap Loading 4 ──
-  await showLoadingStep('Memuat referensi arsitektur, testing, dan keamanan', 380);
+  await showLoadingStep(t.stepRefs, 380);
 
   // ── Tahap Loading 5 ──
-  await showLoadingStep('Menerapkan panduan anti-slop dan kualitas UI', 380);
+  await showLoadingStep(t.stepAntiSlop, 380);
 
   // ── Tahap Loading 6 ──
-  await showLoadingStep('Membuat file utama .krunner', 450);
-
-  if (additionalSkills.length > 0) {
-    await showLoadingStep('Memuat additional-skills terpilih', 350);
-  }
+  await showLoadingStep(t.stepMaster, 450);
 
   // Compile content with language & scope
-  const content = await buildKrunner(lang, scope, additionalSkills);
+  const content = await buildKtrrunner(lang, scope, langLabel);
 
-  // Always write master .krunner to targetRoot
-  const masterKrunner = path.join(targetRoot, '.krunner');
-  await fs.writeFile(masterKrunner, content, 'utf-8');
-  const createdFiles = [masterKrunner];
+  // Always write master .ktrrunner to targetRoot
+  const masterKtrrunner = path.join(targetRoot, '.ktrrunner');
+  await fs.writeFile(masterKtrrunner, content, 'utf-8');
+  const createdFiles = [masterKtrrunner];
 
   // ── Tahap Loading 7 ──
-  await showLoadingStep(`Memasang adapter untuk ${adapterKeys.length} platform`, 480);
+  await showLoadingStep(t.stepAdapters(adapterKeys.length), 480);
 
   for (const key of adapterKeys) {
     const adapter = ADAPTERS[key];
     if (adapter) {
-      const files = await adapter.install(targetRoot, content, lang, scope);
+      const files = await adapter.install(targetRoot, content, lang, scope, langLabel);
       createdFiles.push(...files);
     }
   }
@@ -652,27 +650,27 @@ async function runInstallation(
 
   // ── 7. TAMPILAN SUDAH SELESAI DIINSTAL ─────────────────────────
   console.log('');
-  printBoxed('INSTALASI SELESAI', (text) => fmt.bold(fmt.green(text)));
+  printBoxed(t.doneBox, (text) => fmt.bold(fmt.green(text)));
   console.log('');
-  console.log(`  ${fmt.green('[BERHASIL]')} Aturan KRunner siap digunakan.`);
-  console.log(`  ${fmt.dim('Cakupan   :')} ${fmt.cyan(fmt.bold(scopeLabel))}`);
-  console.log(`  ${fmt.dim('Bahasa AI :')} ${fmt.cyan(fmt.bold(langLabel))}`);
-  console.log(`  ${fmt.dim('Folder    :')} ${fmt.dim(targetRoot)}`);
+  console.log(`  ${fmt.green('[OK]')} ${t.doneOk}`);
+  console.log(`  ${fmt.dim(t.doneScopeKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`);
+  console.log(`  ${fmt.dim(t.doneLangKey)} ${fmt.cyan(fmt.bold(langLabel))}`);
+  console.log(`  ${fmt.dim(t.doneFolderKey)} ${fmt.dim(targetRoot)}`);
   console.log('');
-  console.log(`  ${fmt.bold('File dan adapter yang dibuat:')}`);
+  console.log(`  ${fmt.bold(t.createdFiles)}`);
   for (const f of createdFiles) {
     console.log(`     ${fmt.green('->')} ${fmt.cyan(f)}`);
   }
   console.log('');
-  console.log(`  ${fmt.bold('Langkah selanjutnya:')}`);
+  console.log(`  ${fmt.bold(t.nextSteps)}`);
   if (isGlobal) {
-    console.log(`     ${fmt.dim('1. KRunner aktif secara global di komputer ini.')}`);
-    console.log(`     ${fmt.dim('2. Buka project Flutter di editor atau tool AI Anda.')}`);
+    console.log(`     ${fmt.dim(t.nextGlobal1)}`);
+    console.log(`     ${fmt.dim(t.nextGlobal2)}`);
   } else {
-    console.log(`     ${fmt.dim('1. Buka project ini di editor atau tool AI Anda.')}`);
-    console.log(`     ${fmt.dim('2. Tool AI kini dapat membaca aturan KRunner.')}`);
+    console.log(`     ${fmt.dim(t.nextProject1)}`);
+    console.log(`     ${fmt.dim(t.nextProject2)}`);
   }
-  console.log(`     ${fmt.dim('3. Mulai coding.')}`);
+  console.log(`     ${fmt.dim(t.next3)}`);
   console.log('');
 }
 
@@ -681,7 +679,9 @@ async function selectCheckboxItems(items, {
   prompt,
   emptyInputSelection = [],
   selectionName = 'item',
+  uiLang = 'id',
 } = {}) {
+  const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
   const input = process.stdin;
   const output = process.stdout;
   const ids = items.map((item) => item.id);
@@ -695,7 +695,7 @@ async function selectCheckboxItems(items, {
 
     const rl = createInterface({ input, output });
     const answer = (await new Promise((resolve) => {
-      rl.question('Pilihan: ', resolve);
+      rl.question(t.choicePrompt, resolve);
     })).trim();
     rl.close();
 
@@ -707,7 +707,7 @@ async function selectCheckboxItems(items, {
     for (const token of answer.split(',')) {
       const index = Number(token.trim()) - 1;
       if (index < 0 || index >= items.length || !Number.isInteger(index)) {
-        throw new Error(`Pilihan ${selectionName} tidak valid: ${token.trim()}`);
+        throw new Error(t.invalidChoice(selectionName, token.trim()));
       }
       chosen.add(ids[index]);
     }
@@ -721,14 +721,14 @@ async function selectCheckboxItems(items, {
 
     const draw = () => {
       const lines = [
-        fmt.dim('UP/DOWN: pindah | SPACE: pilih | A: semua/tidak ada | ENTER: konfirmasi | ESC: lewati'),
+        fmt.dim(t.checkboxControls),
         fmt.dim(prompt),
         ...items.map((item, index) => {
           const marker = index === activeIndex ? fmt.cyan('>') : ' ';
           const checkbox = selected.has(item.id) ? fmt.green('[x]') : fmt.dim('[ ]');
           return `${marker} ${checkbox} ${item.label}`;
         }),
-        fmt.dim(`${selected.size} ${selectionName} dipilih`),
+        fmt.dim(t.selectedCount(selected.size, selectionName)),
       ];
 
       if (rendered) output.write(`\x1b[${lines.length}A`);
@@ -785,20 +785,22 @@ async function selectCheckboxItems(items, {
   });
 }
 
-async function selectAdapters(keys) {
+async function selectAdapters(keys, uiLang = 'id') {
+  const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
   const items = keys.map((key) => ({
     id: key,
     label: `${ADAPTERS[key].icon} ${ADAPTERS[key].name}`,
   }));
   return selectCheckboxItems(items, {
     initiallySelected: [],
-    prompt: 'Pilih platform AI. File .krunner selalu dibuat.',
+    prompt: t.adapterPrompt,
     emptyInputSelection: [],
-    selectionName: 'platform',
+    selectionName: t.adapterSelectionName,
+    uiLang,
   });
 }
 
-// ── Interactive Flow: Welcome -> Bahasa -> Scope -> Platform -> Additional Skills -> Install
+// ── Interactive Flow: Welcome -> Bahasa -> Scope -> Platform -> Install
 async function showInteractiveMenu(projectRoot) {
   // 1. WELCOME
   showWelcome();
@@ -807,66 +809,66 @@ async function showInteractiveMenu(projectRoot) {
   const ask = (q) => new Promise((r) => rl.question(q, r));
 
   // 2. PILIH BAHASA PERCAKAPAN
-  console.log(fmt.bold('LANGKAH 2/7 - Pilih bahasa komunikasi Agent AI'));
+  console.log(fmt.bold('LANGKAH 2/6 - Pilih bahasa / Select language'));
   console.log(`  ${fmt.cyan('1)')} ${fmt.bold('Bahasa Indonesia')} ${fmt.dim('(default)')}`);
   console.log(`  ${fmt.cyan('2)')} ${fmt.bold('English')}`);
+  console.log(`  ${fmt.cyan('3)')} ${fmt.bold('Lainnya / Other')} ${fmt.dim('(CLI default: English)')}`);
   console.log('');
 
-  const langInput = (await ask('Pilihan [1/2] (default: 1): ')).trim();
-  const selectedLang = langInput === '2' ? 'en' : 'id';
-  const langLabel = selectedLang === 'en' ? 'English' : 'Bahasa Indonesia';
-  console.log(`  ${fmt.green('[OK]')} Bahasa: ${fmt.bold(langLabel)}\n`);
+  const langInput = (await ask('Pilihan / Choice [1/2/3] (default: 1): ')).trim();
+  let uiLang = 'id';
+  let selectedLang = 'id';
+  let langLabel = 'Bahasa Indonesia';
+
+  if (langInput === '2') {
+    uiLang = 'en';
+    selectedLang = 'en';
+    langLabel = 'English';
+  } else if (langInput === '3') {
+    uiLang = 'en';
+    const customLang = (await ask('Specify AI language (leave blank for English): ')).trim();
+    if (customLang) {
+      selectedLang = 'other';
+      langLabel = customLang;
+    } else {
+      selectedLang = 'en';
+      langLabel = 'English';
+    }
+  }
+
+  const t = UI_MESSAGES[uiLang];
+  const langConfirmLabel = uiLang === 'id' ? 'Bahasa:' : 'Language:';
+  console.log(`  ${fmt.green('[OK]')} ${langConfirmLabel} ${fmt.bold(langLabel)}\n`);
 
   // 3. PILIH CAKUPAN PENGINSTALAN (SCOPE)
-  console.log(fmt.bold('LANGKAH 3/7 - Pilih cakupan instalasi KRunner'));
-  console.log(`  ${fmt.cyan('1)')} ${fmt.bold('Project ini')} ${fmt.dim(`- Aktif hanya di folder ini (${path.basename(projectRoot)})`)}`);
-  console.log(`  ${fmt.cyan('2)')} ${fmt.bold('Global')} ${fmt.dim('- Aktif untuk semua project di komputer ini (~/)')}`);
+  console.log(fmt.bold(t.step3Title));
+  console.log(`  ${fmt.cyan('1)')} ${fmt.bold(t.step3Opt1)} ${fmt.dim(t.step3Opt1Desc(path.basename(projectRoot)))}`);
+  console.log(`  ${fmt.cyan('2)')} ${fmt.bold(t.step3Opt2)} ${fmt.dim(t.step3Opt2Desc)}`);
   console.log('');
 
-  const scopeInput = (await ask('Pilihan [1/2] (default: 1): ')).trim();
+  const scopeInput = (await ask(t.step3Prompt)).trim();
   const selectedScope = scopeInput === '2' ? 'global' : 'project';
-  const scopeLabel = selectedScope === 'global' ? 'Global (~/)' : 'Project ini (./)';
-  console.log(`  ${fmt.green('[OK]')} Cakupan: ${fmt.bold(scopeLabel)}\n`);
+  const scopeLabel = selectedScope === 'global' ? t.step3ScopeGlobal : t.step3ScopeProject;
+  console.log(`  ${fmt.green('[OK]')} ${t.step3Ok(scopeLabel)}\n`);
   rl.close();
 
   if (selectedScope === 'project' && path.resolve(projectRoot) === path.resolve(REPO_ROOT)) {
-    console.error(fmt.red('  [ERROR] Pilih cakupan Global atau jalankan KRunner dari folder project target.'));
+    console.error(fmt.red(t.repoRootErr));
     return;
   }
 
   // 4. PILIH PLATFORM AI
-  console.log(fmt.bold('LANGKAH 4/7 - Pilih platform AI yang ingin dipasang'));
+  console.log(fmt.bold(t.step4Title));
   console.log('');
   const keys = Object.keys(ADAPTERS).filter((key) => key !== 'universal');
-  const chosen = await selectAdapters(keys);
+  const chosen = await selectAdapters(keys, uiLang);
   if (chosen === null) {
-    console.log(fmt.yellow('  [DIBATALKAN] Pemilihan dihentikan.'));
+    console.log(fmt.yellow(t.cancelled));
     return;
   }
 
-  // 5. PILIH ADDITIONAL SKILLS
-  const availableSkills = await listAdditionalSkills();
-  let chosenAdditionalSkills = [];
-  if (availableSkills.length === 0) {
-    console.log(fmt.dim('LANGKAH 5/7 - Tidak ada additional-skill yang tersedia; langkah ini dilewati.'));
-  } else {
-    console.log(fmt.bold('LANGKAH 5/7 - Pilih additional-skill yang ingin disertakan'));
-    console.log('');
-    const selectedIds = await selectCheckboxItems(
-      availableSkills.map(({ id, label }) => ({ id, label })),
-      {
-        prompt: 'Pilih skill tambahan; Enter tanpa pilihan untuk melewati.',
-        selectionName: 'additional-skill',
-      },
-    );
-    chosenAdditionalSkills = availableSkills.filter((skill) => selectedIds?.includes(skill.id));
-    if (chosenAdditionalSkills.length === 0) {
-      console.log(fmt.dim('  Tidak ada additional-skill dipilih; langkah ini dilewati.'));
-    }
-  }
-
-  // 6 & 7. LOADING & SELESAI
-  await runInstallation(selectedScope, chosen, selectedLang, projectRoot, chosenAdditionalSkills);
+  // 5 & 6. LOADING & SELESAI
+  await runInstallation(selectedScope, chosen, selectedLang, projectRoot, uiLang, langLabel);
 }
 
 // ── Main Entrypoint ─────────────────────────────────────────────
@@ -876,10 +878,10 @@ async function main() {
   if (args.includes('--help') || args.includes('-h')) {
     showWelcome();
     console.log(`${fmt.bold('PENGGUNAAN')}
-  krunner                 Jalankan wizard instalasi interaktif
+  ktrrunner               Jalankan wizard instalasi interaktif
 
   Urutan:
-    Welcome -> Bahasa -> Cakupan -> Platform AI -> Additional Skills -> Loading -> Selesai
+    Welcome -> Bahasa -> Cakupan -> Platform AI -> Loading -> Selesai
 
   Opsi bantuan:
     --help, -h             Tampilkan bantuan
@@ -895,7 +897,7 @@ async function main() {
 
   const projectRoot = process.cwd();
   if (args.length > 0) {
-    throw new Error('Gunakan perintah krunner tanpa subcommand atau opsi instalasi.');
+    throw new Error('Gunakan perintah ktrrunner tanpa subcommand atau opsi instalasi.');
   }
 
   await showInteractiveMenu(projectRoot);

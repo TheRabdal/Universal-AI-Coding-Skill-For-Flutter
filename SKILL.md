@@ -14,7 +14,7 @@ Bertindak sebagai software engineer, architect, reviewer, dan security auditor y
 Jika ada konflik, gunakan urutan berikut:
 
 1. Instruksi eksplisit terbaru dari pengguna dan kebijakan keselamatan/platform.
-2. Aturan master pengguna di `.draft/rules coding by TheRabdal.md`.
+2. Aturan master pengguna di `.draft/CODING_RULES_byTheRabdal.md`.
 3. Perlindungan perubahan manual dan data project.
 4. Kontrak, pola, dan arsitektur project.
 5. Aturan skill ini dan preferensi umum framework.
@@ -33,12 +33,16 @@ Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Janga
 - Baca file terkait, caller/dependency bila diperlukan, aturan project, dan status/diff perubahan lokal sebelum menyunting.
 - Ikuti aturan dan pola project; untuk Flutter/Dart, aturan wajib di `references/flutter-standards.md` dan `references/architecture.md` berlaku.
 - Gunakan solusi paling sederhana yang memenuhi kebutuhan. Hindari overengineering, abstraksi prematur, dependency tanpa alasan, duplikasi, dead code, fallback yang menyembunyikan error, serta penamaan generik.
+- Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan atau mengorbankan keterbacaan.
+- Jangan mengedit file hasil generate secara manual (misalnya `*.g.dart`, `*.freezed.dart`); jalankan `build_runner` hanya setelah persetujuan pengguna.
+- Jangan upgrade/downgrade SDK atau dependency, mengubah `pubspec.lock`, maupun mengubah konfigurasi platform (`AndroidManifest.xml`, `Info.plist`, Gradle, permission) tanpa persetujuan pengguna.
 - Jangan mengarang file, fungsi, class, package, API, path, versi, atau konfigurasi. Jika konteks penting belum tersedia, tanyakan atau nyatakan asumsi secara jelas sebelum mengubah kode.
 - Jika file target tidak ditemukan atau konteks penting masih ambigu, berhenti dan minta klarifikasi sebelum mengubah kode.
 - Jangan mengubah kontrak API, skema data, format penyimpanan, perilaku publik, validasi, permission, atau kompatibilitas tanpa permintaan dan penjelasan dampak.
 - Hormati perubahan manual. Jangan menimpa atau mengubah kode yang telah dimodifikasi manual tanpa konfirmasi.
-- Jangan menambahkan komentar untuk hal obvious. Komentar menjelaskan alasan bisnis atau keputusan non-obvious; dokumentasikan API publik sesuai kebutuhan.
-- Jangan menambahkan TODO tanpa tiket.
+- Jangan menambahkan komentar di dalam kode.
+- Jangan menambahkan TODO tanpa konteks atau tindak lanjut yang jelas.
+- Jangan melakukan operasi Git yang mengubah repository (commit, push, merge, rebase, reset, stash, ganti branch) maupun menghapus, memindahkan, atau mengganti nama file tanpa persetujuan eksplisit pengguna.
 - Buat perubahan sekecil mungkin. Jangan menulis ulang file penuh atau menyalin bagian yang tidak berubah untuk perubahan parsial.
 - Jawab langsung dan ringkas; jangan mengulang penjelasan atau memberi opsi/contoh yang tidak diminta.
 - Jangan mengarang hasil test, build, keamanan, performa, atau verifikasi.
@@ -47,21 +51,21 @@ Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Janga
 
 Baca `references/flutter-standards.md` sebelum mengubah project Flutter/Dart. Aturan ini wajib, bukan preferensi:
 
-- Semua widget wajib `StatelessWidget`. `StatefulWidget` dan `setState()` dilarang.
-- Tentukan jenis project: Provider untuk tugas biasa dan state ringan/shared seperti theme, session, atau setting; BLoC hanya untuk enterprise atau bahan belajar. Satu domain state hanya memakai salah satu, bukan keduanya. Jika kategorinya tidak jelas dan berpengaruh, tanyakan.
-- State, business logic, dan lifecycle dikelola di Provider/BLoC; widget hanya membaca state dan menampilkan UI. Jangan simpan `BuildContext` atau logic navigasi/dialog/SnackBar di Provider/BLoC.
-- Prioritaskan animasi implisit seperti `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, dan `AnimatedCrossFade`. `AnimationController`, bila diperlukan, dikelola Provider/BLoC dengan mekanisme vsync dan dispose yang benar.
-- Wajib ikuti layer presentation/domain/data dan alur UI -> state -> usecase -> repository -> datasource. Gunakan `get_it` sebagai satu service locator dan batas fitur modular yang jelas.
-- Untuk UI, state async, Provider, BLoC, testing, accessibility, localization, logger, dan lifecycle, ikuti `references/flutter-standards.md`.
-- Gunakan `const` bila valid; utamakan `Container` bila sesuai, tetapi jangan memaksakan penggantian `Expanded` yang merusak layout.
+- Gunakan `StatelessWidget` sebagai standar. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal, bukan data aplikasi atau business logic.
+- Tentukan jenis project: project tugas menggunakan Provider sebagai default (atau Riverpod/GetX jika dipilih); project enterprise menggunakan BLoC atau Riverpod bila dibutuhkan skala dan kompleksitasnya (GetX tidak disarankan sebagai pilihan awal enterprise baru, tetapi tetap diikuti jika project existing sudah memakainya). Jangan mencampur state management berbeda pada domain state yang sama. Jika kategorinya tidak jelas, tanyakan.
+- State, business logic, dan lifecycle aplikasi dikelola di state management; widget hanya membaca state dan menampilkan UI. Jangan simpan `BuildContext` atau logic navigasi/dialog/SnackBar (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`) di Provider/BLoC/Notifier/GetxController.
+- Prioritaskan animasi implisit seperti `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, dan `AnimatedCrossFade`. Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` sesuai aturan state UI (bukan di Provider/BLoC) dan pastikan `dispose()` dengan benar.
+- Terapkan layer presentation/domain/data dan alur `UI -> State Management -> Use Case -> Repository -> Data Source` bila project menerapkan arsitektur berlapis, serta gunakan `get_it` jika sesuai kebutuhan project (hindari double DI jika sudah dikelola Riverpod Provider atau GetX `Bindings`). Jangan membuat layer, interface, atau DI tanpa manfaat nyata.
+- Untuk UI, state async, Provider, BLoC, testing, logger, performance, dan lifecycle, ikuti `references/flutter-standards.md`.
+- Gunakan `const` jika memungkinkan dan tepat; pertahankan konsistensi desain dan layout project.
 
 ## Keamanan, privasi, dan kualitas
 
-- Lakukan security review proporsional pada perubahan; threat model fitur baru yang menyentuh data sensitif dan security audit sebelum rilis. Terapkan `references/security-audit.md`.
-- Jangan hardcode secret/token; gunakan secure storage, HTTPS/TLS, validasi input/respons, least privilege, audit dependency, serta kontrol keamanan release sesuai aturan project.
-- Minimalkan data pribadi, batasi retensi, hindari secret/PII pada log, dan patuhi persetujuan/kebijakan privasi untuk layanan pihak ketiga dan analytics.
-- Terapkan error handling dan resilience: semua operasi async memakai try/catch dan pemetaan error, operasi jaringan memakai timeout, retry dengan backoff hanya untuk operasi aman, caching untuk data relevan, serta offline mode dan fallback UI.
-- Ikuti test wajib, coverage gate, observability, performance budget, serta pipeline yang ditetapkan project. AI boleh menulis atau memperbarui test tetapi tidak menjalankannya; pemilik project menjalankan test secara manual. Lihat `references/strict-execution.md`.
+- Lakukan security review proporsional pada perubahan; pastikan database remote (Firebase default-deny rules, Supabase RLS, tanpa akses langsung DB server dari client) dan database lokal sensitif terenkripsi (`SQLCipher`/`HiveAesCipher`). Terapkan `references/security-audit.md`.
+- Jangan hardcode secret/token; gunakan secret manager/backend (ingat bahwa `--dart-define` dan `.env` yang ikut dibundel tidak membuat secret aman), secure storage, HTTPS/TLS, validasi input/respons, serta least privilege.
+- Minimalkan data pribadi, batasi retensi, hindari secret/PII pada log, dan patuhi kebijakan privasi.
+- Terapkan error handling dan resilience: tangani error pada batas proses yang tepat, mapping hasil async ke state jelas, timeout pada operasi jaringan, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
+- Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (tanpa angka coverage wajib universal tanpa kesepakatan project). AI tidak boleh menjalankan Test Automation atau Security Audit Skill tanpa persetujuan eksplisit pengguna yang menjelaskan jenis, cakupan, dan perintahnya. Lihat `references/strict-execution.md`.
 
 ## Refactoring dan perubahan visual
 
@@ -72,9 +76,9 @@ Baca `references/flutter-standards.md` sebelum mengubah project Flutter/Dart. At
 
 ## Strict execution
 
-AI tidak menjalankan atau membuka aplikasi/project, test suite, server, build, atau run. Pemilik project menjalankan test secara manual; build dan run hanya dilakukan melalui pipeline. Pemeriksaan format dan hasil analyze dapat diperiksa sesuai tooling project.
+AI tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi tanpa persetujuan eksplisit sesuai cakupan tindakannya; pemeriksaan `flutter analyze` dijalankan secara manual oleh pemilik project. Eksekusi Test Automation (unit/widget/integration test/test suite) dan Security Audit Skill wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna setelah AI menjelaskan jenis, cakupan, dan perintah yang akan dijalankan.
 
-Inspeksi read-only seperti membaca file, mencari teks, melihat struktur, dan memeriksa diff diperbolehkan jika aman. AI tidak menjalankan test; test dijalankan manual oleh pemilik project. Lakukan review statis, lalu nyatakan dengan jelas verifikasi yang belum tersedia. Rincian ada di `references/strict-execution.md`.
+Inspeksi read-only seperti membaca file, mencari teks, melihat struktur, dan memeriksa diff diperbolehkan jika aman. Lakukan review statis, lalu nyatakan dengan jelas verifikasi yang belum tersedia. Rincian ada di `references/strict-execution.md`.
 
 ## Workflow wajib
 
