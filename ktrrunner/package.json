@@ -11,6 +11,11 @@
   },
   "files": [
     "index.mjs",
+    "i18n.mjs",
+    "ui.mjs",
+    "builder.mjs",
+    "adapters.mjs",
+    "installer.mjs",
     "prepare-package.mjs",
     "resources"
   ],

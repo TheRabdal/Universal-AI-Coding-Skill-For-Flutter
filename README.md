@@ -61,7 +61,13 @@ Setelah KtrRunner tersedia di `PATH`, jalankan satu-satunya perintah CLI ini di 
 ktrrunner
 ```
 
-Wizard berjalan berurutan: **Welcome -> Bahasa (`Indonesia / English / Lainnya`, bahasa CLI otomatis mengikuti pilihan dan default ke `English` untuk pilihan `Lainnya`) -> Cakupan instalasi -> Platform AI -> Loading instalasi -> Selesai**. Pilihan platform menggunakan checkbox.
+Untuk menghapus skill dan adapter yang sudah terpasang:
+
+```bash
+ktrrunner --uninstall
+```
+
+Wizard berjalan berurutan: **Welcome -> Install / Remove -> Bahasa (`Indonesia / English / Lainnya`, bahasa CLI otomatis mengikuti pilihan dan default ke `English` untuk pilihan `Lainnya`) -> Cakupan instalasi -> Platform AI -> Loading -> Selesai**. Pilihan platform menggunakan checkbox.
 
 ### Apa yang Terjadi?
 Setelah pilihan selesai, satu file `.ktrrunner` dibuat dengan urutan sumber:
