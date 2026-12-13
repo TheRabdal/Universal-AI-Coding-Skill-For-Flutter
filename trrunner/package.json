@@ -1,6 +1,6 @@
 {
   "name": "trrunner",
-  "version": "1.5.3",
+  "version": "0.5.3",
   "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
