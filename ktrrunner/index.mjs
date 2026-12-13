@@ -35,32 +35,37 @@ function loadVersion() {
 const VERSION = loadVersion();
 
 const fmt = {
-  bold:   (t) => `\x1b[1m${t}\x1b[0m`,
-  green:  (t) => `\x1b[32m${t}\x1b[0m`,
-  cyan:   (t) => `\x1b[36m${t}\x1b[0m`,
-  dim:    (t) => `\x1b[2m${t}\x1b[0m`,
-  red:    (t) => `\x1b[31m${t}\x1b[0m`,
-  yellow: (t) => `\x1b[33m${t}\x1b[0m`,
+  bold:       (t) => `\x1b[1m${t}\x1b[0m`,
+  green:      (t) => `\x1b[92m${t}\x1b[0m`,
+  cyan:       (t) => `\x1b[96m${t}\x1b[0m`,
+  blue:       (t) => `\x1b[94m${t}\x1b[0m`,
+  dim:        (t) => `\x1b[2m${t}\x1b[0m`,
+  slate:      (t) => `\x1b[90m${t}\x1b[0m`,
+  red:        (t) => `\x1b[91m${t}\x1b[0m`,
+  yellow:     (t) => `\x1b[93m${t}\x1b[0m`,
 };
 
-function printBoxed(text, color) {
-  const width = Math.max(54, text.length);
-  const padding = width - text.length;
-  const left = Math.floor(padding / 2);
-  const border = `+${'-'.repeat(width)}+`;
-  const content = `${' '.repeat(left)}${text}${' '.repeat(padding - left)}`;
+const stripAnsi = (str) => str.replace(/\x1b\[[0-9;]*m/g, '');
 
-  console.log(color(`  ${border}`));
-  console.log(color(`  |${content}|`));
-  console.log(color(`  ${border}`));
+function printCard(lines, borderColor = fmt.cyan) {
+  const maxLen = Math.max(54, ...lines.map((l) => stripAnsi(l).length));
+  const innerWidth = maxLen + 4;
+  console.log(borderColor(`  ╭${'─'.repeat(innerWidth)}╮`));
+  for (const line of lines) {
+    const visibleLen = stripAnsi(line).length;
+    const rightPad = ' '.repeat(Math.max(0, innerWidth - visibleLen - 2));
+    console.log(`${borderColor('  │')}  ${line}${rightPad}${borderColor('│')}`);
+  }
+  console.log(borderColor(`  ╰${'─'.repeat(innerWidth)}╯`));
 }
 
 function showWelcome() {
   console.log('');
-  printBoxed(`KtrRunner v${VERSION}`, (text) => fmt.bold(fmt.cyan(text)));
-  console.log('');
-  console.log(`  ${fmt.bold('Universal AI Coding Skill for Flutter')}`);
-  console.log(`  ${fmt.dim('Clean code | Anti-slop | Security | Strict execution')}`);
+  printCard([
+    `${fmt.bold(fmt.cyan('KtrRunner'))} ${fmt.slate(`v${VERSION}`)}`,
+    fmt.dim('Universal AI Coding Skill for Flutter'),
+    fmt.slate('Clean code • Anti-slop • Security • Strict execution'),
+  ]);
   console.log('');
 }
 
@@ -68,17 +73,26 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-async function showLoadingStep(text, durationMs = 380) {
-  const frames = ['|', '/', '-', '\\'];
+function renderProgressBar(current, total, width = 20) {
+  const ratio = Math.min(1, Math.max(0, current / total));
+  const filled = Math.round(ratio * width);
+  const bar = `${fmt.cyan('█'.repeat(filled))}${fmt.slate('░'.repeat(width - filled))}`;
+  const pct = String(Math.round(ratio * 100)).padStart(3, ' ');
+  return `${bar} ${fmt.dim(`${pct}%`)}`;
+}
+
+async function showLoadingStep(text, durationMs = 380, step = 1, total = 1) {
+  const frames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
   let i = 0;
   const start = Date.now();
+  const bar = renderProgressBar(step, total);
   return new Promise((resolve) => {
     const timer = setInterval(() => {
       const frame = frames[i++ % frames.length];
-      process.stdout.write(`\r  ${fmt.cyan(frame)} ${text}...`);
+      process.stdout.write(`\r\x1b[2K  ${fmt.slate('│')}  ${fmt.cyan(frame)} ${bar}  ${text}...`);
       if (Date.now() - start >= durationMs) {
         clearInterval(timer);
-        process.stdout.write(`\r  ${fmt.green('[OK]')} ${text}\n`);
+        process.stdout.write(`\r\x1b[2K  ${fmt.slate('│')}  ${fmt.green('✔')} ${bar}  ${text}\n`);
         resolve();
       }
     }, 60);
@@ -495,22 +509,23 @@ const UI_MESSAGES = {
     next3: '3. Mulai coding.',
     choicePrompt: 'Pilihan: ',
     invalidChoice: (name, token) => `Pilihan ${name} tidak valid: ${token}`,
-    checkboxControls: 'UP/DOWN: pindah | SPACE: pilih | A: semua/tidak ada | ENTER: konfirmasi | ESC: lewati',
+    checkboxControls: '↑/↓: pindah • Space: pilih • A: semua • Enter: konfirmasi • Esc: batal',
+    radioControls: '↑/↓: pindah • 1-9: cepat • Enter: pilih • Esc: batal',
     selectedCount: (count, name) => `${count} ${name} dipilih`,
-    adapterPrompt: 'Pilih platform AI. File .ktrrunner selalu dibuat.',
+    adapterPrompt: 'Pilih platform AI (file .ktrrunner selalu dibuat)',
     adapterSelectionName: 'platform',
-    step3Title: 'LANGKAH 3/6 - Pilih cakupan instalasi KtrRunner',
+    step3Title: 'LANGKAH 3/6 · Pilih cakupan instalasi KtrRunner',
     step3Opt1: 'Project ini',
-    step3Opt1Desc: (dir) => `- Aktif hanya di folder ini (${dir})`,
+    step3Opt1Desc: (dir) => `Aktif hanya di folder ini (${dir})`,
     step3Opt2: 'Global',
-    step3Opt2Desc: '- Aktif untuk semua project di komputer ini (~/)',
+    step3Opt2Desc: 'Aktif untuk semua project di komputer ini (~/)',
     step3Prompt: 'Pilihan [1/2] (default: 1): ',
     step3ScopeGlobal: 'Global (~/)',
     step3ScopeProject: 'Project ini (./)',
     step3Ok: (label) => `Cakupan: ${fmt.bold(label)}`,
-    repoRootErr: '  [ERROR] Pilih cakupan Global atau jalankan KtrRunner dari folder project target.',
-    step4Title: 'LANGKAH 4/6 - Pilih platform AI yang ingin dipasang',
-    cancelled: '  [DIBATALKAN] Pemilihan dihentikan.',
+    repoRootErr: '  ✖ Pilih cakupan Global atau jalankan KtrRunner dari folder project target.',
+    step4Title: 'LANGKAH 4/6 · Pilih platform AI yang ingin dipasang',
+    cancelled: '  ✖ Pemilihan dibatalkan.',
   },
   en: {
     installTitle: 'Installing KtrRunner',
@@ -540,22 +555,23 @@ const UI_MESSAGES = {
     next3: '3. Start coding.',
     choicePrompt: 'Choice: ',
     invalidChoice: (name, token) => `Invalid ${name} choice: ${token}`,
-    checkboxControls: 'UP/DOWN: move | SPACE: select | A: all/none | ENTER: confirm | ESC: skip',
+    checkboxControls: '↑/↓: move • Space: select • A: all • Enter: confirm • Esc: cancel',
+    radioControls: '↑/↓: move • 1-9: quick • Enter: select • Esc: cancel',
     selectedCount: (count, name) => `${count} ${name}(s) selected`,
-    adapterPrompt: 'Select AI platforms. The .ktrrunner file is always created.',
+    adapterPrompt: 'Select AI platforms (.ktrrunner is always created)',
     adapterSelectionName: 'platform',
-    step3Title: 'STEP 3/6 - Select KtrRunner installation scope',
+    step3Title: 'STEP 3/6 · Select KtrRunner installation scope',
     step3Opt1: 'This project',
-    step3Opt1Desc: (dir) => `- Active only in this folder (${dir})`,
+    step3Opt1Desc: (dir) => `Active only in this folder (${dir})`,
     step3Opt2: 'Global',
-    step3Opt2Desc: '- Active for all projects on this machine (~/)',
+    step3Opt2Desc: 'Active for all projects on this machine (~/)',
     step3Prompt: 'Choice [1/2] (default: 1): ',
     step3ScopeGlobal: 'Global (~/)',
     step3ScopeProject: 'This project (./)',
     step3Ok: (label) => `Scope: ${fmt.bold(label)}`,
-    repoRootErr: '  [ERROR] Select Global scope or run KtrRunner from your target project folder.',
-    step4Title: 'STEP 4/6 - Select AI platforms to install',
-    cancelled: '  [CANCELLED] Selection aborted.',
+    repoRootErr: '  ✖ Select Global scope or run KtrRunner from your target project folder.',
+    step4Title: 'STEP 4/6 · Select AI platforms to install',
+    cancelled: '  ✖ Selection cancelled.',
   },
 };
 
@@ -575,23 +591,18 @@ async function runInstallation(
   const scopeLabel = isGlobal ? t.scopeGlobalShort : t.scopeProjectShort;
 
   console.log('');
-  console.log(fmt.bold(t.installTitle));
-  console.log(`  ${fmt.dim(t.scopeLabelKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`);
-  console.log(`  ${fmt.dim(t.folderLabelKey)} ${fmt.cyan(targetRoot)}`);
-  console.log(`  ${fmt.dim(t.aiLangLabelKey)} ${fmt.cyan(fmt.bold(langLabel))}`);
-  console.log('');
+  console.log(`  ${fmt.cyan('◆')}  ${fmt.bold(t.installTitle)}`);
+  console.log(`  ${fmt.slate('│')}  ${fmt.dim(t.scopeLabelKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`);
+  console.log(`  ${fmt.slate('│')}  ${fmt.dim(t.folderLabelKey)} ${fmt.cyan(targetRoot)}`);
+  console.log(`  ${fmt.slate('│')}  ${fmt.dim(t.aiLangLabelKey)} ${fmt.cyan(fmt.bold(langLabel))}`);
+  console.log(`  ${fmt.slate('│')}`);
 
-  await showLoadingStep(t.stepScope(isGlobal), 300);
-
-  await showLoadingStep(t.stepLang(langLabel), 350);
-
-  await showLoadingStep(t.stepFlutter, 350);
-
-  await showLoadingStep(t.stepRefs, 380);
-
-  await showLoadingStep(t.stepAntiSlop, 380);
-
-  await showLoadingStep(t.stepMaster, 450);
+  await showLoadingStep(t.stepScope(isGlobal), 260, 1, 7);
+  await showLoadingStep(t.stepLang(langLabel), 280, 2, 7);
+  await showLoadingStep(t.stepFlutter, 280, 3, 7);
+  await showLoadingStep(t.stepRefs, 300, 4, 7);
+  await showLoadingStep(t.stepAntiSlop, 300, 5, 7);
+  await showLoadingStep(t.stepMaster, 360, 6, 7);
 
   const content = await buildKtrrunner(lang, scope, langLabel);
 
@@ -599,7 +610,7 @@ async function runInstallation(
   await fs.writeFile(masterKtrrunner, content, 'utf-8');
   const createdFiles = [masterKtrrunner];
 
-  await showLoadingStep(t.stepAdapters(adapterKeys.length), 480);
+  await showLoadingStep(t.stepAdapters(adapterKeys.length), 360, 7, 7);
 
   for (const key of adapterKeys) {
     const adapter = ADAPTERS[key];
@@ -609,31 +620,145 @@ async function runInstallation(
     }
   }
 
-  await sleep(200);
+  console.log(`  ${fmt.slate('└')}`);
+  await sleep(150);
 
   console.log('');
-  printBoxed(t.doneBox, (text) => fmt.bold(fmt.green(text)));
-  console.log('');
-  console.log(`  ${fmt.green('[OK]')} ${t.doneOk}`);
-  console.log(`  ${fmt.dim(t.doneScopeKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`);
-  console.log(`  ${fmt.dim(t.doneLangKey)} ${fmt.cyan(fmt.bold(langLabel))}`);
-  console.log(`  ${fmt.dim(t.doneFolderKey)} ${fmt.dim(targetRoot)}`);
+  printCard([
+    `${fmt.green('✔')} ${fmt.bold(fmt.green(t.doneBox))}`,
+    fmt.dim(t.doneOk),
+    '',
+    `${fmt.dim(t.doneScopeKey)} ${fmt.cyan(fmt.bold(scopeLabel))}`,
+    `${fmt.dim(t.doneLangKey)} ${fmt.cyan(fmt.bold(langLabel))}`,
+    `${fmt.dim(t.doneFolderKey)} ${fmt.dim(targetRoot)}`,
+  ], fmt.green);
   console.log('');
   console.log(`  ${fmt.bold(t.createdFiles)}`);
   for (const f of createdFiles) {
-    console.log(`     ${fmt.green('->')} ${fmt.cyan(f)}`);
+    console.log(`    ${fmt.green('→')} ${fmt.cyan(f)}`);
   }
   console.log('');
   console.log(`  ${fmt.bold(t.nextSteps)}`);
   if (isGlobal) {
-    console.log(`     ${fmt.dim(t.nextGlobal1)}`);
-    console.log(`     ${fmt.dim(t.nextGlobal2)}`);
+    console.log(`    ${fmt.dim(t.nextGlobal1)}`);
+    console.log(`    ${fmt.dim(t.nextGlobal2)}`);
   } else {
-    console.log(`     ${fmt.dim(t.nextProject1)}`);
-    console.log(`     ${fmt.dim(t.nextProject2)}`);
+    console.log(`    ${fmt.dim(t.nextProject1)}`);
+    console.log(`    ${fmt.dim(t.nextProject2)}`);
   }
-  console.log(`     ${fmt.dim(t.next3)}`);
+  console.log(`    ${fmt.dim(t.next3)}`);
   console.log('');
+}
+
+async function selectRadioItem(items, {
+  title,
+  prompt,
+  defaultIndex = 0,
+  controlsHint,
+  uiLang = 'id',
+} = {}) {
+  const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
+  const input = process.stdin;
+  const output = process.stdout;
+
+  if (!input.isTTY || !output.isTTY || typeof input.setRawMode !== 'function') {
+    console.log(`  ${fmt.cyan('◆')}  ${fmt.bold(title)}`);
+    items.forEach((item, index) => {
+      const desc = item.desc ? ` ${fmt.dim(item.desc)}` : '';
+      console.log(`  ${fmt.slate('│')}  ${fmt.cyan(`${index + 1})`)} ${fmt.bold(item.label)}${desc}`);
+    });
+    console.log(`  ${fmt.slate('│')}`);
+
+    const rl = createInterface({ input, output });
+    const answer = (await new Promise((resolve) => {
+      rl.question(`  ${fmt.slate('└')}  ${prompt}`, resolve);
+    })).trim();
+    rl.close();
+
+    if (!answer) return items[defaultIndex];
+    const index = Number(answer) - 1;
+    if (Number.isInteger(index) && index >= 0 && index < items.length) {
+      return items[index];
+    }
+    return items[defaultIndex];
+  }
+
+  return new Promise((resolve) => {
+    let activeIndex = defaultIndex;
+    let rendered = false;
+    const wasRaw = input.isRaw;
+    const hint = controlsHint || t.radioControls;
+
+    const draw = () => {
+      const lines = [
+        `  ${fmt.cyan('◆')}  ${fmt.bold(title)}`,
+        ...items.map((item, index) => {
+          const isActive = index === activeIndex;
+          const cursor = isActive ? fmt.cyan('›') : ' ';
+          const bullet = isActive ? fmt.green('●') : fmt.slate('○');
+          const label = isActive ? fmt.bold(item.label) : item.label;
+          const desc = item.desc ? ` ${fmt.dim(item.desc)}` : '';
+          return `  ${fmt.slate('│')}  ${cursor} ${bullet} ${label}${desc}`;
+        }),
+        `  ${fmt.slate('└')}  ${fmt.slate(hint)}`,
+      ];
+
+      if (rendered) output.write(`\x1b[${lines.length}A`);
+      for (const line of lines) output.write(`\r\x1b[2K${line}\n`);
+      rendered = true;
+    };
+
+    const finish = (result) => {
+      input.removeListener('keypress', onKeypress);
+      input.setRawMode(Boolean(wasRaw));
+      input.pause();
+      if (rendered) {
+        const totalLines = items.length + 2;
+        output.write(`\x1b[${totalLines}A`);
+        for (let i = 0; i < totalLines; i++) output.write('\r\x1b[2K\n');
+        output.write(`\x1b[${totalLines}A`);
+      }
+      if (result) {
+        output.write(`  ${fmt.green('✔')}  ${fmt.bold(title)} ${fmt.slate('·')} ${fmt.cyan(result.label)}\n  ${fmt.slate('│')}\n`);
+      }
+      output.write('\x1b[?25h');
+      resolve(result);
+    };
+
+    const onKeypress = (character, key) => {
+      if ((key && key.ctrl && key.name === 'c') || (key && key.name === 'escape')) {
+        finish(null);
+        return;
+      }
+      if (key && (key.name === 'return' || key.name === 'enter')) {
+        finish(items[activeIndex]);
+        return;
+      }
+      if (key && key.name === 'up') {
+        activeIndex = (activeIndex - 1 + items.length) % items.length;
+      } else if (key && key.name === 'down') {
+        activeIndex = (activeIndex + 1) % items.length;
+      } else if (/^[1-9]$/.test(character || '')) {
+        const idx = Number(character) - 1;
+        if (idx < items.length) {
+          activeIndex = idx;
+          finish(items[activeIndex]);
+          return;
+        }
+      } else {
+        return;
+      }
+
+      draw();
+    };
+
+    emitKeypressEvents(input);
+    input.setRawMode(true);
+    input.resume();
+    input.on('keypress', onKeypress);
+    output.write('\x1b[?25l');
+    draw();
+  });
 }
 
 async function selectCheckboxItems(items, {
@@ -682,15 +807,19 @@ async function selectCheckboxItems(items, {
     const wasRaw = input.isRaw;
 
     const draw = () => {
+      const activeDesc = items[activeIndex]?.desc || '';
       const lines = [
-        fmt.dim(t.checkboxControls),
-        fmt.dim(prompt),
+        `  ${fmt.cyan('◆')}  ${fmt.bold(prompt)}`,
         ...items.map((item, index) => {
-          const marker = index === activeIndex ? fmt.cyan('>') : ' ';
-          const checkbox = selected.has(item.id) ? fmt.green('[x]') : fmt.dim('[ ]');
-          return `${marker} ${checkbox} ${item.label}`;
+          const isActive = index === activeIndex;
+          const isChecked = selected.has(item.id);
+          const marker = isActive ? fmt.cyan('›') : ' ';
+          const checkbox = isChecked ? fmt.green('[✓]') : fmt.slate('[ ]');
+          const label = isActive ? fmt.bold(item.label) : item.label;
+          return `  ${fmt.slate('│')}  ${marker} ${checkbox} ${label}`;
         }),
-        fmt.dim(t.selectedCount(selected.size, selectionName)),
+        `  ${fmt.slate('│')}  ${fmt.cyan('ℹ')} ${fmt.dim(activeDesc)}`,
+        `  ${fmt.slate('└')}  ${fmt.slate(`${t.selectedCount(selected.size, selectionName)} • ${t.checkboxControls}`)}`,
       ];
 
       if (rendered) output.write(`\x1b[${lines.length}A`);
@@ -702,7 +831,16 @@ async function selectCheckboxItems(items, {
       input.removeListener('keypress', onKeypress);
       input.setRawMode(Boolean(wasRaw));
       input.pause();
-      output.write('\x1b[?25h\n');
+      if (rendered) {
+        const totalLines = items.length + 3;
+        output.write(`\x1b[${totalLines}A`);
+        for (let i = 0; i < totalLines; i++) output.write('\r\x1b[2K\n');
+        output.write(`\x1b[${totalLines}A`);
+      }
+      if (result !== null) {
+        output.write(`  ${fmt.green('✔')}  ${fmt.bold(prompt)} ${fmt.slate('·')} ${fmt.cyan(t.selectedCount(result.length, selectionName))}\n`);
+      }
+      output.write('\x1b[?25h');
       resolve(result);
     };
 
@@ -752,6 +890,7 @@ async function selectAdapters(keys, uiLang = 'id') {
   const items = keys.map((key) => ({
     id: key,
     label: `${ADAPTERS[key].icon} ${ADAPTERS[key].name}`,
+    desc: ADAPTERS[key].desc,
   }));
   return selectCheckboxItems(items, {
     initiallySelected: [],
@@ -765,27 +904,38 @@ async function selectAdapters(keys, uiLang = 'id') {
 async function showInteractiveMenu(projectRoot) {
   showWelcome();
 
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const ask = (q) => new Promise((r) => rl.question(q, r));
+  const chosenLangItem = await selectRadioItem([
+    { id: 'id', label: 'Bahasa Indonesia', desc: '(default)' },
+    { id: 'en', label: 'English' },
+    { id: 'other', label: 'Lainnya / Other', desc: '(CLI default: English)' },
+  ], {
+    title: 'LANGKAH 2/6 · Pilih bahasa / Select language',
+    prompt: 'Pilihan / Choice [1/2/3] (default: 1): ',
+    defaultIndex: 0,
+    controlsHint: '↑/↓: pindah • 1-3: cepat • Enter: pilih • Esc: batal',
+    uiLang: 'id',
+  });
 
-  console.log(fmt.bold('LANGKAH 2/6 - Pilih bahasa / Select language'));
-  console.log(`  ${fmt.cyan('1)')} ${fmt.bold('Bahasa Indonesia')} ${fmt.dim('(default)')}`);
-  console.log(`  ${fmt.cyan('2)')} ${fmt.bold('English')}`);
-  console.log(`  ${fmt.cyan('3)')} ${fmt.bold('Lainnya / Other')} ${fmt.dim('(CLI default: English)')}`);
-  console.log('');
+  if (!chosenLangItem) {
+    console.log(fmt.yellow('  ✖ Pemilihan dibatalkan.'));
+    return;
+  }
 
-  const langInput = (await ask('Pilihan / Choice [1/2/3] (default: 1): ')).trim();
   let uiLang = 'id';
   let selectedLang = 'id';
   let langLabel = 'Bahasa Indonesia';
 
-  if (langInput === '2') {
+  if (chosenLangItem.id === 'en') {
     uiLang = 'en';
     selectedLang = 'en';
     langLabel = 'English';
-  } else if (langInput === '3') {
+  } else if (chosenLangItem.id === 'other') {
     uiLang = 'en';
-    const customLang = (await ask('Specify AI language (leave blank for English): ')).trim();
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const customLang = (await new Promise((r) => {
+      rl.question(`  ${fmt.slate('│')}  Specify AI language (leave blank for English): `, r);
+    })).trim();
+    rl.close();
     if (customLang) {
       selectedLang = 'other';
       langLabel = customLang;
@@ -793,30 +943,33 @@ async function showInteractiveMenu(projectRoot) {
       selectedLang = 'en';
       langLabel = 'English';
     }
+    console.log(`  ${fmt.slate('│')}`);
   }
 
   const t = UI_MESSAGES[uiLang];
-  const langConfirmLabel = uiLang === 'id' ? 'Bahasa:' : 'Language:';
-  console.log(`  ${fmt.green('[OK]')} ${langConfirmLabel} ${fmt.bold(langLabel)}\n`);
 
-  console.log(fmt.bold(t.step3Title));
-  console.log(`  ${fmt.cyan('1)')} ${fmt.bold(t.step3Opt1)} ${fmt.dim(t.step3Opt1Desc(path.basename(projectRoot)))}`);
-  console.log(`  ${fmt.cyan('2)')} ${fmt.bold(t.step3Opt2)} ${fmt.dim(t.step3Opt2Desc)}`);
-  console.log('');
+  const chosenScopeItem = await selectRadioItem([
+    { id: 'project', label: t.step3Opt1, desc: t.step3Opt1Desc(path.basename(projectRoot)) },
+    { id: 'global', label: t.step3Opt2, desc: t.step3Opt2Desc },
+  ], {
+    title: t.step3Title,
+    prompt: t.step3Prompt,
+    defaultIndex: 0,
+    uiLang,
+  });
 
-  const scopeInput = (await ask(t.step3Prompt)).trim();
-  const selectedScope = scopeInput === '2' ? 'global' : 'project';
-  const scopeLabel = selectedScope === 'global' ? t.step3ScopeGlobal : t.step3ScopeProject;
-  console.log(`  ${fmt.green('[OK]')} ${t.step3Ok(scopeLabel)}\n`);
-  rl.close();
+  if (!chosenScopeItem) {
+    console.log(fmt.yellow(t.cancelled));
+    return;
+  }
+
+  const selectedScope = chosenScopeItem.id;
 
   if (selectedScope === 'project' && path.resolve(projectRoot) === path.resolve(REPO_ROOT)) {
     console.error(fmt.red(t.repoRootErr));
     return;
   }
 
-  console.log(fmt.bold(t.step4Title));
-  console.log('');
   const keys = Object.keys(ADAPTERS).filter((key) => key !== 'universal');
   const chosen = await selectAdapters(keys, uiLang);
   if (chosen === null) {
@@ -833,7 +986,7 @@ async function main() {
   if (args.includes('--help') || args.includes('-h')) {
     showWelcome();
     console.log(`${fmt.bold('PENGGUNAAN')}
-  ktrrunner               Jalankan wizard instalasi interaktif
+  ktrrunner               Jalankan wizard instalasi interaktif di terminal
 
   Urutan:
     Welcome -> Bahasa -> Cakupan -> Platform AI -> Loading -> Selesai
