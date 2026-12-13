@@ -38,7 +38,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 - [💡 Kenapa Proyek Ini Dibuat?](#-kenapa-proyek-ini-dibuat)
 - [⚡ Mulai Cepat](#-mulai-cepat)
   - [1. Prasyarat](#1-prasyarat)
-  - [2. Instalasi](#2-instalasi)
+  - [2. Masuk ke Root Project](#2-masuk-ke-root-project)
   - [3. Jalankan Wizard](#3-jalankan-wizard)
   - [4. Alur Wizard](#4-alur-wizard)
   - [5. Hasil Instalasi](#5-hasil-instalasi)
@@ -105,35 +105,23 @@ Cek versi Node:
 node --version
 ```
 
-### 2. Instalasi
+### 2. Masuk ke Root Project
 
-Pasang CLI secara global:
-
-```bash
-npm install -g trrunner
-```
-
-Tanpa instalasi global, jalankan langsung:
+Buka terminal di **root project Flutter** Anda (folder yang berisi `pubspec.yaml`):
 
 ```bash
-npx trrunner
+cd path/ke/project-anda
 ```
 
-Dari source repo ini:
-
-```bash
-node trrunner/index.mjs
-```
+> 💡 **Penting:** jangan jalankan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
 
 ### 3. Jalankan Wizard
 
-Masuk ke **root project Flutter** Anda, lalu jalankan:
-
 ```bash
-trrunner
+npx trrunner@latest
 ```
 
-> 💡 **Penting:** jalankan dari root project target (folder yang berisi `pubspec.yaml`), bukan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
+Jika diminta konfirmasi untuk mengunduh paket, ketik `y`.
 
 ### 4. Alur Wizard
 
@@ -183,9 +171,9 @@ File yang dibuat:
 
 Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan mendeteksi dan tunduk pada aturan tersebut.**
 
-**Memperbarui aturan:** jalankan `trrunner` (atau `trrunner install`) lagi — file akan ditimpa dengan versi terbaru.
+**Memperbarui aturan:** jalankan `npx trrunner` (atau `npx trrunner install`) lagi — file akan ditimpa dengan versi terbaru.
 
-**Menghapus aturan:** jalankan `trrunner uninstall` (lihat [Perintah CLI](#-perintah-cli)).
+**Menghapus aturan:** jalankan `npx trrunner uninstall` (lihat [Perintah CLI](#-perintah-cli)).
 
 ---
 
@@ -193,12 +181,12 @@ Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot,
 
 | Perintah | Fungsi |
 |:---|:---|
-| `trrunner` | Wizard interaktif: Install / Remove. |
-| `trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
-| `trrunner uninstall` | Langsung masuk alur penghapusan. |
-| `trrunner --uninstall` / `-u` | Alias penghapusan. |
-| `trrunner --help` / `-h` | Tampilkan bantuan. |
-| `trrunner --version` / `-v` | Tampilkan versi CLI. |
+| `npx trrunner` | Wizard interaktif: Install / Remove. |
+| `npx trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
+| `npx trrunner uninstall` | Langsung masuk alur penghapusan. |
+| `npx trrunner --uninstall` / `-u` | Alias penghapusan. |
+| `npx trrunner --help` / `-h` | Tampilkan bantuan. |
+| `npx trrunner --version` / `-v` | Tampilkan versi CLI. |
 
 **Alur Remove** mendeteksi file TRrunner yang sudah terpasang pada cakupan yang dipilih, lalu menampilkan checkbox untuk memilih file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
 
@@ -622,8 +610,8 @@ Universal-AI-Coding-Skill/
 │   ├── installer.mjs                # Proses install & uninstall
 │   ├── ui.mjs                       # Komponen tampilan terminal
 │   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
-│   ├── package.json                 # Metadata npm & sumber versi
-│   └── prepare-package.mjs          # Menyiapkan sumber aturan saat npm pack
+│   ├── package.json                 # Metadata paket & sumber versi
+│   └── prepare-package.mjs          # Menyiapkan sumber aturan saat pengemasan
 └── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)
 ```
 
@@ -631,7 +619,7 @@ Universal-AI-Coding-Skill/
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
+Dengan menjalankan `npx trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
 
 | Platform AI | File / Adapter Otomatis | Status Dukungan |
 |:---|:---|:---:|
@@ -693,19 +681,19 @@ Pastikan `.trrunner` berada di **root project**. Beberapa agen hanya membaca fil
 <details>
 <summary><b>Bagaimana memperbarui aturan ke versi terbaru?</b></summary>
 
-Jalankan `trrunner` atau `trrunner install` lagi di project yang sama. File aturan akan ditimpa dengan bundel terbaru.
+Jalankan `npx trrunner` atau `npx trrunner install` lagi di project yang sama. File aturan akan ditimpa dengan bundel terbaru.
 </details>
 
 <details>
 <summary><b>Bagaimana menghapus aturan yang sudah terpasang?</b></summary>
 
-Jalankan `trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
+Jalankan `npx trrunner uninstall`, pilih cakupan, lalu centang file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
 </details>
 
 <details>
 <summary><b>Kenapa butuh Node.js 20.12+?</b></summary>
 
-CLI memakai fitur Node.js modern (ESM, `fs.cp`, dan API terminal) yang stabil pada versi tersebut. Tidak ada dependency npm tambahan.
+CLI memakai fitur Node.js modern (ESM, `fs.cp`, dan API terminal) yang stabil pada versi tersebut. Tidak ada dependency tambahan.
 </details>
 
 ---
