@@ -18,7 +18,9 @@
 * Jangan menambahkan komentar di dalam kode.
 * Gunakan formatter dan ikuti konvensi bahasa pemrograman serta framework yang digunakan project.
 * Terapkan perubahan sekecil mungkin untuk menyelesaikan permintaan.
-* Hindari if bersarang lebih dari 2 tingkat. Gunakan guard clause, switch, atau pisahkan ke method.
+* Dilarang menulis if di dalam if, termasuk if di dalam blok else. Gunakan guard clause (early return), gabungkan kondisi, switch, atau pisahkan ke method.
+* Rantai else if tidak dianggap if bersarang.
+* Larangan if bersarang berlaku pada kode baru atau kode yang diminta untuk diubah. Jangan merombak kode lain tanpa persetujuan.
 * Jangan mengubah bagian yang tidak berkaitan dengan kebutuhan pengguna.
 
 ### 2.1 Batas Panjang File Source Code
@@ -79,7 +81,7 @@
 
 ### 3.1 Batasan Eksekusi AI
 
-* AI tidak boleh menjalankan project atau mengklaim bahwa build, run, maupun test berhasil jika belum benar-benar dijalankan.
+* AI tidak boleh mengklaim bahwa build, run, maupun test berhasil jika belum benar-benar dijalankan.
 * Build, run aplikasi, dan test pada dasarnya dilakukan oleh pemilik project atau pipeline.
 * AI hanya boleh menjalankan tindakan tersebut jika pengguna memberikan persetujuan eksplisit sesuai cakupan tindakannya.
 * Jika belum mendapat persetujuan, AI hanya boleh melakukan analisis kode, meninjau hasil perubahan, dan menyiapkan rekomendasi atau perintah test tanpa mengeksekusinya.
@@ -360,7 +362,7 @@
 ## 15. CI/CD dan Release
 
 * Penerapan bagian ini harus mengikuti pipeline dan proses rilis yang digunakan project.
-* Jalankan formatter, analyzer, dan test melalui pipeline jika tersedia dan sesuai dengan izin eksekusi.
+* Formatter, analyzer, dan test dijalankan melalui pipeline jika tersedia. AI tidak boleh menjalankan analyzer, dan memicu test tetap mengikuti bagian 11.2.
 * Jangan mengklaim build atau pipeline berhasil tanpa hasil aktual.
 * Gunakan versioning dan changelog sesuai proses rilis project.
 * Siapkan strategi rollback untuk perubahan yang berisiko terhadap production.
@@ -384,12 +386,13 @@
 * Jangan mengakses datasource secara langsung dari UI.
 * Jangan membuat instance Provider, BLoC, atau GetxController baru di dalam build().
 * Jangan mengarang struktur project, API, package, atau file yang tidak tersedia.
-* Jangan menjalankan project atau mengklaim verifikasi yang belum dilakukan.
+* Jangan menjalankan project tanpa persetujuan eksplisit atau mengklaim verifikasi yang belum dilakukan.
 * Jangan menjalankan flutter analyze. Pemeriksaan ini dilakukan secara manual oleh pemilik project.
 * Jangan menjalankan Test Automation tanpa konfirmasi dan persetujuan eksplisit pengguna.
 * Jangan mengubah atau menimpa pekerjaan manual yang belum dikonfirmasi.
 * Jangan mengubah tampilan apabila permintaan hanya merapikan kode.
 * Jangan melakukan refactoring di luar ruang lingkup permintaan.
+* Jangan menulis if bersarang pada kode baru atau kode yang diminta untuk diubah. Ikuti ketentuan bagian 2.
 * Jangan menambahkan dependency, konfigurasi, folder, atau layer tanpa kebutuhan yang jelas.
 * Jangan memaksakan pemecahan file hanya demi memenuhi batas 300 baris.
 * Jangan mengabaikan keterbacaan dan pemisahan tanggung jawab dalam penulisan kode.
