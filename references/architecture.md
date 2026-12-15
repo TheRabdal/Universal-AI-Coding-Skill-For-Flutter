@@ -1,5 +1,7 @@
 # Arsitektur dan Modul
 
+> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+
 ## Flutter/Dart
 
 Untuk project Flutter/Dart yang menerapkan arsitektur berlapis, gunakan layer:
@@ -24,10 +26,10 @@ Jangan memaksakan struktur Flutter, Provider/BLoC, `get_it`, atau Clean Architec
 
 ## Keputusan arsitektur
 
-Catat keputusan arsitektur dalam ADR dan dokumentasikan API internal. Setiap modul wajib memiliki README yang menjelaskan tujuan dan cara pakai. Jangan membuat abstraksi atau modul tanpa batas/tanggung jawab yang jelas. Jangan menambah folder di luar struktur wajib tanpa persetujuan pengguna.
+Catat keputusan arsitektur dalam ADR dan dokumentasikan API internal. Dokumentasikan modul yang membutuhkan panduan tujuan dan cara pakai sesuai standar project. Jangan membuat abstraksi atau modul tanpa batas/tanggung jawab yang jelas. Jangan menambah folder di luar struktur wajib tanpa persetujuan pengguna.
 
 ## Kolaborasi dan Definition of Done
 
-- Wajib code review sebelum merge. Gunakan branch strategy `feature`, `develop`, dan `main` sesuai alur project.
+- Ikuti proses code review dan branch strategy yang berlaku di project.
 - Setiap modul memiliki owner yang bertanggung jawab.
 - Definition of Done mencakup kode, test, dokumentasi, review, serta pipeline yang lulus.

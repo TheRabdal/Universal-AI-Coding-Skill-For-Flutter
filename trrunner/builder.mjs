@@ -23,27 +23,6 @@ export function loadVersion() {
   throw new Error('Versi TRrunner tidak ditemukan di package.json.');
 }
 
-const IGNORE_MD = /^(CODE_OF_CONDUCT|CONTRIBUTING|SECURITY|ROADMAP|PULL_REQUEST_TEMPLATE|LICENSE)\.md$/i;
-
-async function readAllMd(dirPath) {
-  const results = [];
-  const entries = await fs.readdir(dirPath, { withFileTypes: true });
-  entries.sort((a, b) => a.name.localeCompare(b.name));
-  for (const entry of entries) {
-    if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
-    const full = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...await readAllMd(full));
-      continue;
-    }
-    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
-    if (IGNORE_MD.test(entry.name)) continue;
-    const content = await fs.readFile(full, 'utf-8');
-    results.push({ name: path.relative(CONTENT_ROOT, full), content });
-  }
-  return results;
-}
-
 export async function buildTRrunner(lang = 'id', scope = 'project', aiLangName = null, version = loadVersion()) {
   const sections = [];
   const isId = lang === 'id';
@@ -82,6 +61,10 @@ export async function buildTRrunner(lang = 'id', scope = 'project', aiLangName =
 # FILE INI ADALAH INSTRUKSI UNTUK AI.
 # AI yang bekerja pada project ini WAJIB membaca dan mengikuti
 # seluruh aturan di bawah. Tidak ada pengecualian.
+#
+# Sumber tunggal: .draft/CODING_RULES_byTheRabdal.md.
+# Tidak ada sumber aturan lain yang dibundel.
+# Instruksi eksplisit terbaru dari pengguna dan kebijakan platform tetap menang.
 
 ${langDirective}
 `);
@@ -91,51 +74,20 @@ ${langDirective}
     'utf-8',
   );
   sections.push(`${'='.repeat(80)}
-## BAGIAN 1: ATURAN MASTER (.draft)
+## ATURAN MASTER (.draft)
 ${'='.repeat(80)}
 
 ${masterRules.trim()}
 `);
 
-  let skillMd = await fs.readFile(path.join(CONTENT_ROOT, 'SKILL.md'), 'utf-8');
-  if (!isId) {
-    skillMd = skillMd.replace(
-      /## Bahasa[\s\S]*?(?=## Aturan universal)/i,
-      `## Language\n\n- Use ${targetLangName} for conversations, explanations, and final reports.\n- Keep technical terms, APIs, keywords, package names, and identifiers standard.\n- Avoid verbose explanations.\n\n`,
-    );
-  }
-  sections.push(`${'='.repeat(80)}
-## BAGIAN 2: ATURAN PENDUKUNG (SKILL.md)
-${'='.repeat(80)}
-
-${skillMd.trim()}
-`);
-
-  const refs = await readAllMd(path.join(CONTENT_ROOT, 'references'));
-  if (refs.length) {
-    sections.push(`${'='.repeat(80)}
-## BAGIAN 3: REFERENCES
-${'='.repeat(80)}
-`);
-    for (const ref of refs) {
-      sections.push(`${'─'.repeat(60)}
-### ${ref.name}
-${'─'.repeat(60)}
-
-${ref.content.trim()}
-`);
-    }
-  }
-
   sections.push(`${'='.repeat(80)}
 ## AKHIR INSTRUKSI
 ##
 ## AI yang bekerja pada project ini WAJIB mematuhi seluruh aturan di atas.
-## Jika ada konflik antar bagian, gunakan urutan prioritas:
+## Sumber aturan: .draft/CODING_RULES_byTheRabdal.md.
+## Urutan prioritas:
 ##   1. Instruksi eksplisit terbaru dari pengguna & kebijakan platform
-##   2. Aturan master .draft (Bagian 1)
-##   3. SKILL.md (Bagian 2)
-##   4. References (Bagian 3)
+##   2. Aturan master .draft
 ${'='.repeat(80)}
 `);
 

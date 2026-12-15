@@ -1,13 +1,16 @@
 # Security, Privacy, and Observability
 
-Lakukan review keamanan proporsional pada semua perubahan; lakukan threat model untuk fitur baru yang menyentuh data sensitif. Security audit wajib sebelum rilis. Jangan menyebut aplikasi sepenuhnya aman tanpa bukti yang memadai.
+> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+
+Lakukan review keamanan proporsional pada semua perubahan; lakukan threat model untuk fitur baru yang menyentuh data sensitif. Security audit wajib sebelum rilis mayor. Jangan menyebut aplikasi sepenuhnya aman tanpa bukti yang memadai.
 
 ## Checklist keamanan
 
 - **Secrets:** jangan hardcode secret, API key, token, atau password. Simpan di secret manager/backend; `--dart-define` dan file `.env` yang ikut dibundel tidak membuat secret aman. Key yang memang ikut di aplikasi (seperti Firebase API key) bukan secret, tetapi tetap batasi penggunaannya dan lindungi data dengan rules.
 - **Storage & Database Lokal:** simpan token/kredensial di secure storage (`flutter_secure_storage`), bukan `SharedPreferences`. Data sensitif di database lokal wajib dienkripsi (`SQLCipher` untuk SQLite, `HiveAesCipher` untuk Hive) dengan kunci acak per perangkat di secure storage. Untuk web, hindari menyimpan data sensitif di browser. Penambahan package enkripsi wajib persetujuan pengguna.
+- **Migrasi Database:** jika mengenkripsi database yang sudah berisi data, jelaskan rencana migrasi dan risiko kehilangan data sebelum mengubah kode.
 - **Database Remote (Wajib Dikunci):** tolak semua akses secara default, buka hanya yang diperlukan di dev/staging/production. Firebase (Firestore/RTDB/Storage) wajib default-deny (dilarang `allow read, write: if true` atau test mode; periksa autentikasi + kepemilikan/role). Supabase wajib mengaktifkan Row Level Security (RLS) beserta policy dan melarang `service_role` key di aplikasi Flutter. MySQL/PostgreSQL/MongoDB tidak boleh diakses langsung dari client. AI dilarang melonggarkan rules/policy, deploy rules, atau menjalankan migrasi tanpa persetujuan eksplisit.
-- **Transport:** wajib HTTPS/TLS; certificate pinning wajib untuk endpoint kritis.
+- **Transport:** wajib HTTPS/TLS; terapkan certificate pinning untuk endpoint kritis bila sesuai kebutuhan dan didukung platform.
 - **Input/API:** validasi dan sanitasi input pengguna dan respons API. Validasi tipe, panjang, format, rentang, business rules, content type, ukuran payload, dan HTTP method sesuai konteks.
 - **Access control:** least privilege, server-side authorization, default-deny, ownership/tenant checks, dan permission pada setiap operasi sensitif.
 - **Release:** obfuscate build release Flutter dengan `--obfuscate --split-debug-info`; obfuscation bukan pengganti keamanan backend.
@@ -30,7 +33,7 @@ Lakukan review keamanan proporsional pada semua perubahan; lakukan threat model 
 - Klasifikasikan data sebagai publik, internal, atau sensitif. Minimalkan pengumpulan data pribadi dan jelaskan dasar kebutuhannya.
 - Batasi retensi log/analytics. Analytics opt-in jika diwajibkan regulasi; jangan kirim data pribadi ke pihak ketiga tanpa persetujuan.
 - Structured logging wajib memuat level dan konteks tanpa secret atau data pribadi.
-- Project wajib memiliki crash reporting (Sentry/Firebase Crashlytics), analytics untuk fitur utama sesuai kebijakan privasi, tracing alur kritis, dan alerting error rate/performa.
+- Project yang membutuhkan pemantauan production sebaiknya memiliki crash reporting (Sentry/Firebase Crashlytics), analytics untuk fitur utama sesuai kebijakan privasi, tracing alur kritis, dan alerting error rate/performa.
 - Floating logger hanya untuk debug/staging, tidak aktif di production, tidak memuat data sensitif, dan bukan pengganti crash reporting. Terapkan detail Flutter di `flutter-standards.md`.
 
 ## Security Audit Skill & pelaporan temuan

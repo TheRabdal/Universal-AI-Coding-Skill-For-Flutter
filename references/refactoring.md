@@ -1,12 +1,14 @@
 # Refactoring Rules
 
+> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+
 - Refactoring wajib mempertahankan perilaku yang ada kecuali perubahan perilaku diminta.
 - Baca caller, dependency, kontrak, dan perubahan manual sebelum mengubah signature atau implementasi.
 - Periksa status/diff secara read-only. Jangan menimpa atau menyentuh perubahan manual tanpa konfirmasi.
 - Gunakan patch terkecil; ubah hanya file yang diperlukan. Hindari rewrite file penuh atau perubahan format massal.
 - Jangan menghapus validasi, permission, fallback, logging keamanan, atau test agar perubahan tampak lulus.
 - Jangan melakukan Extract Widget otomatis. Extract Widget hanya dilakukan manual oleh pemilik modul.
-- Jangan tinggalkan TODO tanpa tiket.
+- Jangan meninggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
 - Jangan menambah folder di luar struktur wajib tanpa persetujuan.
 
 ## Perlindungan visual

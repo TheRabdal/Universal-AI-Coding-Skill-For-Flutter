@@ -1,23 +1,24 @@
 <p align="center">
-  <img src="assets/trrunner-banner.svg" alt="TRrunner — Universal AI Coding Skill For Flutter" width="100%" />
+  <img src="https://raw.githubusercontent.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/main/assets/trrunner-banner.svg" alt="TRrunner — Universal AI Coding Skill For Flutter" width="100%" />
 </p>
 
 <div align="center">
 
-# 🚀 TRrunner
+# TRrunner
 
 ### Universal AI Coding Skill For Flutter
 
-**Standar AI coding presisi tinggi untuk ekosistem Flutter & Dart.**  
-Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution Mode** ke dalam satu file standar `.trrunner` yang dapat dipahami oleh AI mana pun.
+**Guardrails presisi untuk kode Flutter yang dihasilkan AI.**<br/>
+Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar yang sama: **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **Strict Execution**.
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](trrunner/package.json)
-[![TRrunner](https://img.shields.io/badge/TRrunner-v0.5.3-blue.svg?style=for-the-badge)](trrunner/package.json)
-[![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](trrunner/package.json)
+[![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
+[![Version](https://img.shields.io/badge/TRrunner-v1.0.0-2563EB?style=for-the-badge)](package.json)
+[![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/pulls)
 [![Support Me](https://img.shields.io/badge/Support%20Me-Tiptap-FF5E5B?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://tiptap.gg/therabdal)
 
 </div>
@@ -26,7 +27,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 <div align="center">
 
-[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 Perintah CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting) · [☕ Dukung Saya](#-dukung-saya)
+[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting) · [☕ Dukung](#-dukung-saya)
 
 </div>
 
@@ -42,6 +43,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
   - [3. Jalankan Wizard](#3-jalankan-wizard)
   - [4. Alur Wizard](#4-alur-wizard)
   - [5. Hasil Instalasi](#5-hasil-instalasi)
+  - [6. Alternatif: Jalankan dari Source](#6-alternatif-jalankan-dari-source)
 - [🧭 Perintah CLI](#-perintah-cli)
 - [📦 Cakupan Instalasi](#-cakupan-instalasi)
 - [📁 File yang Dihasilkan](#-file-yang-dihasilkan)
@@ -56,6 +58,7 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 - [📂 Struktur Proyek](#-struktur-proyek)
 - [🤖 Dukungan Agen & Ekosistem AI](#-dukungan-agen--ekosistem-ai)
 - [❓ FAQ & Troubleshooting](#-faq--troubleshooting)
+- [🤝 Kontribusi](#-kontribusi)
 - [☕ Dukung Saya](#-dukung-saya)
 - [📄 Lisensi](#-lisensi)
 
@@ -65,14 +68,14 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 | | Fitur | Penjelasan |
 |:---:|:---|:---|
-| 🧩 | **Satu file, semua aturan** | Semua standar dibundel menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
-| 🤖 | **11 platform + universal** | Cursor, Claude, Copilot/VS Code, Gemini, OpenCode, Kiro, Ollama, 9router, Nvidia NIM, Continue.dev, Windsurf, plus `.trrunner`. |
+| 🧩 | **Satu sumber, satu file** | Aturan master `.draft/CODING_RULES_byTheRabdal.md` dibangun menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
+| 🤖 | **11 adapter + universal** | Cursor, Claude, Copilot/VS Code, Gemini, OpenCode, Kiro, Ollama, 9router, Nvidia NIM, Continue.dev, Windsurf, plus `.trrunner`. |
 | 🏛️ | **Clean Architecture** | Alur `UI → State → UseCase → Repository → DataSource` dijaga ketat; UI dilarang menyentuh DataSource. |
-| 🧹 | **Anti-Slop Filter** | Tanpa komentar di kode, tanpa boilerplate, tanpa penamaan generik, maksimal 300 baris per file. |
-| 🔐 | **Security Audit** | Zero hardcoded secrets, secure storage, HTTPS, dan panduan pengerasan rilis. |
-| 🛑 | **Strict Execution** | AI tidak menjalankan project, `flutter analyze`, build, atau operasi Git tanpa persetujuan eksplisit. |
-| 🎯 | **Wizard interaktif** | Pilih aksi, bahasa, cakupan, dan platform AI lewat navigasi keyboard yang rapi. |
-| 🪶 | **Zero dependency** | CLI berjalan murni dengan Node.js bawaan — tanpa paket tambahan. |
+| 🧹 | **Anti-Slop Filter** | Tanpa komentar di kode, tanpa boilerplate, tanpa penamaan generik, tanpa `if` bersarang, target maksimal 300 baris per file. |
+| 🔐 | **Security Audit** | Zero hardcoded secrets, secure storage, HTTPS/TLS, dan panduan pengerasan rilis. |
+| 🛑 | **Strict Execution** | AI tidak menjalankan project, build, atau operasi Git tanpa persetujuan eksplisit; `flutter analyze` selalu manual. |
+| 🎯 | **Wizard interaktif** | Pilih aksi, bahasa, cakupan, dan platform AI lewat navigasi keyboard yang rapi — dengan fallback input bernomor. |
+| 🪶 | **Zero dependency** | CLI berjalan murni dengan Node.js bawaan, tanpa paket tambahan dan tanpa telemetri. |
 
 ---
 
@@ -80,12 +83,14 @@ Menggabungkan **Clean Architecture**, **Anti-Slop**, **Security Audit**, dan **S
 
 Seringkali AI menghasilkan kode Flutter yang:
 
-- ❌ **Penuh Boilerplate & Slop**: Menggunakan `StatefulWidget` dan `setState()` sembarangan.
-- ❌ **Overengineered**: Mencampur logika bisnis, HTTP request, dan navigasi langsung di dalam Widget UI.
-- ❌ **Mengabaikan Keamanan**: Hardcoded API keys, data sensitif disimpan di storage biasa, dan tanpa audit SAST.
-- ❌ **Perubahan Visual Merusak**: Melakukan refactor kode yang mengubah padding, warna, atau layout tanpa disadari.
+- ❌ **Penuh boilerplate & slop** — memakai `StatefulWidget` dan `setState()` untuk data aplikasi.
+- ❌ **Overengineered** — mencampur business logic, HTTP request, dan navigasi di dalam widget UI.
+- ❌ **Mengabaikan keamanan** — hardcoded API key, token di `SharedPreferences`, dan tanpa audit.
+- ❌ **Merusak visual** — refactor kode yang diam-diam mengubah padding, warna, atau layout.
 
-**Universal AI Coding Skill For Flutter** hadir sebagai pagar pembatas (*guardrails*) ketat agar semua agen AI menghasilkan kode Flutter kelas enterprise yang bersih, konsisten, terstruktur, dan aman.
+**TRrunner** hadir sebagai pagar pembatas (*guardrails*) agar semua agen AI menghasilkan kode Flutter yang bersih, konsisten, terstruktur, dan aman — tanpa perlu mengulang instruksi yang sama di setiap chat.
+
+> Hasil akhirnya bukan sekadar prompt, melainkan **file aturan yang dapat di-commit**, diaudit, dan dipakai ulang oleh seluruh tim.
 
 ---
 
@@ -98,6 +103,8 @@ Seringkali AI menghasilkan kode Flutter yang:
 | **Node.js** | `>= 20.12.0` |
 | **Project Flutter** | Direkomendasikan; aturan berfokus pada Flutter & Dart |
 | **Terminal** | Mendukung tombol panah (`↑`/`↓`) dan raw mode |
+
+> ℹ️ Flutter SDK **tidak diperlukan** untuk menjalankan CLI. Jika terminal tidak mendukung raw mode (mis. terminal IDE tertentu), wizard otomatis beralih ke input bernomor.
 
 Cek versi Node:
 
@@ -113,7 +120,7 @@ Buka terminal di **root project Flutter** Anda (folder yang berisi `pubspec.yaml
 cd path/ke/project-anda
 ```
 
-> 💡 **Penting:** jangan jalankan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
+> 💡 Jangan jalankan dari folder repo skill ini. Wizard menolak cakupan *project* bila dijalankan di root repo TRrunner.
 
 ### 3. Jalankan Wizard
 
@@ -123,12 +130,13 @@ npx trrunner@latest
 
 Jika diminta konfirmasi untuk mengunduh paket, ketik `y`.
 
+> ℹ️ Jika paket belum tersedia di registry npm, gunakan [Alternatif: Jalankan dari Source](#6-alternatif-jalankan-dari-source).
+
 ### 4. Alur Wizard
 
-Wizard berjalan berurutan dengan navigasi keyboard:
-
 ```text
-Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
+Install : Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
+Remove  : Welcome → Aksi → Bahasa → Cakupan → Pilih file → Konfirmasi → Selesai
 ```
 
 | Langkah | Yang Ditanyakan | Pilihan |
@@ -139,7 +147,7 @@ Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
 | **4. Platform AI** | Adapter yang dipasang | Multi-select checkbox (boleh lebih dari satu) |
 | **5. Selesai** | Ringkasan | Daftar file yang dibuat |
 
-> ℹ️ Langkah **Platform AI** hanya muncul pada alur **Install**. Pada alur **Remove**, wizard langsung mendeteksi file yang terpasang untuk dipilih dan dihapus.
+> ℹ️ Langkah **Platform AI** hanya muncul pada alur **Install**. Pada alur **Remove**, wizard mendeteksi file yang terpasang, menampilkan checkbox, lalu meminta konfirmasi sebelum menghapus.
 
 **Kontrol keyboard:**
 
@@ -175,6 +183,18 @@ Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot,
 
 **Menghapus aturan:** jalankan `npx trrunner uninstall` (lihat [Perintah CLI](#-perintah-cli)).
 
+### 6. Alternatif: Jalankan dari Source
+
+Jika paket belum tersedia di registry atau Anda ingin memakai versi lokal:
+
+```bash
+git clone https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git
+cd path/ke/project-flutter
+node path/ke/Universal-AI-Coding-Skill-For-Flutter/trrunner/index.mjs
+```
+
+Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
+
 ---
 
 ## 🧭 Perintah CLI
@@ -207,7 +227,7 @@ Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot,
 
 ## 📁 File yang Dihasilkan
 
-`.trrunner` adalah bundel lengkap. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
+`.trrunner` adalah bundel lengkap yang dibangun dari `.draft`. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
 
 | Platform | File (relatif ke cakupan) | Isi |
 |:---|:---|:---|
@@ -230,63 +250,43 @@ Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot,
 
 ## 🔄 Bagaimana Cara Kerjanya?
 
-```mermaid
-flowchart TD
-    subgraph Core[" Sumber Daya Skill "]
-        A[.draft/<br/>Aturan Master]
-        B[SKILL.md<br/>Aturan Pendukung]
-        C[references/<br/>Referensi Teknis]
-    end
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/main/assets/trrunner-pipeline.svg" alt="Alur .draft → trrunner → .trrunner → AI Agents" width="100%" />
+</p>
 
-    subgraph CLI[" CLI trrunner "]
-        E["trrunner"]
-    end
+1. **Sumber** — `.draft/CODING_RULES_byTheRabdal.md` adalah aturan master dan satu-satunya sumber bundel.
+2. **Build** — CLI `trrunner` membaca aturan master, menambahkan direktif bahasa & cakupan, lalu menyusun satu bundel deterministik.
+3. **Output** — `.trrunner` ditulis ke root project (atau home directory untuk cakupan Global).
+4. **Konsumsi** — Setiap agen AI membaca `.trrunner` langsung atau melalui adapter native yang dipilih.
 
-    subgraph Target[" Project Target "]
-        F[(".trrunner<br/>(Single Source of Truth)")]
-    end
+**Yang dibundel dan yang tidak:**
 
-    subgraph Agents[" AI Coding Agents "]
-        G1[Claude Code]
-        G2[Cursor / Windsurf]
-        G3[Gemini CLI]
-        G4[GitHub Copilot]
-        G5[OpenCode / Codex]
-    end
+| Bagian | Peran | Ikut dibundel ke `.trrunner`? |
+|:---|:---|:---:|
+| `.draft/CODING_RULES_byTheRabdal.md` | Aturan master | ✅ Ya |
+| `SKILL.md` | Dokumentasi pendukung untuk repo | ❌ Tidak |
+| `references/` | Dokumentasi teknis pendukung | ❌ Tidak |
+| `trrunner/` | CLI pembangun bundel | — |
 
-    A --> E
-    B --> E
-    C --> E
-    E -->|Bundling Bersih| F
-    F -->|Dibaca & Dipatuhi| G1
-    F -->|Dibaca & Dipatuhi| G2
-    F -->|Dibaca & Dipatuhi| G3
-    F -->|Dibaca & Dipatuhi| G4
-    F -->|Dibaca & Dipatuhi| G5
-```
-
-**Urutan sumber bundel `.trrunner`:**
-
-1. **Aturan master pengguna (`.draft/CODING_RULES_byTheRabdal.md`)** — sumber utama dan otoritatif.
-2. **Aturan pendukung (`SKILL.md`)**
-3. **Semua referensi teknis (`references/`)**
+> `SKILL.md` dan `references/` tetap tersedia sebagai dokumentasi di repo, tetapi tidak ikut dibundel. Jika terjadi perbedaan, `.draft` selalu menang.
 
 ---
 
 ## 🏛️ Pilar Standar Utama
 
-> **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, `.draft` selalu menang. Detail teknis di `references/` bersifat turunan dan subordinat, bukan aturan master tambahan.
+> **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, `.draft` selalu menang.
 
 ### 1. Standar Wajib Flutter & Dart
 
-- **Standar `StatelessWidget`**: `StatelessWidget` adalah standar utama. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal.
-- **Pemisahan State**: State dikelola lewat `Provider` (default tugas), `BLoC` / `Riverpod` (enterprise), atau ikuti state management yang sudah dipakai project (termasuk `GetX` dengan aturan ketat tanpa logic UI/navigasi di controller). Tidak boleh mencampur state management berbeda pada satu domain.
-- **Animasi Bersih**: Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` sesuai aturan state UI (bukan di Provider/BLoC) dan pastikan `dispose()`.
-- **Service Locator**: Gunakan `get_it` secara terpusat jika sudah menjadi pilihan atau dibutuhkan skala project.
+- **Standar `StatelessWidget`** — `StatefulWidget` hanya untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal.
+- **Pemisahan state** — `Provider` (default tugas), `BLoC` / `Riverpod` (enterprise), atau ikuti state management yang sudah dipakai project (termasuk `GetX` dengan aturan ketat tanpa logic UI/navigasi di controller). Tidak boleh mencampur state management berbeda pada satu domain.
+- **Animasi bersih** — prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` dan pastikan `dispose()`.
+- **Performa** — hindari parsing/sorting/I/O di `build()`, gunakan `ListView.builder` untuk list panjang, dan ukur di profile mode sebelum mengklaim peningkatan performa.
+- **Service locator** — gunakan `get_it` secara terpusat jika sudah menjadi pilihan atau dibutuhkan skala project.
 
 ### 2. Alur Arsitektur Berlapis
 
-Setiap fitur wajib mengikuti pola pemisahan tanggung jawab yang ketat:
+Setiap fitur mengikuti pola pemisahan tanggung jawab yang ketat:
 
 ```mermaid
 sequenceDiagram
@@ -310,16 +310,17 @@ sequenceDiagram
     UI-->>User: Tampilan Terupdate (Loading/Success/Error)
 ```
 
-> **Larangan Keras:** Widget atau State dilarang mengakses DataSource secara langsung!
+> **Larangan keras:** widget atau state dilarang mengakses DataSource secara langsung.
 
 ### 3. Anti-Slop Filter
 
 AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 
 - Tidak ada komentar di dalam kode.
-- Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan.
+- Target maksimal 300 baris per file source code; pecah berdasarkan tanggung jawab bila perlu.
 - Satu statement atau deklarasi per baris, blok multi-line dengan `{}`, object/list/parameter multi-item satu per baris, dan tanpa ternary bersarang.
-- Tidak ada nama variabel generik seperti `data1`, `temp`, `myHandler`.
+- Dilarang `if` bersarang (termasuk di dalam blok `else`); gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` diperbolehkan.
+- Tidak ada nama variabel generik seperti `data1`, `temp`, atau `myHandler`.
 - Tidak ada fallback silent yang menyembunyikan error.
 - Jangan mengarang file, API, atau konfigurasi; tanyakan jika target tidak ada atau konteks ambigu.
 - Gunakan patch minimal dan jangan mengulang kode yang tidak berubah.
@@ -327,14 +328,14 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 
 ### 4. Security Audit Engine
 
-- **Zero Hardcoded Secrets**: Dilarang meletakkan token, API key, atau password di kode sumber.
-- **Penyimpanan Aman**: Data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
-- **Network Resilience**: Wajib HTTPS/TLS, timeout request, dan sanitasi input. Detail pengerasan seperti certificate pinning ada di `references/security-audit.md`.
-- **Obfuscation**: Detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di `references/security-audit.md`.
+- **Zero hardcoded secrets** — dilarang meletakkan token, API key, atau password di kode sumber.
+- **Penyimpanan aman** — data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
+- **Network resilience** — wajib HTTPS/TLS, timeout request, retry dengan backoff hanya untuk operasi aman diulang, dan sanitasi input/respons. Detail pengerasan seperti certificate pinning ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
+- **Obfuscation** — detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
 
 ### 5. Batasan Eksekusi & Persetujuan
 
-AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi** secara lokal.
+AI **tidak boleh menjalankan project, build, atau run aplikasi tanpa persetujuan eksplisit**, dan **tidak boleh menjalankan `flutter analyze`** karena pemeriksaan itu dilakukan manual oleh pemilik project.
 
 - AI melakukan inspeksi dan review statis; `flutter analyze` dijalankan manual oleh pemilik project.
 - Eksekusi **Test Automation** dan **Security Audit Skill** oleh AI wajib mendapatkan persetujuan eksplisit pengguna (setelah AI menjelaskan jenis, cakupan, dan perintahnya).
@@ -344,7 +345,7 @@ AI **tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikas
 
 ## ⚖️ Perbandingan Sebelum & Sesudah
 
-Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **TRrunner**:
+Berikut perbedaan nyata antara kode yang biasa dihasilkan AI default (*AI Slop*) dibandingkan kode setelah menerapkan standar **TRrunner**.
 
 ### 1. State Management & Widget Lifecycle
 
@@ -357,8 +358,6 @@ Berikut perbedaan nyata antara kode yang biasa dihasilkan oleh AI default (*AI S
 <td>
 
 ```dart
-// Stateful & setState dilarang!
-// Logic HTTP bercampur di dalam UI
 class ProductPage extends StatefulWidget {
   @override
   _ProductPageState createState() => _ProductPageState();
@@ -371,14 +370,12 @@ class _ProductPageState extends State<ProductPage> {
   @override
   void initState() {
     super.initState();
-    // HTTP call langsung di initState!
     fetchProducts();
   }
 
-  void fetchProducts() async {
+  Future<void> fetchProducts() async {
     setState(() => isLoading = true);
-    // Hardcoded URL & tanpa error boundary
-    var res = await http.get(Uri.parse('https://api.com/items'));
+    final res = await http.get(Uri.parse('https://api.com/items'));
     setState(() {
       data = jsonDecode(res.body);
       isLoading = false;
@@ -387,13 +384,12 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   Widget build(BuildContext context) {
-    // Boilerplate loading & unhandled empty state
     return isLoading
-      ? CircularProgressIndicator()
-      : ListView.builder(
-          itemCount: data.length,
-          itemBuilder: (ctx, i) => Text(data[i]['name']),
-        );
+        ? CircularProgressIndicator()
+        : ListView.builder(
+            itemCount: data.length,
+            itemBuilder: (context, index) => Text(data[index]['name']),
+          );
   }
 }
 ```
@@ -402,8 +398,6 @@ class _ProductPageState extends State<ProductPage> {
 <td>
 
 ```dart
-// Standar StatelessWidget!
-// UI hanya membaca state & menampilkan status yang relevan
 class ProductScreen extends StatelessWidget {
   const ProductScreen({super.key});
 
@@ -439,10 +433,10 @@ class ProductScreen extends StatelessWidget {
 </tr>
 <tr>
 <td>
-🔴 <b>Kelemahan:</b> Memory leak, logika bercampur di UI, tidak ada unit test, setState memicu re-render seluruh halaman.
+🔴 <b>Kelemahan:</b> HTTP call di <code>initState</code>, data aplikasi disimpan di <code>setState</code>, status empty/error tidak ditangani, dan satu perubahan memicu rebuild seluruh halaman.
 </td>
 <td>
-🟢 <b>Keunggulan:</b> Standar Stateless, rendering reaktif terarah, status UI jelas (loading, empty, error, success), testable.
+🟢 <b>Keunggulan:</b> UI tetap stateless, state dikelola Provider, dan setiap status (loading, empty, error, success) punya tampilan yang jelas serta mudah diuji.
 </td>
 </tr>
 </table>
@@ -460,10 +454,8 @@ class ProductScreen extends StatelessWidget {
 <td>
 
 ```dart
-// Widget memanggil API & parsing JSON secara liar
 ElevatedButton(
   onPressed: () async {
-    // Hardcode token & bypass domain layer
     final res = await http.post(
       Uri.parse('https://api.com/pay'),
       headers: {'Authorization': 'Bearer hardcoded_secret_token_123'},
@@ -473,7 +465,7 @@ ElevatedButton(
       Navigator.pushNamed(context, '/success');
     }
   },
-  child: Text('Bayar Sekarang'),
+  child: const Text('Bayar Sekarang'),
 )
 ```
 
@@ -481,30 +473,24 @@ ElevatedButton(
 <td>
 
 ```dart
-// UI hanya memicu aksi usecase via Provider/BLoC
 ElevatedButton(
   onPressed: () {
-    // Memanggil UseCase terdaftar via Provider
     context.read<PaymentProvider>().processPayment(
       amount: 50000,
     );
   },
   child: const Text('Bayar Sekarang'),
 )
-
-// Data Flow:
-// UI ➔ PaymentProvider ➔ ProcessPaymentUseCase
-//    ➔ PaymentRepository ➔ RemotePaymentDataSource
 ```
 
 </td>
 </tr>
 <tr>
 <td>
-🔴 <b>Kelemahan:</b> Hardcoded token rawan bocor, logic pembayaran tidak bisa diuji terpisah, melanggar prinsip Single Responsibility.
+🔴 <b>Kelemahan:</b> token hardcoded rawan bocor, logic pembayaran tidak bisa diuji terpisah, dan widget melanggar Single Responsibility.
 </td>
 <td>
-🟢 <b>Keunggulan:</b> Alur UI ➔ State ➔ UseCase ➔ Repository ➔ DataSource terjaga, dependensi dikelola rapi via <code>get_it</code>.
+🟢 <b>Keunggulan:</b> alur <code>UI → PaymentProvider → ProcessPaymentUseCase → PaymentRepository → RemotePaymentDataSource</code> terjaga; dependensi dikelola rapi.
 </td>
 </tr>
 </table>
@@ -517,8 +503,8 @@ ElevatedButton(
 | :--- | :--- | :--- |
 | **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan secure storage (mis. `FlutterSecureStorage`) yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
 | **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
-| **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, timeout eksplisit, sanitasi respons (detail pengerasan seperti certificate pinning di `references/security-audit.md`). |
-| **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Detail pengerasan rilis (`--obfuscate --split-debug-info=symbols/`) ada di `references/security-audit.md`. |
+| **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, timeout eksplisit, retry terbatas untuk operasi idempoten, dan sanitasi respons. |
+| **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Obfuscation + split debug info (`--obfuscate --split-debug-info=symbols/`). |
 
 ---
 
@@ -533,43 +519,38 @@ ElevatedButton(
 <td>
 
 ```dart
-// Masalah umum: Unbounded height crash
-Column(
-  children: [
-    Text('Daftar Item'),
-    // Expanded di dalam ScrollView memicu RenderFlex overflow!
-    Expanded(
-      child: ListView(...),
-    ),
-  ],
+SingleChildScrollView(
+  child: Column(
+    children: [
+      const Text('Daftar Item'),
+      Expanded(
+        child: ListView(
+          children: const [
+            ProductCard(),
+          ],
+        ),
+      ),
+    ],
+  ),
 )
-
-// AnimationController dibuat di widget tanpa dispose
-// memicu memory leak saat pindah screen
 ```
 
 </td>
 <td>
 
 ```dart
-// Layout terstruktur & aman dari overflow
 Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
   children: [
     const Text('Daftar Item'),
-    // SizedBox atau Flexible terukur dengan constraint jelas
-    Flexible(
-      child: ListView(...),
+    Expanded(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [
+          ProductCard(),
+        ],
+      ),
     ),
   ],
-)
-
-// Animasi implisit aman (tanpa perlu manual controller)
-AnimatedContainer(
-  duration: const Duration(milliseconds: 300),
-  curve: Curves.easeInOut,
-  height: isExpanded ? 200 : 80,
-  child: child,
 )
 ```
 
@@ -577,10 +558,10 @@ AnimatedContainer(
 </tr>
 <tr>
 <td>
-🔴 Sering menghasilkan crash <code>RenderFlex overflowed</code>, boros rebuild memori, dan kebocoran controller.
+🔴 <b>Kelemahan:</b> <code>Expanded</code> di dalam scroll view memicu error <i>unbounded height</i>; <code>AnimationController</code> manual tanpa <code>dispose()</code> berpotensi memory leak.
 </td>
 <td>
-🟢 Desain adaptif bebas overflow, prioritas animasi implisit bebas leak, dan hemat baterai/memori.
+🟢 <b>Keunggulan:</b> constraint jelas dan bebas overflow; animasi memakai widget implisit seperti <code>AnimatedContainer</code> sehingga lifecycle controller tidak perlu dikelola manual.
 </td>
 </tr>
 </table>
@@ -590,20 +571,20 @@ AnimatedContainer(
 ## 📂 Struktur Proyek
 
 ```text
-Universal-AI-Coding-Skill/
+Universal-AI-Coding-Skill-For-Flutter/
 ├── .draft/
-│   └── CODING_RULES_byTheRabdal.md  # Aturan master; sumber utama semua aturan
-├── SKILL.md                         # Aturan pendukung Universal AI Coding
-├── references/                      # Modul referensi teknis spesifik
+│   └── CODING_RULES_byTheRabdal.md  # Aturan master; satu-satunya sumber bundel .trrunner
+├── SKILL.md                         # Dokumentasi pendukung (tidak dibundel)
+├── references/                      # Dokumentasi teknis pendukung (tidak dibundel)
 │   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
 │   ├── architecture.md              # Clean Architecture (Presentation, Domain, Data)
 │   ├── coding-standards.md          # Standar penulisan & clean code
 │   ├── refactoring.md               # Pedoman refactoring & larangan perubahan visual
-│   ├── scalability.md               # Skalabilitas & modularisasi
+│   ├── scalability.md               # Skalabilitas, performa & modularisasi
 │   ├── security-audit.md            # Standar audit keamanan kode
 │   ├── strict-execution.md          # Ketentuan Strict Execution Mode
 │   └── anti-slop.md                 # Ringkasan filter anti-slop
-├── trrunner/                       # Zero-dependency CLI generator (.trrunner)
+├── trrunner/                        # Zero-dependency CLI generator (.trrunner)
 │   ├── index.mjs                    # Entry point & wizard CLI
 │   ├── builder.mjs                  # Pembuat bundel .trrunner
 │   ├── adapters.mjs                 # Definisi adapter platform AI
@@ -611,15 +592,21 @@ Universal-AI-Coding-Skill/
 │   ├── ui.mjs                       # Komponen tampilan terminal
 │   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
 │   ├── package.json                 # Metadata paket & sumber versi
-│   └── prepare-package.mjs          # Menyiapkan sumber aturan saat pengemasan
-└── assets/                          # Banner resmi TRrunner (trrunner-banner.svg)
+│   ├── prepare-package.mjs          # Menyiapkan sumber aturan saat pengemasan
+│   ├── README.md                    # Dokumentasi paket CLI
+│   └── LICENSE                      # Lisensi paket
+└── assets/                          # Banner & diagram alur (SVG)
+    ├── trrunner-banner.svg          # Banner utama README
+    └── trrunner-pipeline.svg        # Diagram alur .draft → .trrunner → AI
 ```
+
+> `.draft/CODING_RULES_byTheRabdal.md` adalah satu-satunya sumber bundel `.trrunner`. `SKILL.md` dan `references/` hanya dokumentasi pendukung dan tidak ikut dibundel.
 
 ---
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `npx trrunner` dan memilih platform yang Anda inginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
+Dengan menjalankan `npx trrunner` dan memilih platform yang diinginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
 
 | Platform AI | File / Adapter Otomatis | Status Dukungan |
 |:---|:---|:---:|
@@ -651,7 +638,13 @@ Tidak. CLI hanya **menulis file aturan** (`.trrunner` dan adapter yang dipilih).
 <details>
 <summary><b>Apa bedanya <code>.trrunner</code> dengan adapter lain?</b></summary>
 
-`.trrunner` adalah **bundel lengkap** berisi seluruh aturan. Adapter seperti `.cursorrules` atau `CLAUDE.md` berisi **ringkasan + rujukan** ke `.trrunner` (beberapa adapter menyalin bundel penuh). Keduanya dibuat otomatis oleh wizard.
+`.trrunner` adalah **bundel lengkap** berisi seluruh aturan dari `.draft`. Adapter seperti `.cursorrules` atau `CLAUDE.md` berisi **ringkasan + rujukan** ke `.trrunner` (beberapa adapter menyalin bundel penuh). Keduanya dibuat otomatis oleh wizard.
+</details>
+
+<details>
+<summary><b>Apakah CLI mengirim data atau memakai telemetri?</b></summary>
+
+Tidak. CLI hanya menulis file secara lokal: tanpa dependency, tanpa request jaringan saat dijalankan, dan tanpa telemetri. CLI membaca `.draft` lalu menulis file aturan ke disk.
 </details>
 
 <details>
@@ -670,6 +663,12 @@ Pilih **Project** untuk aturan spesifik satu repository. Pilih **Global** jika i
 <summary><b>Muncul error saat memilih cakupan Project</b></summary>
 
 Wizard menolak cakupan Project jika dijalankan di root repo TRrunner ini. Jalankan dari root project Flutter target (folder yang berisi `pubspec.yaml`), atau pilih cakupan Global.
+</details>
+
+<details>
+<summary><b>Wizard tidak merespons tombol panah</b></summary>
+
+Pastikan terminal mendukung raw mode. Jika tidak (mis. terminal IDE atau CI), wizard otomatis memakai input bernomor: ketik angka item, pisahkan dengan koma, atau ketik `all` / `none`.
 </details>
 
 <details>
@@ -696,6 +695,28 @@ Jalankan `npx trrunner uninstall`, pilih cakupan, lalu centang file yang ingin d
 CLI memakai fitur Node.js modern (ESM, `fs.cp`, dan API terminal) yang stabil pada versi tersebut. Tidak ada dependency tambahan.
 </details>
 
+<details>
+<summary><b>Apakah saya perlu Flutter SDK untuk menjalankan CLI?</b></summary>
+
+Tidak. CLI hanya menulis file aturan. Flutter SDK dibutuhkan untuk mengembangkan project Flutter yang akan memakai aturan tersebut.
+</details>
+
+---
+
+## 🤝 Kontribusi
+
+Kontribusi sangat terbuka — baik untuk aturan, adapter baru, maupun perbaikan CLI.
+
+1. Fork repository dan buat branch terpisah.
+2. Ubah aturan di `.draft/CODING_RULES_byTheRabdal.md` (sumber otoritatif) atau kode CLI di `trrunner/`.
+3. Jaga `SKILL.md` dan `references/` tetap selaras sebagai dokumentasi pendukung.
+4. Uji CLI secara manual pada project Flutter percobaan — jangan mengandalkan file generated.
+5. Buka pull request dengan ringkasan perubahan, alasan, dan dampaknya.
+
+> Jangan mengubah isi `trrunner/resources/` secara manual; folder itu dibuat ulang oleh `prepare-package.mjs` saat `npm pack`.
+
+Jika menemukan bug atau ingin mengusulkan aturan baru, buka [issue](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues) terlebih dahulu agar solusinya bisa didiskusikan.
+
 ---
 
 ## ☕ Dukung Saya
@@ -721,5 +742,5 @@ Didistribusikan di bawah lisensi **MIT License**. Lihat file [LICENSE](LICENSE) 
 </p>
 
 <p align="center">
-  <a href="#-trrunner">⬆️ Kembali ke atas</a>
+  <a href="#trrunner">⬆️ Kembali ke atas</a> · <a href="https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter">GitHub</a> · <a href="https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues">Issues</a>
 </p>

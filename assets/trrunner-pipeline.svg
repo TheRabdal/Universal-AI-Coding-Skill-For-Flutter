@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="flowTitle flowDesc">
+  <title id="flowTitle">Alur kerja TRrunner</title>
+  <desc id="flowDesc">Aturan master .draft dibaca CLI trrunner, dihasilkan menjadi satu bundel .trrunner, lalu dibaca semua agen AI.</desc>
+
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070E"/>
+      <stop offset="55%" stop-color="#091020"/>
+      <stop offset="100%" stop-color="#060A13"/>
+    </linearGradient>
+
+    <radialGradient id="flowGlowLeft" cx="8%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="flowGlowRight" cx="92%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="flowBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <linearGradient id="flowBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <pattern id="flowDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1E293B"/>
+    </pattern>
+
+    <clipPath id="flowClip">
+      <rect width="1280" height="360" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .flow-kicker { font-size: 11px; font-weight: 700; letter-spacing: 4px; fill: #67E8F9; }
+    .flow-title { font-size: 28px; font-weight: 700; letter-spacing: -0.4px; fill: #E2E8F0; }
+    .flow-sub { font-size: 13.5px; font-weight: 400; fill: #64748B; }
+    .flow-step { font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: #5B6B82; }
+    .flow-card-title { font-size: 20px; font-weight: 700; fill: #E2E8F0; }
+    .flow-desc { font-size: 11.5px; font-weight: 400; fill: #64748B; }
+    .flow-mono-desc { font-size: 10.5px; font-weight: 500; fill: #7DD3FC; }
+    .flow-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; fill: #38BDF8; }
+    .flow-foot { font-size: 12.5px; font-weight: 500; fill: #5B6B82; }
+    .flow-meta { font-size: 10px; font-weight: 600; letter-spacing: 2px; fill: #334155; }
+  </style>
+
+  <g clip-path="url(#flowClip)">
+    <rect width="1280" height="360" fill="url(#flowBg)"/>
+    <rect width="1280" height="360" fill="url(#flowGlowLeft)"/>
+    <rect width="1280" height="360" fill="url(#flowGlowRight)"/>
+    <rect width="1280" height="360" fill="url(#flowDots)" opacity="0.4"/>
+
+    <g class="sans">
+      <text x="64" y="58" class="flow-kicker">ALUR KERJA</text>
+      <text x="64" y="96" class="flow-title">Satu aturan master, semua agen AI</text>
+      <text x="64" y="122" class="flow-sub">Pipeline build deterministik, tanpa dependency, dan mudah diaudit.</text>
+      <text x="1216" y="58" text-anchor="end" class="flow-meta">SINGLE SOURCE OF TRUTH</text>
+    </g>
+
+    <!-- Card 1: .draft -->
+    <g>
+      <rect x="64" y="146" width="262" height="142" rx="14" fill="#090F1C" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="84" y="164" width="40" height="40" rx="10" fill="#0B1322" stroke="#1E293B" stroke-width="1"/>
+      <g transform="translate(84, 164)">
+        <path d="M12 9 H22 L28 15 V31 H12 Z" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M22 9 V15 H28" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M17 21 H23 M17 25 H23" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="136" y="182" class="sans flow-step">01 · SUMBER</text>
+      <text x="84" y="236" class="mono flow-card-title">.draft</text>
+      <text x="84" y="260" class="mono flow-mono-desc">CODING_RULES_byTheRabdal.md</text>
+      <text x="84" y="278" class="sans flow-desc">Sumber otoritatif seluruh aturan</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M330 217 H350" stroke="url(#arrowGrad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M344 211 L351 217 L344 223" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Card 2: trrunner -->
+    <g>
+      <rect x="358" y="146" width="262" height="142" rx="14" fill="#090F1C" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="378" y="164" width="40" height="40" rx="10" fill="#0B1322" stroke="#1E293B" stroke-width="1"/>
+      <g transform="translate(378, 164)">
+        <rect x="10" y="11" width="20" height="18" rx="3" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+        <path d="M15 17 L19 20 L15 23" fill="none" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 23 H25" fill="none" stroke="#818CF8" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="430" y="182" class="sans flow-step">02 · BUILD</text>
+      <text x="378" y="236" class="mono flow-card-title">trrunner</text>
+      <text x="378" y="260" class="sans flow-desc">CLI zero-dependency</text>
+      <text x="378" y="278" class="sans flow-desc">Membangun bundel aturan</text>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M624 217 H644" stroke="url(#arrowGrad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M638 211 L645 217 L638 223" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Card 3: .trrunner -->
+    <g>
+      <rect x="652" y="146" width="262" height="142" rx="14" fill="#0A1222" stroke="url(#flowBrand)" stroke-width="1.5"/>
+      <rect x="672" y="164" width="40" height="40" rx="10" fill="#0B1322" stroke="#1E293B" stroke-width="1"/>
+      <g transform="translate(672, 164)">
+        <path d="M12 9 H22 L28 15 V31 H12 Z" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M22 9 V15 H28" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M17 23 L20 26 L25 19" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="724" y="182" class="sans flow-step">03 · OUTPUT</text>
+      <text x="874" y="182" text-anchor="end" class="sans flow-badge">MASTER</text>
+      <text x="672" y="236" class="mono flow-card-title">.trrunner</text>
+      <text x="672" y="260" class="sans flow-desc">Satu file aturan lengkap</text>
+      <text x="672" y="278" class="sans flow-desc">Siap dibaca AI mana pun</text>
+    </g>
+
+    <!-- Arrow 3 -->
+    <path d="M918 217 H938" stroke="url(#arrowGrad)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M932 211 L939 217 L932 223" fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Card 4: agents -->
+    <g>
+      <rect x="946" y="146" width="270" height="142" rx="14" fill="#090F1C" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="966" y="164" width="40" height="40" rx="10" fill="#0B1322" stroke="#1E293B" stroke-width="1"/>
+      <g transform="translate(966, 164)">
+        <circle cx="16" cy="16" r="2.6" fill="none" stroke="#C084FC" stroke-width="1.6"/>
+        <circle cx="28" cy="14" r="2.6" fill="none" stroke="#C084FC" stroke-width="1.6"/>
+        <circle cx="22" cy="28" r="2.6" fill="none" stroke="#C084FC" stroke-width="1.6"/>
+        <path d="M18.4 15.6 L25.6 14.4 M17.4 18 L20.7 25.5 M26.6 16.2 L23.1 26" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+      <text x="1018" y="182" class="sans flow-step">04 · KONSUMSI</text>
+      <text x="966" y="236" class="sans flow-card-title">AI Agents</text>
+      <text x="966" y="260" class="sans flow-desc">Cursor · Claude · Gemini</text>
+      <text x="966" y="278" class="sans flow-desc">Copilot · OpenCode · Lainnya</text>
+    </g>
+
+    <text x="640" y="326" text-anchor="middle" class="sans flow-foot">Satu sumber aturan. Satu file. Semua agen AI mengikuti standar yang sama.</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="23.5" fill="none" stroke="url(#flowBorder)" stroke-width="1.5"/>
+</svg>

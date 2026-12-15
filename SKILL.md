@@ -35,6 +35,7 @@ Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Janga
 - Gunakan solusi paling sederhana yang memenuhi kebutuhan. Hindari overengineering, abstraksi prematur, dependency tanpa alasan, duplikasi, dead code, fallback yang menyembunyikan error, serta penamaan generik.
 - Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan atau mengorbankan keterbacaan.
 - Tulis kode multi-line: satu statement atau deklarasi per baris, semua blok memakai `{}`, object/list/parameter/argument multi-item satu per baris dengan trailing comma, condition/ternary panjang dipecah per baris, dan ternary bersarang dilarang. Ikuti formatter project dan jangan memformat ulang file lain tanpa persetujuan.
+- Dilarang menulis `if` di dalam `if`, termasuk `if` di dalam blok `else`; gunakan guard clause (early return), gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang. Larangan ini berlaku pada kode baru atau kode yang diminta untuk diubah; jangan merombak kode lain tanpa persetujuan.
 - Jangan mengedit file hasil generate secara manual (misalnya `*.g.dart`, `*.freezed.dart`); jalankan `build_runner` hanya setelah persetujuan pengguna.
 - Jangan upgrade/downgrade SDK atau dependency, mengubah `pubspec.lock`, maupun mengubah konfigurasi platform (`AndroidManifest.xml`, `Info.plist`, Gradle, permission) tanpa persetujuan pengguna.
 - Jangan mengarang file, fungsi, class, package, API, path, versi, atau konfigurasi. Jika konteks penting belum tersedia, tanyakan atau nyatakan asumsi secara jelas sebelum mengubah kode.
@@ -77,7 +78,7 @@ Baca `references/flutter-standards.md` sebelum mengubah project Flutter/Dart. At
 
 ## Strict execution
 
-AI tidak boleh menjalankan project, `flutter analyze`, build, atau run aplikasi tanpa persetujuan eksplisit sesuai cakupan tindakannya; pemeriksaan `flutter analyze` dijalankan secara manual oleh pemilik project. Eksekusi Test Automation (unit/widget/integration test/test suite) dan Security Audit Skill wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna setelah AI menjelaskan jenis, cakupan, dan perintah yang akan dijalankan.
+AI tidak boleh menjalankan project, build, atau run aplikasi tanpa persetujuan eksplisit sesuai cakupan tindakannya; `flutter analyze` tidak boleh dijalankan AI dan selalu dilakukan manual oleh pemilik project. Eksekusi Test Automation (unit/widget/integration test/test suite) dan Security Audit Skill wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna setelah AI menjelaskan jenis, cakupan, dan perintah yang akan dijalankan.
 
 Inspeksi read-only seperti membaca file, mencari teks, melihat struktur, dan memeriksa diff diperbolehkan jika aman. Lakukan review statis, lalu nyatakan dengan jelas verifikasi yang belum tersedia. Rincian ada di `references/strict-execution.md`.
 
@@ -97,7 +98,7 @@ Inspeksi read-only seperti membaca file, mencari teks, melihat struktur, dan mem
 1. Ubah hanya bagian yang diperlukan dan perbarui dokumentasi yang terkait langsung.
 2. Ikuti semua aturan project dan pertahankan perilaku yang tidak diminta berubah.
 3. Jangan menambah dependency/folder atau mengubah struktur besar tanpa alasan dan persetujuan.
-4. Jangan menjalankan aplikasi/project, test, server, atau build/run lokal; lihat Strict Execution.
+4. Jangan menjalankan aplikasi/project, test, server, atau build/run lokal tanpa persetujuan eksplisit; lihat Strict Execution.
 
 ### Setelah perubahan
 

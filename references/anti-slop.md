@@ -1,5 +1,7 @@
 # Anti-Slop Rules
 
+> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+
 Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi prematur, helper/wrapper/manager yang tidak diperlukan, dependency/configuration berlebihan, duplikasi, dead code, placeholder tidak berlabel, serta fallback yang menelan error.
 
 - Gunakan solusi paling sederhana yang benar, patch sekecil mungkin, dan pola project yang dipahami.
@@ -11,6 +13,7 @@ Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi pr
 - Jangan tinggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
 - Usahakan setiap file source code maksimal 300 baris tanpa memecah file secara berlebihan atau mengorbankan keterbacaan.
 - Tulis satu statement atau deklarasi per baris, gunakan blok multi-line dengan `{}`, tulis object/list/parameter/argument multi-item satu per baris, dan hindari ternary bersarang.
+- Jangan menulis `if` bersarang pada kode baru atau kode yang diminta diubah; gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang.
 - Jangan edit file hasil generate (`*.g.dart`, `*.freezed.dart`) secara manual; jangan jalankan `build_runner` tanpa persetujuan.
 - Jangan lakukan Extract Widget otomatis; perubahan itu harus dilakukan manual oleh pemilik modul.
 - Jangan menambah folder di luar struktur wajib tanpa persetujuan.

@@ -8,6 +8,7 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULE
 - Gunakan `StatelessWidget` sebagai standar. `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI (`AnimationController`, `TextEditingController`, `FocusNode`, `ScrollController`); `setState()` hanya untuk state visual lokal, bukan data aplikasi atau business logic.
 - Project tugas menggunakan Provider sebagai default (atau Riverpod/GetX jika dipilih); project enterprise menggunakan BLoC atau Riverpod apabila dibutuhkan oleh skala dan kompleksitas project. GetX tidak disarankan sebagai pilihan awal enterprise baru, tetapi tetap didukung dengan aturan ketat jika project existing sudah memakainya. Jangan mencampur state management berbeda pada domain state yang sama.
 - Satu domain state dikelola satu state management; jangan menambah state management lain ke domain yang sudah dikelola.
+- Project yang sudah memakai state management tertentu wajib tetap mengikutinya.
 - Widget hanya menampilkan state dan meneruskan aksi; jangan letakkan business logic atau lifecycle widget di dalam widget.
 - State harus private dan diakses lewat getter. Perubahan state dilakukan lewat method yang jelas dan `notifyListeners()` atau `emit`.
 - Provider/BLoC/Notifier/GetxController tidak boleh menyimpan `BuildContext` atau menjalankan navigasi, dialog, dan SnackBar (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`).
@@ -15,21 +16,21 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULE
 
 ## Provider
 
-- Satu class Provider mengelola satu domain state dan wajib `extends ChangeNotifier`. Letakkan di folder `provider`; gunakan penamaan file `snake_case` serta class `PascalCase`.
+- Satu class Provider mengelola satu domain state dan wajib `extends ChangeNotifier`. Ikuti struktur folder dan penamaan project; jika belum ada konvensi, gunakan file `snake_case` serta class `PascalCase`.
 - Method perubahan state bersifat public dan bernama jelas; helper bersifat private. Satu method memiliki satu tanggung jawab.
 - Method async wajib memakai `try/catch`, memetakan error, dan mengelola state loading/error/success dengan jelas.
 - UI menggunakan `context.watch<T>()` untuk membaca state dan `context.read<T>()` untuk aksi. Gunakan `read` di callback; jangan gunakan `watch` di callback.
 - Daftarkan Provider di atas widget yang memakainya, bukan di subtree yang terus di-rebuild. Jangan buat instance Provider baru di `build()`.
 - Jangan menyimpan data sensitif tanpa pengamanan.
-- Setiap Provider wajib memiliki unit test untuk method utama.
+- Prioritaskan unit test untuk method utama Provider sesuai risiko dan cakupan perubahan.
 
 ## BLoC
 
-- BLoC hanya untuk project enterprise atau bahan belajar; bukan pilihan untuk tugas biasa.
+- BLoC umumnya digunakan untuk project enterprise atau bahan belajar; ikuti state management yang sudah dipakai project dan jangan memaksakan BLoC pada project tugas.
 - Gunakan `BlocBuilder` untuk UI state, `BlocListener` untuk aksi sekali jalan, dan `BlocConsumer` hanya jika keduanya diperlukan. Gunakan `buildWhen`/`listenWhen` bila tepat.
 - Jangan letakkan `add()` atau business logic di builder/listener dan jangan simpan `BuildContext` di BLoC.
 - UI harus menangani loading, success, error, dan empty state.
-- Test BLoC dan perilaku builder/listener/consumer yang digunakan.
+- Prioritaskan test BLoC dan perilaku builder/listener/consumer yang digunakan sesuai risiko perubahan.
 
 ## Riverpod
 
@@ -62,19 +63,20 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULE
 - Jangan menambahkan komentar di dalam kode.
 - Usahakan setiap file source code maksimal 300 baris tanpa pemecahan berlebihan.
 - Tulis kode multi-line sesuai `coding-standards.md`: satu statement atau deklarasi per baris, blok memakai `{}`, object/list/parameter/argument multi-item satu per baris, tanpa ternary bersarang.
+- Jangan menulis `if` bersarang (termasuk di dalam blok `else`); gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang.
 
 ## Testing dan ketahanan
 
 - Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (unit test untuk logic penting/Provider/BLoC/usecase/repository, widget test untuk komponen/layar kritis, integration test untuk alur utama).
 - Target coverage ditentukan berdasarkan kebutuhan project; jangan menetapkan angka coverage wajib universal tanpa kesepakatan project. Test harus deterministik dan sebisa mungkin tidak bergantung pada waktu/jaringan nyata.
 - Eksekusi Test Automation oleh AI wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna (setelah menjelaskan jenis, cakupan, dan perintah) sebelum dijalankan.
-- Tangani error pada batas proses yang tepat dan jangan biarkan exception bocor ke UI; operasi jaringan wajib memiliki timeout, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
+- Tangani error pada batas proses yang tepat dan jangan biarkan exception bocor ke UI; tampilkan pesan error yang aman dan mudah dipahami tanpa membocorkan detail internal; operasi jaringan wajib memiliki timeout, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
 
 ## Logger, observability, dan proses rilis
 
 - Jika floating logger digunakan, aktif hanya di debug/staging, nonaktif di production, satu instance di cakupan aplikasi yang tepat. Log harus memiliki level dan konteks jelas tanpa data sensitif (token, password, data pribadi).
 - Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai; logging bukan pengganti crash reporting.
-- Ikuti pipeline, versioning, changelog, dan rollback strategy project. AI tidak boleh menjalankan project, `flutter analyze`, atau build/run lokal; lihat `strict-execution.md`.
+- Ikuti pipeline, versioning, changelog, dan rollback strategy project. AI tidak boleh menjalankan project, build, atau run lokal tanpa persetujuan eksplisit pengguna; `flutter analyze` selalu dijalankan manual oleh pemilik project. Lihat `strict-execution.md`.
 
 ## Keamanan dan perubahan visual
 

@@ -1,13 +1,13 @@
 {
   "name": "trrunner",
   "version": "1.0.0",
-  "description": "Generate satu file .trrunner yang berisi semua aturan AI coding (anti-slop + security-audit + Flutter standards) — bisa dibaca oleh AI mana pun.",
+  "description": "Generate satu file .trrunner dari aturan master .draft/CODING_RULES_byTheRabdal.md — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
     "trrunner": "index.mjs"
   },
   "engines": {
-    "node": ">=26.15.0"
+    "node": ">=20.12.0"
   },
   "files": [
     "index.mjs",
