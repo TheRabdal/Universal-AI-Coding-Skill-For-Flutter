@@ -1,6 +1,6 @@
 {
   "name": "trrunner",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "description": "Generate satu file .trrunner dari aturan master bawaan TRrunner — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {

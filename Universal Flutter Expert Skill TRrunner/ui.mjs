@@ -3,13 +3,18 @@ import { UI_MESSAGES } from './i18n.mjs';
 
 export const fmt = {
   bold:   (t) => `\x1b[1m${t}\x1b[0m`,
+  dim:    (t) => `\x1b[2m${t}\x1b[0m`,
+  italic: (t) => `\x1b[3m${t}\x1b[0m`,
+  underline: (t) => `\x1b[4m${t}\x1b[0m`,
   green:  (t) => `\x1b[92m${t}\x1b[0m`,
   cyan:   (t) => `\x1b[96m${t}\x1b[0m`,
   blue:   (t) => `\x1b[94m${t}\x1b[0m`,
-  dim:    (t) => `\x1b[2m${t}\x1b[0m`,
-  slate:  (t) => `\x1b[90m${t}\x1b[0m`,
-  red:    (t) => `\x1b[91m${t}\x1b[0m`,
+  magenta:(t) => `\x1b[95m${t}\x1b[0m`,
   yellow: (t) => `\x1b[93m${t}\x1b[0m`,
+  red:    (t) => `\x1b[91m${t}\x1b[0m`,
+  slate:  (t) => `\x1b[90m${t}\x1b[0m`,
+  white:  (t) => `\x1b[97m${t}\x1b[0m`,
+  bgBlackBright: (t) => `\x1b[100m${t}\x1b[0m`,
 };
 
 const stripAnsi = (str) => str.replace(/\x1b\[[0-9;]*m/g, '');
@@ -17,21 +22,21 @@ const stripAnsi = (str) => str.replace(/\x1b\[[0-9;]*m/g, '');
 export function printCard(lines, borderColor = fmt.cyan) {
   const maxLen = Math.max(54, ...lines.map((l) => stripAnsi(l).length));
   const innerWidth = maxLen + 4;
-  console.log(borderColor(`  ╭${'─'.repeat(innerWidth)}╮`));
+  console.log(borderColor(`  ╭${'═'.repeat(innerWidth)}╮`));
   for (const line of lines) {
     const visibleLen = stripAnsi(line).length;
     const rightPad = ' '.repeat(Math.max(0, innerWidth - visibleLen - 2));
     console.log(`${borderColor('  │')}  ${line}${rightPad}${borderColor('│')}`);
   }
-  console.log(borderColor(`  ╰${'─'.repeat(innerWidth)}╯`));
+  console.log(borderColor(`  ╰${'═'.repeat(innerWidth)}╯`));
 }
 
 export function showWelcome(version) {
   console.log('');
   printCard([
-    `${fmt.bold(fmt.cyan('TRrunner'))} ${fmt.slate(`v${version}`)}`,
+    `${fmt.bold(fmt.cyan('TRrunner'))} ${fmt.magenta(`v${version}`)}`,
     fmt.dim('Universal AI Coding Skill for Flutter'),
-    fmt.slate('Clean code • Anti-slop • Security • Strict execution'),
+    fmt.slate('Clean code  •  Anti-slop  •  Security  •  Strict execution'),
   ]);
   console.log('');
 }
@@ -43,7 +48,7 @@ export function sleep(ms) {
 function renderProgressBar(current, total, width = 20) {
   const ratio = Math.min(1, Math.max(0, current / total));
   const filled = Math.round(ratio * width);
-  const bar = `${fmt.cyan('█'.repeat(filled))}${fmt.slate('░'.repeat(width - filled))}`;
+  const bar = `${fmt.green('█'.repeat(filled))}${fmt.slate('▓'.repeat(width - filled))}`;
   const pct = String(Math.round(ratio * 100)).padStart(3, ' ');
   return `${bar} ${fmt.dim(`${pct}%`)}`;
 }
@@ -107,12 +112,12 @@ export async function selectRadioItem(items, {
 
     const draw = () => {
       const lines = [
-        `  ${fmt.cyan('◆')}  ${fmt.bold(title)}`,
+        `  ${fmt.magenta('◆')}  ${fmt.bold(fmt.cyan(title))}`,
         ...items.map((item, index) => {
           const isActive = index === activeIndex;
           const cursor = isActive ? fmt.cyan('›') : ' ';
           const bullet = isActive ? fmt.green('●') : fmt.slate('○');
-          const label = isActive ? fmt.bold(item.label) : item.label;
+          const label = isActive ? fmt.bold(fmt.white(item.label)) : item.label;
           const desc = item.desc ? ` ${fmt.dim(item.desc)}` : '';
           return `  ${fmt.slate('│')}  ${cursor} ${bullet} ${label}${desc}`;
         }),
@@ -135,7 +140,7 @@ export async function selectRadioItem(items, {
         output.write(`\x1b[${totalLines}A`);
       }
       if (result) {
-        output.write(`  ${fmt.green('✔')}  ${fmt.bold(title)} ${fmt.slate('·')} ${fmt.cyan(result.label)}\n  ${fmt.slate('│')}\n`);
+        output.write(`  ${fmt.green('✔')}  ${fmt.bold(fmt.cyan(title))} ${fmt.slate('·')} ${fmt.yellow(result.label)}\n  ${fmt.slate('│')}\n`);
       }
       output.write('\x1b[?25h');
       resolve(result);
@@ -229,13 +234,13 @@ export async function selectCheckboxItems(items, {
     const draw = () => {
       const activeDesc = items[activeIndex]?.desc || '';
       const lines = [
-        `  ${fmt.cyan('◆')}  ${fmt.bold(prompt)}`,
+        `  ${fmt.magenta('◆')}  ${fmt.bold(fmt.cyan(prompt))}`,
         ...items.map((item, index) => {
           const isActive = index === activeIndex;
           const isChecked = selected.has(item.id);
           const marker = isActive ? fmt.cyan('›') : ' ';
           const checkbox = isChecked ? fmt.green('[✓]') : fmt.slate('[ ]');
-          const label = isActive ? fmt.bold(item.label) : item.label;
+          const label = isActive ? fmt.bold(fmt.white(item.label)) : item.label;
           return `  ${fmt.slate('│')}  ${marker} ${checkbox} ${label}`;
         }),
         `  ${fmt.slate('│')}  ${fmt.cyan('ℹ')} ${fmt.dim(activeDesc)}`,
@@ -258,7 +263,7 @@ export async function selectCheckboxItems(items, {
         output.write(`\x1b[${totalLines}A`);
       }
       if (result !== null) {
-        output.write(`  ${fmt.green('✔')}  ${fmt.bold(prompt)} ${fmt.slate('·')} ${fmt.cyan(t.selectedCount(result.length, selectionName))}\n`);
+        output.write(`  ${fmt.green('✔')}  ${fmt.bold(fmt.cyan(prompt))} ${fmt.slate('·')} ${fmt.yellow(t.selectedCount(result.length, selectionName))}\n`);
       }
       output.write('\x1b[?25h');
       resolve(result);
