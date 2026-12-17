@@ -1,5 +1,7 @@
 export const UI_MESSAGES = {
   id: {
+    updateAvailable: (cur, latest) => `Versi baru TRrunner tersedia: v${cur} → v${latest}`,
+    updateCmd: 'Perbarui: npm i -g trrunner@latest',
     installTitle: 'Instalasi TRrunner',
     scopeLabelKey: 'Cakupan    :',
     folderLabelKey: 'Folder     :',
@@ -54,6 +56,8 @@ export const UI_MESSAGES = {
     removedFiles: 'File yang dihapus:',
   },
   en: {
+    updateAvailable: (cur, latest) => `New TRrunner version available: v${cur} → v${latest}`,
+    updateCmd: 'Update: npm i -g trrunner@latest',
     installTitle: 'Installing TRrunner',
     scopeLabelKey: 'Scope      :',
     folderLabelKey: 'Folder     :',

@@ -3,8 +3,9 @@
 import path from 'path';
 import { createInterface } from 'readline';
 import { UI_MESSAGES } from './i18n.mjs';
-import { fmt, showWelcome, selectRadioItem, selectCheckboxItems } from './ui.mjs';
+import { fmt, showWelcome, printCard, selectRadioItem, selectCheckboxItems } from './ui.mjs';
 import { REPO_ROOT, HOME_DIR, loadVersion } from './builder.mjs';
+import { checkForUpdate } from './update.mjs';
 import { ADAPTERS, detectInstalledTargets } from './adapters.mjs';
 import { runInstallation, runUninstallation } from './installer.mjs';
 
@@ -164,6 +165,15 @@ async function handleUninstall(scope, projectRoot, uiLang, t) {
 
 async function showInteractiveMenu(projectRoot, forcedAction = null) {
   showWelcome(VERSION);
+  const { latest, updateAvailable } = await checkForUpdate(VERSION);
+  if (updateAvailable) {
+    const t = UI_MESSAGES.id;
+    const lines = [
+      `${t.updateAvailable(VERSION, latest)}`,
+      `${t.updateCmd}`,
+    ];
+    printCard(lines, fmt.yellow);
+  }
 
   let action = forcedAction;
   if (!action) {

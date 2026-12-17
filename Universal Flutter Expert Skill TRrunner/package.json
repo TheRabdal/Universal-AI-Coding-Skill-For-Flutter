@@ -16,6 +16,7 @@
     "builder.mjs",
     "adapters.mjs",
     "installer.mjs",
+    "update.mjs",
     "prepare-package.mjs",
     "rules.mjs",
     "resources"
