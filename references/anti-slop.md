@@ -1,6 +1,6 @@
 # Anti-Slop Rules
 
-> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+> Sumber otoritatif: `rules.mjs`. Jika ada perbedaan, aturan `rules.mjs` selalu menang.
 
 Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi prematur, helper/wrapper/manager yang tidak diperlukan, dependency/configuration berlebihan, duplikasi, dead code, placeholder tidak berlabel, serta fallback yang menelan error.
 

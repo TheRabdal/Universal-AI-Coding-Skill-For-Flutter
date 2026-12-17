@@ -68,7 +68,7 @@ Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar
 
 | | Fitur | Penjelasan |
 |:---:|:---|:---|
-| 🧩 | **Satu sumber, satu file** | Aturan master `.draft/CODING_RULES_byTheRabdal.md` dibangun menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
+| 🧩 | **Satu sumber, satu file** | Aturan master `rules.mjs` dibangun menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
 | 🤖 | **11 adapter + universal** | Cursor, Claude, Copilot/VS Code, Gemini, OpenCode, Kiro, Ollama, 9router, Nvidia NIM, Continue.dev, Windsurf, plus `.trrunner`. |
 | 🏛️ | **Clean Architecture** | Alur `UI → State → UseCase → Repository → DataSource` dijaga ketat; UI dilarang menyentuh DataSource. |
 | 🧹 | **Anti-Slop Filter** | Tanpa komentar di kode, tanpa boilerplate, tanpa penamaan generik, tanpa `if` bersarang, target maksimal 300 baris per file. |
@@ -227,7 +227,7 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 
 ## 📁 File yang Dihasilkan
 
-`.trrunner` adalah bundel lengkap yang dibangun dari `.draft`. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
+`.trrunner` adalah bundel lengkap yang dibangun dari `aturan master bawaan`. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
 
 | Platform | File (relatif ke cakupan) | Isi |
 |:---|:---|:---|
@@ -251,10 +251,10 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 ## 🔄 Bagaimana Cara Kerjanya?
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/main/assets/trrunner-pipeline.svg" alt="Alur .draft → trrunner → .trrunner → AI Agents" width="100%" />
+  <img src="https://raw.githubusercontent.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/main/assets/trrunner-pipeline.svg" alt="Alur rules.mjs → trrunner → .trrunner → AI Agents" width="100%" />
 </p>
 
-1. **Sumber** — `.draft/CODING_RULES_byTheRabdal.md` adalah aturan master dan satu-satunya sumber bundel.
+1. **Sumber** — `rules.mjs` adalah aturan master dan satu-satunya sumber bundel.
 2. **Build** — CLI `trrunner` membaca aturan master, menambahkan direktif bahasa & cakupan, lalu menyusun satu bundel deterministik.
 3. **Output** — `.trrunner` ditulis ke root project (atau home directory untuk cakupan Global).
 4. **Konsumsi** — Setiap agen AI membaca `.trrunner` langsung atau melalui adapter native yang dipilih.
@@ -263,18 +263,18 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 
 | Bagian | Peran | Ikut dibundel ke `.trrunner`? |
 |:---|:---|:---:|
-| `.draft/CODING_RULES_byTheRabdal.md` | Aturan master | ✅ Ya |
+| `rules.mjs` | Aturan master | ✅ Ya |
 | `SKILL.md` | Dokumentasi pendukung untuk repo | ❌ Tidak |
 | `references/` | Dokumentasi teknis pendukung | ❌ Tidak |
 | `trrunner/` | CLI pembangun bundel | — |
 
-> `SKILL.md` dan `references/` tetap tersedia sebagai dokumentasi di repo, tetapi tidak ikut dibundel. Jika terjadi perbedaan, `.draft` selalu menang.
+> `SKILL.md` dan `references/` tetap tersedia sebagai dokumentasi di repo, tetapi tidak ikut dibundel. Jika terjadi perbedaan, `aturan master bawaan` selalu menang.
 
 ---
 
 ## 🏛️ Pilar Standar Utama
 
-> **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, `.draft` selalu menang.
+> **Sumber otoritatif:** seluruh pilar di bawah ini adalah ringkasan dari aturan master `rules.mjs`. Jika ada perbedaan, `aturan master bawaan` selalu menang.
 
 ### 1. Standar Wajib Flutter & Dart
 
@@ -572,8 +572,7 @@ Column(
 
 ```text
 Universal-AI-Coding-Skill-For-Flutter/
-├── .draft/
-│   └── CODING_RULES_byTheRabdal.md  # Aturan master; satu-satunya sumber bundel .trrunner
+├── rules.mjs                         # Aturan master bawaan (terembed di CLI)
 ├── SKILL.md                         # Dokumentasi pendukung (tidak dibundel)
 ├── references/                      # Dokumentasi teknis pendukung (tidak dibundel)
 │   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
@@ -597,10 +596,10 @@ Universal-AI-Coding-Skill-For-Flutter/
 │   └── LICENSE                      # Lisensi paket
 └── assets/                          # Banner & diagram alur (SVG)
     ├── trrunner-banner.svg          # Banner utama README
-    └── trrunner-pipeline.svg        # Diagram alur .draft → .trrunner → AI
+    └── trrunner-pipeline.svg        # Diagram alur rules.mjs → .trrunner → AI
 ```
 
-> `.draft/CODING_RULES_byTheRabdal.md` adalah satu-satunya sumber bundel `.trrunner`. `SKILL.md` dan `references/` hanya dokumentasi pendukung dan tidak ikut dibundel.
+> `rules.mjs` adalah satu-satunya sumber bundel `.trrunner`. `SKILL.md` dan `references/` hanya dokumentasi pendukung dan tidak ikut dibundel.
 
 ---
 
@@ -638,13 +637,13 @@ Tidak. CLI hanya **menulis file aturan** (`.trrunner` dan adapter yang dipilih).
 <details>
 <summary><b>Apa bedanya <code>.trrunner</code> dengan adapter lain?</b></summary>
 
-`.trrunner` adalah **bundel lengkap** berisi seluruh aturan dari `.draft`. Adapter seperti `.cursorrules` atau `CLAUDE.md` berisi **ringkasan + rujukan** ke `.trrunner` (beberapa adapter menyalin bundel penuh). Keduanya dibuat otomatis oleh wizard.
+`.trrunner` adalah **bundel lengkap** berisi seluruh aturan dari `aturan master bawaan`. Adapter seperti `.cursorrules` atau `CLAUDE.md` berisi **ringkasan + rujukan** ke `.trrunner` (beberapa adapter menyalin bundel penuh). Keduanya dibuat otomatis oleh wizard.
 </details>
 
 <details>
 <summary><b>Apakah CLI mengirim data atau memakai telemetri?</b></summary>
 
-Tidak. CLI hanya menulis file secara lokal: tanpa dependency, tanpa request jaringan saat dijalankan, dan tanpa telemetri. CLI membaca `.draft` lalu menulis file aturan ke disk.
+Tidak. CLI hanya menulis file secara lokal: tanpa dependency, tanpa request jaringan saat dijalankan, dan tanpa telemetri. CLI membaca `aturan master bawaan` lalu menulis file aturan ke disk.
 </details>
 
 <details>
@@ -708,7 +707,7 @@ Tidak. CLI hanya menulis file aturan. Flutter SDK dibutuhkan untuk mengembangkan
 Kontribusi sangat terbuka — baik untuk aturan, adapter baru, maupun perbaikan CLI.
 
 1. Fork repository dan buat branch terpisah.
-2. Ubah aturan di `.draft/CODING_RULES_byTheRabdal.md` (sumber otoritatif) atau kode CLI di `trrunner/`.
+2. Ubah aturan di `rules.mjs` (sumber otoritatif) atau kode CLI di `trrunner/`.
 3. Jaga `SKILL.md` dan `references/` tetap selaras sebagai dokumentasi pendukung.
 4. Uji CLI secara manual pada project Flutter percobaan — jangan mengandalkan file generated.
 5. Buka pull request dengan ringkasan perubahan, alasan, dan dampaknya.

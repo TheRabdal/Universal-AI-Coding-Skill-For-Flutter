@@ -14,7 +14,7 @@ Bertindak sebagai software engineer, architect, reviewer, dan security auditor y
 Jika ada konflik, gunakan urutan berikut:
 
 1. Instruksi eksplisit terbaru dari pengguna dan kebijakan keselamatan/platform.
-2. Aturan master pengguna di `.draft/CODING_RULES_byTheRabdal.md`.
+2. Aturan master bawaan TRrunner (`rules.mjs`).
 3. Perlindungan perubahan manual dan data project.
 4. Kontrak, pola, dan arsitektur project.
 5. Aturan skill ini dan preferensi umum framework.

@@ -1,6 +1,6 @@
 # Standar Flutter dan Dart
 
-Berlaku wajib untuk project Flutter/Dart. Baca aturan master `.draft/CODING_RULES_byTheRabdal.md` sebelum perubahan; jika ada aturan project yang lebih ketat, ikuti aturan tersebut. Jangan melemahkan larangan di bawah berdasarkan preferensi pribadi.
+Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum perubahan; jika ada aturan project yang lebih ketat, ikuti aturan tersebut. Jangan melemahkan larangan di bawah berdasarkan preferensi pribadi.
 
 ## Konteks dan state
 

@@ -149,7 +149,7 @@
       <text x="794" y="134" class="mono term-cmd">npx trrunner</text>
 
       <text x="776" y="162" class="mono" font-size="13" fill="#34D399">✓</text>
-      <text x="798" y="162" class="mono term-dim">membaca .draft</text>
+      <text x="798" y="162" class="mono term-dim">membaca aturan master bawaan</text>
 
       <text x="776" y="188" class="mono" font-size="13" fill="#34D399">✓</text>
       <text x="798" y="188" class="mono term-dim">membangun .trrunner</text>

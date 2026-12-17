@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="flowTitle flowDesc">
   <title id="flowTitle">Alur kerja TRrunner</title>
-  <desc id="flowDesc">Aturan master .draft dibaca CLI trrunner, dihasilkan menjadi satu bundel .trrunner, lalu dibaca semua agen AI.</desc>
+  <desc id="flowDesc">Aturan master aturan master bawaan dibaca CLI trrunner, dihasilkan menjadi satu bundel .trrunner, lalu dibaca semua agen AI.</desc>
 
   <defs>
     <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -72,7 +72,7 @@
       <text x="1216" y="58" text-anchor="end" class="flow-meta">SINGLE SOURCE OF TRUTH</text>
     </g>
 
-    <!-- Card 1: .draft -->
+    <!-- Card 1: aturan master bawaan -->
     <g>
       <rect x="64" y="146" width="262" height="142" rx="14" fill="#090F1C" stroke="#1E293B" stroke-width="1.2"/>
       <rect x="84" y="164" width="40" height="40" rx="10" fill="#0B1322" stroke="#1E293B" stroke-width="1"/>
@@ -82,8 +82,8 @@
         <path d="M17 21 H23 M17 25 H23" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
       </g>
       <text x="136" y="182" class="sans flow-step">01 · SUMBER</text>
-      <text x="84" y="236" class="mono flow-card-title">.draft</text>
-      <text x="84" y="260" class="mono flow-mono-desc">CODING_RULES_byTheRabdal.md</text>
+      <text x="84" y="236" class="mono flow-card-title">aturan master bawaan</text>
+      <text x="84" y="260" class="mono flow-mono-desc">rules.mjs</text>
       <text x="84" y="278" class="sans flow-desc">Sumber otoritatif seluruh aturan</text>
     </g>
 

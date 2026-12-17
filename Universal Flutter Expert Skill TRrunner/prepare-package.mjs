@@ -35,14 +35,6 @@ async function cleanPackage() {
 
 async function preparePackage() {
   await cleanPackage();
-  await fs.writeFile(resourcesMarker, markerContent);
-  await fs.mkdir(resourcesDir, { recursive: true });
-  const draftDir = path.join(resourcesDir, 'draft');
-  await fs.mkdir(draftDir, { recursive: true });
-  await fs.copyFile(
-    path.join(repoRoot, '.draft', 'CODING_RULES_byTheRabdal.md'),
-    path.join(draftDir, 'CODING_RULES_byTheRabdal.md'),
-  );
 }
 
 if (process.argv.includes('--clean')) {

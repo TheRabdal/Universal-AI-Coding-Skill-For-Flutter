@@ -1,6 +1,6 @@
 # Standar Coding Universal
 
-> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+> Sumber otoritatif: `rules.mjs`. Jika ada perbedaan, aturan `rules.mjs` selalu menang.
 
 - Sebelum menulis kode, baca aturan project, tentukan konteks tugas/enterprise, pahami stack, struktur, dependency, data flow, dan konvensi yang benar-benar digunakan.
 - Jika file target tidak ditemukan atau konteks penting ambigu, minta klarifikasi sebelum mengubah kode.

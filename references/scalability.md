@@ -1,6 +1,6 @@
 # Skalabilitas, UI, dan Cross-platform
 
-> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+> Sumber otoritatif: `rules.mjs`. Jika ada perbedaan, aturan `rules.mjs` selalu menang.
 
 - Untuk Flutter, layout harus scalable/responsif untuk web dan mobile serta memperhatikan constraints, safe area, keyboard, text scaling, touch/pointer, dan ukuran layar.
 - Wajib accessibility: semantics yang tepat, ukuran tap minimum, dan kontras warna memadai.

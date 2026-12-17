@@ -18,8 +18,9 @@ ${langNote}
 - Standar StatelessWidget (StatefulWidget hanya untuk state/lifecycle murni UI; setState hanya untuk state visual lokal).
 - Project tugas: Provider default; enterprise: BLoC/Riverpod sesuai kebutuhan; project existing wajib mengikuti state management yang sudah dipakai (termasuk GetX tanpa navigasi/dialog di controller); jangan campur di satu domain.
 - Terapkan alur UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
-- Anti-slop aktif: Kode sederhana, maksimal 300 baris/file, tanpa komentar di dalam kode, tanpa if bersarang (guard clause/switch/pisahkan method; rantai else if diperbolehkan).
+- Anti-slop aktif: Kode sederhana, maksimal 300 baris/file, tanpa komentar selain doc comment (///) pada API publik, tanpa if bersarang (guard clause/switch/pisahkan method; rantai else if diperbolehkan).
 - Gaya multi-line: Satu statement per baris, blok memakai {}, object/list/parameter multi-item satu per baris, tanpa ternary bersarang.
+- Alur bila project memakai arsitektur berlapis: UI -> State Management -> Repository -> Data Source, tambahkan Use Case bila logic kompleks/berulang atau diwajibkan.
 - Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan secure storage (contoh: flutter_secure_storage).
 - Batasan Eksekusi: AI tidak boleh menjalankan project, build, atau run tanpa persetujuan eksplisit; flutter analyze selalu manual; Test Automation & Security Audit wajib izin eksplisit pengguna.
 

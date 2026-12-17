@@ -1,17 +1,13 @@
-import { promises as fs, existsSync, readFileSync } from 'fs';
+import { readFileSync } from 'fs';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { MASTER_RULES } from './rules.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 export const CLI_DIR = path.dirname(__filename);
 export const REPO_ROOT = path.resolve(CLI_DIR, '..');
 export const HOME_DIR = os.homedir();
-const PACKAGE_DATA_ROOT = path.join(CLI_DIR, 'resources');
-export const CONTENT_ROOT = existsSync(path.join(REPO_ROOT, '.draft', 'CODING_RULES_byTheRabdal.md'))
-  ? REPO_ROOT
-  : PACKAGE_DATA_ROOT;
-const DRAFT_ROOT = CONTENT_ROOT === REPO_ROOT ? '.draft' : 'draft';
 
 export function loadVersion() {
   const packageJson = JSON.parse(readFileSync(path.join(CLI_DIR, 'package.json'), 'utf-8'));
@@ -62,32 +58,28 @@ export async function buildTRrunner(lang = 'id', scope = 'project', aiLangName =
 # AI yang bekerja pada project ini WAJIB membaca dan mengikuti
 # seluruh aturan di bawah. Tidak ada pengecualian.
 #
-# Sumber tunggal: .draft/CODING_RULES_byTheRabdal.md.
+# Sumber tunggal: aturan master bawaan TRrunner.
 # Tidak ada sumber aturan lain yang dibundel.
 # Instruksi eksplisit terbaru dari pengguna dan kebijakan platform tetap menang.
 
 ${langDirective}
 `);
 
-  const masterRules = await fs.readFile(
-    path.join(CONTENT_ROOT, DRAFT_ROOT, 'CODING_RULES_byTheRabdal.md'),
-    'utf-8',
-  );
   sections.push(`${'='.repeat(80)}
-## ATURAN MASTER (.draft)
+## ATURAN MASTER
 ${'='.repeat(80)}
 
-${masterRules.trim()}
+${MASTER_RULES.trim()}
 `);
 
   sections.push(`${'='.repeat(80)}
 ## AKHIR INSTRUKSI
 ##
 ## AI yang bekerja pada project ini WAJIB mematuhi seluruh aturan di atas.
-## Sumber aturan: .draft/CODING_RULES_byTheRabdal.md.
+## Sumber aturan: aturan master bawaan TRrunner.
 ## Urutan prioritas:
 ##   1. Instruksi eksplisit terbaru dari pengguna & kebijakan platform
-##   2. Aturan master .draft
+##   2. Aturan master bawaan TRrunner
 ${'='.repeat(80)}
 `);
 

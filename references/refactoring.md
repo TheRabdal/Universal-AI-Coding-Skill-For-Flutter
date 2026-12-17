@@ -1,6 +1,6 @@
 # Refactoring Rules
 
-> Sumber otoritatif: `.draft/CODING_RULES_byTheRabdal.md`. Jika ada perbedaan, aturan `.draft` selalu menang.
+> Sumber otoritatif: `rules.mjs`. Jika ada perbedaan, aturan `rules.mjs` selalu menang.
 
 - Refactoring wajib mempertahankan perilaku yang ada kecuali perubahan perilaku diminta.
 - Baca caller, dependency, kontrak, dan perubahan manual sebelum mengubah signature atau implementasi.
