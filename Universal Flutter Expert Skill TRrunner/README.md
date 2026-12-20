@@ -11,7 +11,7 @@
 
 <div align="center">
 
-[![npm](https://img.shields.io/npm/v/trrunner?label=npm&color=2563EB)](https://www.npmjs.com/package/trrunner)
+[![Versi](https://img.shields.io/github/package-json/v/TheRabdal/Universal-AI-Coding-Skill-For-Flutter?filename=Universal%20Flutter%20Expert%20Skill%20TRrunner%2Fpackage.json&label=versi&color=2563EB)](https://www.npmjs.com/package/trrunner)
 [![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Flutter](https://img.shields.io/badge/untuk-Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
