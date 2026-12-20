@@ -404,6 +404,8 @@ import 'package:<app>/packages/packages.dart';
 * Default: `alice` ^2.0.0 dengan adapter sesuai client (Dio: `alice_dio` ^1.4.0). Penambahan package mengikuti bagian 2.3.
 * Gunakan floating bubble bawaan (`showOverlayBubble: true`). Jangan tambah package floating logger lain.
 * Aktifkan hanya jika `kDebugMode || bool.fromEnvironment('ENABLE_ALICE')`.
+* Pemisahan wajib dari build (dev/staging vs production), bukan dari role. Dilarang membuka Alice atau floating logger di production lewat pengecekan role, termasuk superadmin, karena satu kondisi yang salah dapat membocorkan log ke role lain.
+* Untuk aplikasi yang hanya berjalan di web, gunakan DevTools browser (Network dan Console) saat development. Alice tidak wajib dipasang.
 * Buat satu instance pada cakupan aplikasi. Daftarkan adapter ke Alice dan HTTP client satu kali.
 * Pasang navigatorKey Alice. Jika router sudah punya navigatorKey, integrasikan, jangan diganti begitu saja.
 * Jika tidak aktif, jangan daftarkan adapter dan jangan tampilkan bubble.
@@ -416,10 +418,19 @@ import 'package:<app>/packages/packages.dart';
 * Production tidak boleh memakai `ENABLE_ALICE=true`.
 * Build production Android/iOS memakai `--obfuscate --split-debug-info=build/symbols`. Simpan folder symbols per versi rilis di luar folder build.
 
-### 13.3 Verifikasi (Dilakukan Pemilik Project)
+### 13.3 Crash Reporting Production
+
+* Jika project membutuhkan pemantauan production, gunakan Firebase Crashlytics atau Sentry, bukan floating logger. Jika project sudah memakai salah satunya, ikuti yang ada.
+* Crashlytics cocok untuk aplikasi mobile yang sudah memakai Firebase. Sentry cocok jika aplikasi juga berjalan di web, karena Crashlytics tidak mendukung Flutter web.
+* Jika aplikasi berjalan di mobile dan web serta belum memiliki crash reporting, utamakan satu Sentry untuk keduanya. Jika Crashlytics sudah dipakai di mobile, pertahankan dan usulkan Sentry hanya untuk web.
+* Error tidak terduga yang ditangkap `try-catch` wajib dilaporkan manual beserta stack trace (Crashlytics: `recordError`, Sentry: `captureException`). Error yang wajar, seperti validasi input atau koneksi terputus, tidak perlu dilaporkan.
+* Penambahan package mengikuti bagian 2.3. Untuk aplikasi internal atau data sensitif, tanyakan dulu ke pengguna apakah data error boleh disimpan di pihak ketiga. Jika tidak boleh, usulkan Sentry yang di-host di server sendiri.
+* Sensor token, password, data pribadi, dan data bisnis sensitif sebelum laporan dikirim.
+
+### 13.4 Verifikasi (Dilakukan Pemilik Project)
 
 * Debug/staging: request sukses dan gagal muncul di Alice.
-* Production: bubble tidak muncul.
+* Production: bubble tidak muncul di semua role, termasuk superadmin.
 
 ## 14. Performance
 
@@ -503,7 +514,7 @@ import 'package:<app>/packages/packages.dart';
 * Jangan menjalankan `flutter analyze`, dan jangan menjalankan test tanpa persetujuan (bagian 3.1 dan 11.2).
 * Jangan membiarkan database terbuka atau melonggarkan penguncian database.
 * Jangan menaruh secret, kredensial, atau script sensitif di aplikasi, repository, log, maupun chat (bagian 12.2).
-* Jangan mengaktifkan Alice atau floating logger di production.
+* Jangan mengaktifkan Alice atau floating logger di production untuk role apa pun, termasuk superadmin (bagian 13.1).
 
 ## 18. Prinsip Utama
 

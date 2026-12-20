@@ -74,8 +74,9 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum
 
 ## Logger, observability, dan proses rilis
 
-- Jika floating logger digunakan, aktif hanya di debug/staging, nonaktif di production, satu instance di cakupan aplikasi yang tepat. Log harus memiliki level dan konteks jelas tanpa data sensitif (token, password, data pribadi).
-- Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai; logging bukan pengganti crash reporting.
+- Jika floating logger digunakan, aktif hanya di debug/staging, nonaktif di production, satu instance di cakupan aplikasi yang tepat. Pisahkan lewat build/environment, bukan role: jangan membukanya di production untuk role apa pun, termasuk superadmin. Log harus memiliki level dan konteks jelas tanpa data sensitif (token, password, data pribadi).
+- Untuk project yang membutuhkan pemantauan production, gunakan crash reporting dan monitoring yang sesuai (Crashlytics untuk mobile berbasis Firebase; Sentry jika juga berjalan di web, satu Sentry untuk keduanya bila belum ada crash reporting); logging bukan pengganti crash reporting. Error tidak terduga yang ditangkap `try-catch` wajib dilaporkan manual beserta stack trace.
+- Untuk aplikasi yang hanya berjalan di web, gunakan DevTools browser saat development; floating logger tidak wajib.
 - Ikuti pipeline, versioning, changelog, dan rollback strategy project. AI tidak boleh menjalankan project, build, atau run lokal tanpa persetujuan eksplisit pengguna; `flutter analyze` selalu dijalankan manual oleh pemilik project. Lihat `strict-execution.md`.
 
 ## Keamanan dan perubahan visual

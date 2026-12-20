@@ -31,10 +31,10 @@ Lakukan review keamanan proporsional pada semua perubahan; lakukan threat model 
 ## Privasi dan observability
 
 - Klasifikasikan data sebagai publik, internal, atau sensitif. Minimalkan pengumpulan data pribadi dan jelaskan dasar kebutuhannya.
-- Batasi retensi log/analytics. Analytics opt-in jika diwajibkan regulasi; jangan kirim data pribadi ke pihak ketiga tanpa persetujuan.
+- Batasi retensi log/analytics. Analytics opt-in jika diwajibkan regulasi; jangan kirim data pribadi ke pihak ketiga tanpa persetujuan. Jika data error tidak boleh disimpan di pihak ketiga, gunakan Sentry yang di-host di server sendiri.
 - Structured logging wajib memuat level dan konteks tanpa secret atau data pribadi.
 - Project yang membutuhkan pemantauan production sebaiknya memiliki crash reporting (Sentry/Firebase Crashlytics), analytics untuk fitur utama sesuai kebijakan privasi, tracing alur kritis, dan alerting error rate/performa.
-- Floating logger hanya untuk debug/staging, tidak aktif di production, tidak memuat data sensitif, dan bukan pengganti crash reporting. Terapkan detail Flutter di `flutter-standards.md`.
+- Floating logger hanya untuk debug/staging, tidak aktif di production untuk role apa pun (termasuk superadmin; pengecekan role bukan pengganti pemisahan build), tidak memuat data sensitif, dan bukan pengganti crash reporting. Terapkan detail Flutter di `flutter-standards.md`.
 
 ## Security Audit Skill & pelaporan temuan
 
