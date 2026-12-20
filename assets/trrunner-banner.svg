@@ -162,13 +162,13 @@
       <text x="776" y="260" class="mono term-line">.trrunner</text>
       <text x="1176" y="260" text-anchor="end" class="mono term-label-accent">MASTER</text>
 
-      <text x="776" y="284" class="mono term-line">.cursorrules</text>
+      <text x="776" y="284" class="mono term-line">.cursor/rules/trrunner.mdc</text>
       <text x="1176" y="284" text-anchor="end" class="mono term-label">CURSOR</text>
 
       <text x="776" y="308" class="mono term-line">CLAUDE.md</text>
       <text x="1176" y="308" text-anchor="end" class="mono term-label">CLAUDE</text>
 
-      <text x="776" y="332" class="mono term-line">.opencode/instructions.md</text>
+      <text x="776" y="332" class="mono term-line">.opencode/skills/universal-ai-coding/</text>
       <text x="1176" y="332" text-anchor="end" class="mono term-label">OPENCODE</text>
     </g>
   </g>
