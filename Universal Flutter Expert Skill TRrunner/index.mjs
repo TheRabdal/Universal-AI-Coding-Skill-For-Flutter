@@ -1,330 +1,187 @@
 #!/usr/bin/env node
 
-import path from 'path';
-import { createInterface } from 'readline';
 import { UI_MESSAGES } from './i18n.mjs';
-import { fmt, showWelcome, printCard, selectRadioItem, selectCheckboxItems } from './ui.mjs';
-import { REPO_ROOT, HOME_DIR, loadVersion } from './builder.mjs';
-import { checkForUpdate } from './update.mjs';
-import { ADAPTERS, detectInstalledTargets } from './adapters.mjs';
-import { runInstallation, runUninstallation } from './installer.mjs';
+import { fmt, showWelcome } from './ui.mjs';
+import { loadVersion } from './builder.mjs';
+import { runWizard } from './wizard.mjs';
+import { showStatus } from './status.mjs';
+import { runAntiAi } from './anti-ai.mjs';
+import { runScanCommand, setScanHook } from './scan-cli.mjs';
 
 const VERSION = loadVersion();
+const COMMANDS = [
+  'install',
+  'uninstall',
+  'status',
+  'anti-ai',
+  'scan',
+];
+const ANTI_AI_ACTIONS = [
+  'on',
+  'off',
+  'status',
+];
+const LANGS = [
+  'id',
+  'en',
+];
 
-async function selectAdapters(keys, uiLang = 'id') {
-  const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
-  const items = keys.map((key) => ({
-    id: key,
-    label: `${ADAPTERS[key].icon} ${ADAPTERS[key].name}`,
-    desc: ADAPTERS[key].desc,
-  }));
-  return selectCheckboxItems(items, {
-    initiallySelected: [],
-    prompt: t.adapterPrompt,
-    emptyInputSelection: [],
-    selectionName: t.adapterSelectionName,
-    uiLang,
-  });
+function readLang(args) {
+  const inline = args.find((arg) => arg.startsWith('--lang='));
+  if (inline) {
+    return inline.slice('--lang='.length);
+  }
+
+  const index = args.indexOf('--lang');
+  if (index === -1) {
+    return null;
+  }
+
+  return args[index + 1] || '';
 }
 
-async function promptAction() {
-  const chosen = await selectRadioItem(
-    [
-      {
-        id: 'install',
-        label: 'Install',
-        desc: 'Pasang atau perbarui TRrunner / Install or update',
-      },
-      {
-        id: 'uninstall',
-        label: 'Remove',
-        desc: 'Hapus TRrunner yang terpasang / Uninstall installed rules',
-      },
-    ],
-    {
-      title: 'LANGKAH 1 · Pilih aksi / Select action',
-      prompt: 'Pilihan / Choice [1/2] (default: 1): ',
-      defaultIndex: 0,
-      controlsHint: '↑/↓: pindah • 1-2: cepat • Enter: pilih • Esc: batal',
-      uiLang: 'id',
-    },
-  );
-
-  if (chosen) {
-    return chosen.id;
+function parseArgs(args) {
+  const lang = readLang(args);
+  if (lang !== null && !LANGS.includes(lang)) {
+    throw new Error(`--lang harus id atau en / --lang must be id or en (got: ${lang || 'kosong'})`);
   }
 
-  return null;
-}
-
-async function resolveLanguage(choice, action) {
-  if (choice === 'en') {
-    return {
-      uiLang: 'en',
-      selectedLang: 'en',
-      langLabel: 'English',
-    };
-  }
-
-  if (choice !== 'other') {
-    return {
-      uiLang: 'id',
-      selectedLang: 'id',
-      langLabel: 'Bahasa Indonesia',
-    };
-  }
-
-  const uiLang = 'en';
-  if (action === 'uninstall') {
-    return {
-      uiLang,
-      selectedLang: 'en',
-      langLabel: 'English',
-    };
-  }
-
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
-  const customLang = (await new Promise((resolve) => {
-    rl.question(
-      `  ${fmt.slate('│')}  Specify AI language (leave blank for English): `,
-      resolve,
-    );
-  })).trim();
-  rl.close();
-  console.log(`  ${fmt.slate('│')}`);
-
-  if (customLang) {
-    return {
-      uiLang,
-      selectedLang: 'other',
-      langLabel: customLang,
-    };
+  const known = [
+    ...COMMANDS,
+    '--uninstall',
+    '-u',
+    '--yes',
+    '-y',
+    '--global',
+    '-g',
+    '--lang',
+    '--help',
+    '-h',
+    '--version',
+    '-v',
+    '--lock',
+    '--staged',
+    '--hook-on',
+    '--hook-off',
+    ...ANTI_AI_ACTIONS,
+    ...LANGS,
+  ];
+  const unknown = args.filter((arg) => !known.includes(arg) && !arg.startsWith('--lang='));
+  if (unknown.length > 0) {
+    throw new Error(`Opsi tidak dikenal / Unknown option: ${unknown.join(' ')}. Jalankan / Run: trrunner --help`);
   }
 
   return {
-    uiLang,
-    selectedLang: 'en',
-    langLabel: 'English',
+    command: COMMANDS.find((command) => args[0] === command) || null,
+    uninstall: args.includes('--uninstall') || args.includes('-u'),
+    help: args.includes('--help') || args.includes('-h'),
+    version: args.includes('--version') || args.includes('-v'),
+    antiAiAction: args[0] === 'anti-ai'
+      ? args[1] || 'status'
+      : null,
+    options: {
+      lock: args.includes('--lock'),
+      staged: args.includes('--staged'),
+      hookOn: args.includes('--hook-on'),
+      hookOff: args.includes('--hook-off'),
+      yes: args.includes('--yes') || args.includes('-y'),
+      global: args.includes('--global') || args.includes('-g'),
+      lang,
+    },
   };
 }
 
-async function handleUninstall(scope, projectRoot, uiLang, t) {
-  const targetRoot = scope === 'global'
-    ? HOME_DIR
-    : projectRoot;
-  const detected = detectInstalledTargets(targetRoot);
-  if (detected.length === 0) {
-    console.log(fmt.yellow(t.uninstallNone(targetRoot)));
-    return;
-  }
+function printHelp(uiLang) {
+  showWelcome(VERSION, UI_MESSAGES[uiLang]);
+  console.log(`${fmt.bold('PENGGUNAAN / USAGE')}
+  trrunner                 Wizard interaktif / Interactive wizard
+  trrunner install         Pasang atau perbarui / Install or update
+  trrunner uninstall       Hapus TRrunner / Remove TRrunner
+  trrunner status          Cek AI yang sudah membaca TRrunner / Check installed AIs
+  trrunner anti-ai on      Larang AI menulis kode, AI jadi mentor / Forbid AI from writing code
+  trrunner anti-ai off     Matikan mode Anti-AI / Disable Anti-AI mode
+  trrunner anti-ai status  Lihat status Anti-AI / Show Anti-AI status
+  trrunner scan            Pindai secret & API key bocor / Scan for leaked secrets & API keys
 
-  const chosenIds = await selectCheckboxItems(
-    detected,
-    {
-      initiallySelected: detected.map((d) => d.id),
-      prompt: t.uninstallSelectPrompt,
-      emptyInputSelection: [],
-      selectionName: t.uninstallSelectName,
-      uiLang,
-    },
-  );
-  if (!chosenIds || chosenIds.length === 0) {
-    console.log(fmt.yellow(t.cancelled));
-    return;
-  }
+${fmt.bold('OPSI / OPTIONS')}
+  -y, --yes                Pakai pilihan default tanpa bertanya / Use defaults, no prompts
+  -g, --global             Cakupan global (~/) / Global scope (~/)
+  --lang <id|en>           Bahasa AI dan CLI / AI and CLI language
+  --lock                   (anti-ai on) Kunci tool Edit/Write Claude Code / Lock Claude Code Edit/Write tools
+  --staged                 (scan) Hanya file yang di-stage / Staged files only
+  --hook-on                (scan) Pasang pre-commit hook / Install pre-commit hook
+  --hook-off               (scan) Hapus pre-commit hook / Remove pre-commit hook
+  -u, --uninstall          Sama dengan / Same as: trrunner uninstall
+  -h, --help               Tampilkan bantuan / Show help
+  -v, --version            Tampilkan versi / Show version
 
-  const toRemove = detected.filter((d) => chosenIds.includes(d.id));
-  const confirmItem = await selectRadioItem(
-    [
-      {
-        id: 'yes',
-        label: t.uninstallConfirmYes,
-      },
-      {
-        id: 'no',
-        label: t.uninstallConfirmNo,
-      },
-    ],
-    {
-      title: t.uninstallConfirmTitle(toRemove.length, targetRoot),
-      prompt: t.uninstallConfirmPrompt,
-      defaultIndex: 1,
-      uiLang,
-    },
-  );
-  if (!confirmItem || confirmItem.id !== 'yes') {
-    console.log(fmt.yellow(t.cancelled));
-    return;
-  }
-
-  await runUninstallation(scope, toRemove, projectRoot, uiLang);
-}
-
-async function showInteractiveMenu(projectRoot, forcedAction = null) {
-  showWelcome(VERSION);
-  const { latest, updateAvailable } = await checkForUpdate(VERSION);
-  if (updateAvailable) {
-    const t = UI_MESSAGES.id;
-    const lines = [
-      `${t.updateAvailable(VERSION, latest)}`,
-      `${t.updateCmd}`,
-    ];
-    printCard(lines, fmt.yellow);
-  }
-
-  let action = forcedAction;
-  if (!action) {
-    action = await promptAction();
-  }
-  if (!action) {
-    console.log(fmt.yellow('  ✖ Pemilihan dibatalkan.'));
-    return;
-  }
-
-  const chosenLangItem = await selectRadioItem(
-    [
-      {
-        id: 'id',
-        label: 'Bahasa Indonesia',
-        desc: '(default)',
-      },
-      {
-        id: 'en',
-        label: 'English',
-      },
-      {
-        id: 'other',
-        label: 'Lainnya / Other',
-        desc: '(CLI default: English)',
-      },
-    ],
-    {
-      title: 'LANGKAH 2 · Pilih bahasa / Select language',
-      prompt: 'Pilihan / Choice [1/2/3] (default: 1): ',
-      defaultIndex: 0,
-      controlsHint: '↑/↓: pindah • 1-3: cepat • Enter: pilih • Esc: batal',
-      uiLang: 'id',
-    },
-  );
-
-  if (!chosenLangItem) {
-    console.log(fmt.yellow('  ✖ Pemilihan dibatalkan.'));
-    return;
-  }
-
-  const {
-    uiLang,
-    selectedLang,
-    langLabel,
-  } = await resolveLanguage(chosenLangItem.id, action);
-
-  const t = UI_MESSAGES[uiLang];
-  const chosenScopeItem = await selectRadioItem(
-    [
-      {
-        id: 'project',
-        label: t.step3Opt1,
-        desc: t.step3Opt1Desc(path.basename(projectRoot)),
-      },
-      {
-        id: 'global',
-        label: t.step3Opt2,
-        desc: t.step3Opt2Desc,
-      },
-    ],
-    {
-      title: t.step3Title,
-      prompt: t.step3Prompt,
-      defaultIndex: 0,
-      uiLang,
-    },
-  );
-
-  if (!chosenScopeItem) {
-    console.log(fmt.yellow(t.cancelled));
-    return;
-  }
-
-  const selectedScope = chosenScopeItem.id;
-  if (
-    selectedScope === 'project'
-    && path.resolve(projectRoot) === path.resolve(REPO_ROOT)
-  ) {
-    console.error(fmt.red(t.repoRootErr));
-    return;
-  }
-
-  if (action === 'uninstall') {
-    await handleUninstall(selectedScope, projectRoot, uiLang, t);
-    return;
-  }
-
-  const keys = Object.keys(ADAPTERS).filter((key) => key !== 'universal');
-  const chosen = await selectAdapters(
-    keys,
-    uiLang,
-  );
-  if (chosen === null) {
-    console.log(fmt.yellow(t.cancelled));
-    return;
-  }
-
-  await runInstallation(
-    selectedScope,
-    chosen,
-    selectedLang,
-    projectRoot,
-    uiLang,
-    langLabel,
-    VERSION,
-  );
+${fmt.bold('CONTOH / EXAMPLES')}
+  npx trrunner -y                    Pasang default di project ini / Install defaults here
+  npx trrunner install -g --lang en  Pasang global berbahasa Inggris / Global install in English
+  npx trrunner status                Lihat status / Show status
+  npx trrunner anti-ai on --lock     Aktifkan Anti-AI + kunci Claude Code / Enable Anti-AI + lock Claude Code
+  npx trrunner scan                  Pindai secret di project / Scan the project for secrets
+  npx trrunner scan --hook-on        Tolak commit yang berisi secret / Block commits with secrets
+`);
 }
 
 async function main() {
-  const args = process.argv.slice(2);
+  const parsed = parseArgs(process.argv.slice(2));
+  const uiLang = parsed.options.lang || 'id';
+  const projectRoot = process.cwd();
 
-  if (args.includes('--help') || args.includes('-h')) {
-    showWelcome(VERSION);
-    console.log(`${fmt.bold('PENGGUNAAN')}
-  trrunner               Jalankan wizard interaktif (Install / Remove)
-  trrunner install       Langsung masuk ke wizard pasang / perbarui skill
-  trrunner uninstall     Langsung masuk ke wizard hapus skill terpasang
-
-  Urutan:
-    Welcome -> Install / Remove -> Bahasa -> Cakupan -> Platform AI -> Loading -> Selesai
-
-  Opsi:
-    --uninstall, -u        Hapus TRrunner yang sudah terpasang
-    --help, -h             Tampilkan bantuan
-    --version, -v          Tampilkan versi
-`);
+  if (parsed.help) {
+    printHelp(uiLang);
     return;
   }
 
-  if (args.includes('--version') || args.includes('-v')) {
+  if (parsed.version) {
     console.log(VERSION);
     return;
   }
 
-  const projectRoot = process.cwd();
-  if (args.includes('--uninstall') || args.includes('-u') || args[0] === 'uninstall') {
-    await showInteractiveMenu(projectRoot, 'uninstall');
+  if (parsed.antiAiAction && !ANTI_AI_ACTIONS.includes(parsed.antiAiAction)) {
+    throw new Error('Gunakan / Use: trrunner anti-ai on|off|status');
+  }
+
+  if (parsed.antiAiAction) {
+    await runAntiAi(parsed.antiAiAction, {
+      projectRoot,
+      version: VERSION,
+      scope: parsed.options.global ? 'global' : 'project',
+      lock: parsed.options.lock,
+      uiLang,
+    });
     return;
   }
 
-  if (args[0] === 'install') {
-    await showInteractiveMenu(projectRoot, 'install');
+  if (parsed.command === 'scan' && (parsed.options.hookOn || parsed.options.hookOff)) {
+    await setScanHook(projectRoot, parsed.options.hookOn, uiLang);
     return;
   }
 
-  if (args.length > 0) {
-    throw new Error('Gunakan perintah trrunner, install, uninstall, --uninstall, --help, atau --version.');
+  if (parsed.command === 'scan') {
+    await runScanCommand(projectRoot, {
+      staged: parsed.options.staged,
+      uiLang,
+    });
+    return;
   }
 
-  await showInteractiveMenu(projectRoot);
+  if (parsed.command === 'status') {
+    showStatus(projectRoot, uiLang);
+    return;
+  }
+
+  const forcedAction = parsed.uninstall
+    ? 'uninstall'
+    : parsed.command;
+  await runWizard({
+    projectRoot,
+    version: VERSION,
+    forcedAction,
+    options: parsed.options,
+  });
 }
 
 main().catch((err) => {

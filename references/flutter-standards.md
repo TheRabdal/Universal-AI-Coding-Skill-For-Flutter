@@ -47,7 +47,7 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum
 
 ## Arsitektur, DI, dan animasi
 
-- Terapkan arsitektur pada `architecture.md` (presentation, domain, data; alur `UI -> State Management -> Use Case -> Repository -> Data Source`) bila project menerapkan arsitektur berlapis. Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
+- Terapkan arsitektur pada `architecture.md` (presentation, domain, data; alur `UI -> State Management -> Repository -> Data Source`, dengan Use Case hanya bila logic kompleks/berulang atau diwajibkan project) bila project menerapkan arsitektur berlapis. Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
 - Gunakan `get_it` sebagai service locator jika sudah menjadi pilihan project atau dibutuhkan skalanya (hindari double DI jika dependency sudah dikelola Riverpod Provider atau GetX `Bindings`).
 - Prioritaskan animasi implisit (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `AnimatedCrossFade`). Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` (bukan di Provider/BLoC) dan pastikan controller dibersihkan melalui `dispose()`.
 - Package animasi pihak ketiga hanya boleh digunakan setelah evaluasi kebutuhan, pemeliharaan, dan keamanan.
@@ -60,7 +60,7 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum
 - Penuhi aksesibilitas: semantics, ukuran tap minimum, dan kontras warna memadai. Siapkan internasionalisasi (`intl`) jika dibutuhkan project.
 - Gunakan `context.select()`, `Selector`, `BlocSelector`, atau `ref.select()` jika widget hanya butuh sebagian state; letakkan `context.watch()`, `Consumer`, `BlocBuilder`, atau `Obx` sedekat mungkin dengan widget terkecil yang berubah; pecah UI menjadi class widget dan gunakan `ListView.builder`/`itemExtent` untuk list panjang.
 - AI tidak boleh menjalankan `flutter analyze`; pemeriksaan tersebut dijalankan manual oleh pemilik project.
-- Jangan menambahkan komentar di dalam kode.
+- Jangan menambahkan komentar di dalam kode, kecuali doc comment (`///`) pada API publik yang perlu dijelaskan.
 - Usahakan setiap file source code maksimal 300 baris tanpa pemecahan berlebihan.
 - Tulis kode multi-line sesuai `coding-standards.md`: satu statement atau deklarasi per baris, blok memakai `{}`, object/list/parameter/argument multi-item satu per baris, tanpa ternary bersarang.
 - Jangan menulis `if` bersarang (termasuk di dalam blok `else`); gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang.

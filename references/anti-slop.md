@@ -9,7 +9,7 @@ Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi pr
 - Jangan menghapus validasi atau kontrol keamanan untuk membuat perubahan tampak lulus.
 - Jangan membuat file/class/method/test yang tidak dibutuhkan.
 - Jangan membuat test yang tidak deterministik atau bergantung pada waktu/jaringan nyata.
-- Jangan menambahkan komentar di dalam kode.
+- Jangan menambahkan komentar di dalam kode, kecuali doc comment (`///`) pada API publik yang perlu dijelaskan.
 - Jangan tinggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
 - Usahakan setiap file source code maksimal 300 baris tanpa memecah file secara berlebihan atau mengorbankan keterbacaan.
 - Tulis satu statement atau deklarasi per baris, gunakan blok multi-line dengan `{}`, tulis object/list/parameter/argument multi-item satu per baris, dan hindari ternary bersarang.

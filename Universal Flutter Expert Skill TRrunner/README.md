@@ -14,10 +14,10 @@ Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Node.js](https://img.shields.io/badge/Node.js-20.12%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
-[![Version](https://img.shields.io/badge/TRrunner-v1.0.0-2563EB?style=for-the-badge)](package.json)
+[![Version](https://img.shields.io/badge/TRrunner-v1.4.0-2563EB?style=for-the-badge)](package.json)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-0-brightgreen?style=for-the-badge)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Ollama-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
+[![AI Ecosystem](https://img.shields.io/badge/Multi--Platform-Cursor%20%7C%20Claude%20%7C%20Copilot%20%7C%20Gemini%20%7C%20OpenCode%20%7C%20Kiro%20%7C%20Windsurf-blueviolet?style=for-the-badge)](#-dukungan-agen--ekosistem-ai)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/pulls)
 [![Support Me](https://img.shields.io/badge/Support%20Me-Tiptap-FF5E5B?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://tiptap.gg/therabdal)
 
@@ -27,7 +27,7 @@ Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar
 
 <div align="center">
 
-[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 CLI](#-perintah-cli) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting) · [☕ Dukung](#-dukung-saya)
+[✨ Fitur](#-fitur-utama) · [⚡ Mulai Cepat](#-mulai-cepat) · [🧭 CLI](#-perintah-cli) · [⛔ Anti-AI](#-mode-anti-ai-mentor) · [🔐 Scan](#-pemindai-secret) · [📦 Output](#-file-yang-dihasilkan) · [🏛️ Aturan](#-pilar-standar-utama) · [❓ FAQ](#-faq--troubleshooting) · [☕ Dukung](#-dukung-saya)
 
 </div>
 
@@ -45,6 +45,8 @@ Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar
   - [5. Hasil Instalasi](#5-hasil-instalasi)
   - [6. Alternatif: Jalankan dari Source](#6-alternatif-jalankan-dari-source)
 - [🧭 Perintah CLI](#-perintah-cli)
+- [⛔ Mode Anti-AI (Mentor)](#-mode-anti-ai-mentor)
+- [🔐 Pemindai Secret](#-pemindai-secret)
 - [📦 Cakupan Instalasi](#-cakupan-instalasi)
 - [📁 File yang Dihasilkan](#-file-yang-dihasilkan)
 - [🔄 Bagaimana Cara Kerjanya?](#-bagaimana-cara-kerjanya)
@@ -69,12 +71,15 @@ Satu aturan master, satu bundel `.trrunner`, dan semua agen AI mengikuti standar
 | | Fitur | Penjelasan |
 |:---:|:---|:---|
 | 🧩 | **Satu sumber, satu file** | Aturan master `rules.mjs` dibangun menjadi `.trrunner` — *single source of truth* yang bisa dibaca AI mana pun. |
-| 🤖 | **11 adapter + universal** | Cursor, Claude, Copilot/VS Code, Gemini, OpenCode, Kiro, Ollama, 9router, Nvidia NIM, Continue.dev, Windsurf, plus `.trrunner`. |
+| 🤖 | **AGENTS.md + 8 adapter + universal** | Claude, Cursor, Copilot, Gemini/Antigravity, OpenCode, Kiro, Windsurf, Continue.dev, plus ekspor system prompt manual (Ollama, gateway, NIM) dan `.trrunner`. |
 | 🏛️ | **Clean Architecture** | Alur `UI → State → UseCase → Repository → DataSource` dijaga ketat; UI dilarang menyentuh DataSource. |
 | 🧹 | **Anti-Slop Filter** | Tanpa komentar di kode, tanpa boilerplate, tanpa penamaan generik, tanpa `if` bersarang, target maksimal 300 baris per file. |
-| 🔐 | **Security Audit** | Zero hardcoded secrets, secure storage, HTTPS/TLS, dan panduan pengerasan rilis. |
+| 🔐 | **Security Audit** | Zero hardcoded secrets, anti bocor secret & script (aturan 12.2), secure storage, HTTPS/TLS, dan panduan pengerasan rilis. |
+| 🕵️ | **Pemindai secret** | `npx trrunner scan` mendeteksi API key, token, dan file kredensial yang bocor; `--hook-on` menolak commit yang berisi secret. |
+| 📌 | **AI patuh di setiap sesi** | Direktif wajib baca ulang `.trrunner` sebelum mengubah kode, laporan *"Cek TRrunner: lulus"*, dan hook pengingat Claude Code di setiap prompt. |
+| ⛔ | **Mode Anti-AI (Mentor)** | `npx trrunner anti-ai on` membuat AI hanya menjelaskan dan mereview; kode ditulis sendiri. `--lock` mengunci Claude Code. |
 | 🛑 | **Strict Execution** | AI tidak menjalankan project, build, atau operasi Git tanpa persetujuan eksplisit; `flutter analyze` selalu manual. |
-| 🎯 | **Wizard interaktif** | Pilih aksi, bahasa, cakupan, dan platform AI lewat navigasi keyboard yang rapi — dengan fallback input bernomor. |
+| 🎯 | **Wizard interaktif modern** | Logo gradien, navigasi panah yang halus, spinner, dan kartu ringkasan. Simbol otomatis beralih ke ASCII di terminal Windows lama, dengan fallback input bernomor. |
 | 🪶 | **Zero dependency** | CLI berjalan murni dengan Node.js bawaan, tanpa paket tambahan dan tanpa telemetri. |
 
 ---
@@ -135,17 +140,22 @@ Jika diminta konfirmasi untuk mengunduh paket, ketik `y`.
 ### 4. Alur Wizard
 
 ```text
-Install : Welcome → Aksi → Bahasa → Cakupan → Platform AI → Loading → Selesai
-Remove  : Welcome → Aksi → Bahasa → Cakupan → Pilih file → Konfirmasi → Selesai
+Install : Welcome → Bahasa → Aksi → Cakupan → Platform AI → Ringkasan per platform
+Remove  : Welcome → Bahasa → Aksi → Cakupan → Pilih komponen → Konfirmasi → Selesai
+Status  : Welcome → Bahasa → Aksi → Daftar AI yang sudah/belum membaca TRrunner
+Anti-AI : Welcome → Bahasa → Aksi → Aktifkan/Nonaktifkan → Cakupan → Kunci Claude Code (saat aktif)
+Scan    : Welcome → Bahasa → Aksi → Pindai project / Pindai staged / Pasang hook / Hapus hook
 ```
+
+> 💡 **Cukup ingat `npx trrunner`.** Semua fitur bisa dipilih dari menu wizard. Subperintah seperti `npx trrunner scan` atau `npx trrunner anti-ai on` hanya jalan pintas.
 
 | Langkah | Yang Ditanyakan | Pilihan |
 |:---:|:---|:---|
-| **1. Aksi** | Install atau Remove | `Install` / `Remove` |
-| **2. Bahasa** | Bahasa CLI & bahasa AI | Indonesia / English / Lainnya (bahasa kustom) |
+| **1. Bahasa** | Bahasa CLI & bahasa AI (selalu ditanyakan pertama) | Indonesia (default) / English |
+| **2. Aksi** | Apa yang ingin dilakukan | `Install / Perbarui` / `Hapus` / `Status` / `Mode Anti-AI` / `Pemindai secret` |
 | **3. Cakupan** | Lokasi pemasangan | Project lokal (folder saat ini) / Global (`~`) |
-| **4. Platform AI** | Adapter yang dipasang | Multi-select checkbox (boleh lebih dari satu) |
-| **5. Selesai** | Ringkasan | Daftar file yang dibuat |
+| **4. Platform AI** | Adapter yang dipasang | Multi-select checkbox, AI utama sudah tercentang |
+| **Selesai** | Ringkasan | File per platform + langkah verifikasi |
 
 > ℹ️ Langkah **Platform AI** hanya muncul pada alur **Install**. Pada alur **Remove**, wizard mendeteksi file yang terpasang, menampilkan checkbox, lalu meminta konfirmasi sebelum menghapus.
 
@@ -160,7 +170,7 @@ Remove  : Welcome → Aksi → Bahasa → Cakupan → Pilih file → Konfirmasi 
 | `Enter` | Konfirmasi |
 | `Esc` / `Ctrl+C` | Batalkan |
 
-> ℹ️ File `.trrunner` **selalu dibuat**. Adapter platform bersifat opsional dan hanya menambahkan file konfigurasi AI tambahan. Jika tidak ada adapter yang dicentang, wizard tetap memasang `.trrunner`.
+> ℹ️ File `.trrunner` dan `AGENTS.md` **selalu dibuat**. Adapter untuk Claude, Cursor, Copilot, Gemini/Antigravity, OpenCode, Kiro, Windsurf, dan Continue **sudah tercentang secara default** agar semua AI langsung membaca TRrunner. Pada cakupan **Global**, Cursor, Copilot, dan Windsurf disembunyikan karena tidak punya file aturan global. Opsi **Ekspor system prompt** bersifat manual dan tidak tercentang.
 
 ### 5. Hasil Instalasi
 
@@ -177,7 +187,18 @@ File yang dibuat:
   → /path/ke/project-anda/.cursorrules
 ```
 
-Setelah `.trrunner` ada di project, **semua AI (Claude, Gemini, Cursor, Copilot, Codex, dll.) akan mendeteksi dan tunduk pada aturan tersebut.**
+Setelah terpasang, setiap AI memuat file auto-load miliknya (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, rule Cursor/Kiro/Windsurf) di awal sesi. File itu mewajibkan AI **membaca `.trrunner` terlebih dahulu**, lalu bekerja sesuai aturannya. Di respons pertama, AI akan menulis *"TRrunner aktif: aturan .trrunner sudah dibaca."*
+
+**Bahasa percakapan AI** mengikuti bahasa yang Anda pilih di langkah pertama wizard (atau `--lang id|en`). Bahasa itu ditulis tegas di `.trrunner`, di setiap file auto-load, dan di hook Claude Code, jadi AI menjawab dalam bahasa tersebut apa pun bahasa kode di project. Install ulang dengan bahasa lain memperbarui semuanya.
+
+**Agar AI tetap patuh sepanjang sesi:**
+
+- Direktif di setiap file auto-load memuat **aturan inti yang tidak boleh dilanggar**, kewajiban **membaca ulang bagian `.trrunner` yang relevan sebelum setiap perubahan kode**, dan laporan cek mandiri *"Cek TRrunner: lulus"* (atau daftar pelanggaran) setelah mengubah kode.
+- Jika permintaan Anda bertentangan dengan `.trrunner`, AI wajib menyebutkan aturan yang dilanggar dan meminta konfirmasi eksplisit dulu, bukan melanggar diam-diam.
+- **Claude Code** mendapat hook `UserPromptSubmit` di `.claude/settings.json` yang menyisipkan pengingat aturan inti di setiap prompt, termasuk setelah percakapan dipadatkan. Hook lain milik Anda tetap utuh dan uninstall hanya menghapus hook TRrunner. Hook ini memerlukan `node` di PATH.
+- **GitHub Copilot** juga mendapat `.github/instructions/trrunner.instructions.md` dengan `applyTo: "**"`, sehingga aturan ikut terbaca untuk setiap file.
+
+> ⚠️ **Batasan:** selain hook dan kunci Claude Code, semua ini adalah instruksi. Kepatuhan akhirnya bergantung pada model AI yang dipakai, dan AI di luar editor (misalnya chat di browser) tidak membaca file project.
 
 **Memperbarui aturan:** jalankan `npx trrunner` (atau `npx trrunner install`) lagi — file akan ditimpa dengan versi terbaru.
 
@@ -190,10 +211,20 @@ Jika paket belum tersedia di registry atau Anda ingin memakai versi lokal:
 ```bash
 git clone https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git
 cd path/ke/project-flutter
-node path/ke/Universal-AI-Coding-Skill-For-Flutter/trrunner/index.mjs
+node "path/ke/Universal-AI-Coding-Skill-For-Flutter/Universal Flutter Expert Skill TRrunner/index.mjs"
 ```
 
 Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
+
+### 7. Mengubah Aturan Master
+
+Edit `RULES_CODINGbyTheRabdal.txt` di root repo, lalu sinkronkan ke `rules.mjs`:
+
+```bash
+npm run sync-rules
+```
+
+Sinkronisasi juga berjalan otomatis saat `npm pack` / `npm publish` (melalui `prepack`).
 
 ---
 
@@ -201,16 +232,77 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 
 | Perintah | Fungsi |
 |:---|:---|
-| `npx trrunner` | Wizard interaktif: Install / Remove. |
+| `npx trrunner` | Wizard interaktif: Install / Hapus / Status / Mode Anti-AI / Pemindai secret. Semua fitur ada di sini. |
 | `npx trrunner install` | Langsung masuk alur pemasangan / pembaruan. |
 | `npx trrunner uninstall` | Langsung masuk alur penghapusan. |
+| `npx trrunner status` | Tampilkan AI mana yang sudah membaca TRrunner (project & global). |
+| `npx trrunner -y` | Pasang dengan pilihan default tanpa pertanyaan (Bahasa Indonesia, project ini, semua AI utama). |
+| `npx trrunner -g` / `--global` | Pakai cakupan global (`~`). |
+| `npx trrunner --lang <id\|en>` | Tentukan bahasa AI dan CLI. |
 | `npx trrunner --uninstall` / `-u` | Alias penghapusan. |
+| `npx trrunner anti-ai on` | Aktifkan mode Anti-AI (AI hanya menjadi mentor). Tambahkan `--lock` untuk mengunci Claude Code, `-g` untuk global. |
+| `npx trrunner anti-ai off` | Matikan mode Anti-AI dan lepas kunci Claude Code. |
+| `npx trrunner anti-ai status` | Lihat status Anti-AI. |
+| `npx trrunner scan` | Pindai project untuk secret dan API key yang bocor. Tambahkan `--staged` untuk file yang di-stage saja. |
+| `npx trrunner scan --hook-on` / `--hook-off` | Pasang atau hapus pre-commit hook yang menolak commit berisi secret. |
 | `npx trrunner --help` / `-h` | Tampilkan bantuan. |
 | `npx trrunner --version` / `-v` | Tampilkan versi CLI. |
 
 **Alur Remove** mendeteksi file TRrunner yang sudah terpasang pada cakupan yang dipilih, lalu menampilkan checkbox untuk memilih file yang ingin dihapus. Folder kosong yang ditinggalkan akan dibersihkan otomatis.
 
 > ⚠️ Perintah `Remove` menghapus file aturan yang terpasang (`.trrunner`, adapter, dan skill), bukan kode project Anda.
+
+---
+
+## ⛔ Mode Anti-AI (Mentor)
+
+Untuk project tugas, latihan, atau penilaian, aktifkan **mode Anti-AI** agar seluruh kode ditulis sendiri:
+
+```bash
+npx trrunner anti-ai on          # AI hanya boleh menjadi mentor
+npx trrunner anti-ai on --lock   # + kunci teknis Claude Code (blokir tool Edit/Write)
+npx trrunner anti-ai off         # kembali normal
+```
+
+Saat aktif, direktif **ANTI-AI (prioritas tertinggi)** disisipkan ke `.trrunner` dan ke semua file auto-load yang terpasang. AI **dilarang** membuat atau mengubah file, menulis kode siap pakai, atau menjalankan perintah yang mengubah project. AI **boleh** menjelaskan konsep, mereview kode Anda, menunjukkan letak bug, dan memberi petunjuk atau pseudocode singkat. Permintaan di chat tidak bisa membatalkan mode ini; hanya `anti-ai off` yang bisa.
+
+| Hal | Perilaku |
+|:---|:---|
+| Install ulang (`npx trrunner`) | Status Anti-AI dipertahankan |
+| `--lock` | Menambahkan `Edit`, `Write`, `NotebookEdit` ke `permissions.deny` di `.claude/settings.json`; isi setting Anda yang lain tetap utuh dan dikembalikan saat `off`/uninstall |
+| `trrunner status` | Menampilkan `Mode Anti-AI: ON/OFF` |
+
+> ⚠️ Selain kunci Claude Code, mode ini adalah **instruksi**, bukan paksaan teknis. AI di luar editor (mis. chat web) tidak dapat dicegah.
+
+---
+
+## 🔐 Pemindai Secret
+
+TRrunner punya pemindai secret bawaan tanpa dependency, untuk menangkap API key, token, dan kredensial sebelum ikut ter-commit atau dibundel ke aplikasi.
+
+```bash
+npx trrunner scan              # pindai seluruh project
+npx trrunner scan --staged     # pindai file yang di-stage saja
+npx trrunner scan --hook-on    # pasang pre-commit hook: commit ditolak bila ada secret
+npx trrunner scan --hook-off   # hapus pre-commit hook
+```
+
+| Yang diperiksa | Contoh |
+|:---|:---|
+| **Secret** (HIGH, commit ditolak) | private key, AWS, GitHub, OpenAI, Anthropic, Stripe live, Slack, SendGrid, Telegram bot, Google OAuth secret, Supabase `service_role` / `sb_secret_`, URL database berisi password |
+| **Mencurigakan** (MEDIUM, commit ditolak) | `password = "..."`, `apiKey: "..."`, header `Bearer` ditulis langsung, Stripe test key, JWT selain `anon` |
+| **Key publik klien** (INFO, tidak menolak) | Firebase/Google `AIza...`; diingatkan agar dibatasi |
+| **File kredensial** | `.env`, `*.jks`, `*.keystore`, `key.properties`, `*.p8`, `*.p12`, `*.mobileprovision`, service account yang tidak di-ignore |
+| **.gitignore** | Pola wajib dari aturan 12.2 yang belum tercakup |
+
+- Nilai secret selalu **disamarkan** di output (mis. `sk_l****a1B2`), jadi aman ditampilkan.
+- Di repository git, yang dipindai hanya file yang akan ikut ter-commit (file yang di-ignore dilewati). Folder `build/`, `.dart_tool/`, dan sejenisnya dilewati.
+- Placeholder seperti `<API_KEY>`, `xxxx`, `${VAR}`, atau `String.fromEnvironment` tidak dianggap secret.
+- Baris yang memang bukan secret bisa diabaikan dengan menambahkan teks `trrunner-scan:ignore` di baris itu.
+- Exit code `1` bila ada temuan HIGH/MEDIUM, sehingga bisa dipakai di CI.
+- Hook ditambahkan sebagai blok bertanda di `.git/hooks/pre-commit`, jadi hook Anda yang lain tetap utuh. Hook memanggil `npx --yes trrunner scan --staged`.
+
+> ⚠️ Pemindai berbasis pola tidak menangkap semua kemungkinan. Untuk project enterprise, tetap jalankan secret scan di CI (bagian 25 aturan master).
 
 ---
 
@@ -227,24 +319,27 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 
 ## 📁 File yang Dihasilkan
 
-`.trrunner` adalah bundel lengkap yang dibangun dari `aturan master bawaan`. Adapter lain berisi ringkasan aturan + rujukan ke `.trrunner`, atau salinan bundel penuh sesuai kebutuhan platform.
+Tidak ada AI yang membaca `.trrunner` dengan sendirinya. Setiap AI hanya memuat file instruksi miliknya sendiri di awal sesi. Karena itu TRrunner menulis **file auto-load** untuk tiap platform. Isinya direktif "baca `.trrunner` sampai selesai sebelum mulai bekerja", ringkasan aturan, dan, bila platform mendukung, baris import yang memuat `.trrunner` otomatis.
 
-| Platform | File (relatif ke cakupan) | Isi |
-|:---|:---|:---|
-| **Universal** | `.trrunner` | Bundel penuh — selalu dibuat |
-| **Cursor** | `.cursorrules` | Ringkasan + rujukan |
-| **Claude** | `CLAUDE.md`<br/>`.claude/skills/universal-ai-coding/SKILL.md` | Ringkasan + bundel penuh |
-| **GitHub Copilot / VS Code** | `.github/copilot-instructions.md` | Ringkasan + rujukan |
-| **Gemini / Antigravity** | `.gemini/skills/universal-ai-coding/SKILL.md` | Bundel penuh |
-| **OpenCode** | `.opencode/skills/universal-ai-coding/SKILL.md`<br/>`.opencode/instructions.md` | Bundel penuh |
-| **Kiro AI** | `.kiro/rules.md` | Bundel penuh |
-| **Ollama** | `Modelfile.trrunner` | Modelfile siap `ollama create` |
-| **9router / OmniRoute** | `.omniroute/system-prompt.txt`<br/>`trrunner-system-prompt.txt` | Bundel penuh |
-| **Nvidia NIM / AI Workbench** | `.nvidia/prompt.md` | Bundel penuh |
-| **CommandCode / Continue.dev** | `.continue/rules/trrunner.md` | Bundel penuh |
-| **Windsurf Cascade** | `.windsurfrules` | Ringkasan + rujukan |
+| Platform | File (Project) | File (Global) | Cara memuat `.trrunner` |
+|:---|:---|:---|:---|
+| **Universal** | `.trrunner` | `~/.trrunner` | Bundel penuh, selalu dibuat |
+| **AGENTS.md** (Codex, Cursor, Copilot, Windsurf, Kiro, OpenCode, Antigravity) | `AGENTS.md` | `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.gemini/AGENTS.md`, `~/.copilot/copilot-instructions.md` | Direktif baca dulu, **selalu dibuat** |
+| **Claude Code** | `CLAUDE.md` + `.claude/skills/universal-ai-coding/` (`SKILL.md` + `references/`) + hook di `.claude/settings.json` | `~/.claude/CLAUDE.md` + `~/.claude/skills/...` + hook di `~/.claude/settings.json` | `@./.trrunner` (import otomatis) + pengingat di setiap prompt |
+| **Cursor** | `.cursor/rules/trrunner.mdc` (`alwaysApply: true`) | Tidak tersedia (disembunyikan) | Direktif + bundel penuh (referensi `@file` di rule Cursor tidak selalu dimuat) |
+| **GitHub Copilot** | `.github/copilot-instructions.md` + `.github/instructions/trrunner.instructions.md` | Tidak tersedia (Copilot CLI global lewat AGENTS.md) | Direktif baca dulu |
+| **Gemini CLI & Antigravity** | `GEMINI.md` + `.gemini/skills/universal-ai-coding/` (`SKILL.md` + `references/`) | `~/.gemini/GEMINI.md` | `@./.trrunner` (import otomatis) |
+| **OpenCode** | `.opencode/skills/universal-ai-coding/` (`SKILL.md` + `references/`, aturan via AGENTS.md) | `~/.config/opencode/skills/...` | Lewat AGENTS.md |
+| **Kiro** | `.kiro/steering/trrunner.md` (`inclusion: always`) | `~/.kiro/steering/trrunner.md` | `#[[file:.trrunner]]` + direktif |
+| **Windsurf** | `.windsurf/rules/trrunner.md` (`trigger: always_on`) | Tidak tersedia (disembunyikan) | Direktif baca dulu |
+| **CommandCode / Continue.dev** | `.continue/rules/trrunner.md` (`alwaysApply: true`) | `~/.continue/rules/trrunner.md` | Bundel penuh |
+| **Ekspor system prompt (manual)** | `trrunner-system-prompt.txt`, `Modelfile.trrunner` | Sama, di `~` | Tidak dibaca otomatis; tempel sebagai system prompt (Ollama, gateway, Nvidia NIM, dll.) |
 
-> ℹ️ Pada cakupan **Global**, OpenCode juga menulis salinan skill ke `~/.config/opencode/skills/universal-ai-coding/SKILL.md` agar terbaca oleh konfigurasi OpenCode global.
+> ✅ **Cara memastikan AI sudah membaca TRrunner:** di respons pertama sesi, AI diminta menulis *"TRrunner aktif: aturan .trrunner sudah dibaca."* Jika baris itu tidak muncul, mulai sesi baru atau periksa apakah file adapter platform tersebut terpasang.
+
+> 🛡️ **File milik Anda aman.** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, dan `copilot-instructions.md` sering sudah berisi instruksi Anda sendiri. TRrunner hanya menyisipkan blok di antara `<!-- TRrunner:start -->` dan `<!-- TRrunner:end -->` di bagian atas file. Install ulang hanya memperbarui blok itu, dan uninstall hanya menghapus blok itu. File khusus lain yang sudah ada dan bukan buatan TRrunner tidak ditimpa.
+
+> ℹ️ `.trrunner` sengaja tidak disalin penuh ke `AGENTS.md`, karena beberapa agen memotong file instruksi yang besar (Codex sekitar 32 KiB, Antigravity sekitar 24 KB per file). AI membaca `.trrunner` langsung sesuai direktif.
 
 ---
 
@@ -254,7 +349,7 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
   <img src="https://raw.githubusercontent.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/main/assets/trrunner-pipeline.svg" alt="Alur rules.mjs → trrunner → .trrunner → AI Agents" width="100%" />
 </p>
 
-1. **Sumber** — `rules.mjs` adalah aturan master dan satu-satunya sumber bundel.
+1. **Sumber** — `RULES_CODINGbyTheRabdal.txt` di root repo adalah aturan master. `rules.mjs` dibuat otomatis darinya dan menjadi satu-satunya sumber bundel.
 2. **Build** — CLI `trrunner` membaca aturan master, menambahkan direktif bahasa & cakupan, lalu menyusun satu bundel deterministik.
 3. **Output** — `.trrunner` ditulis ke root project (atau home directory untuk cakupan Global).
 4. **Konsumsi** — Setiap agen AI membaca `.trrunner` langsung atau melalui adapter native yang dipilih.
@@ -263,12 +358,13 @@ Wizard tetap berjalan sama. Tidak ada dependency yang perlu di-install.
 
 | Bagian | Peran | Ikut dibundel ke `.trrunner`? |
 |:---|:---|:---:|
-| `rules.mjs` | Aturan master | ✅ Ya |
+| `RULES_CODINGbyTheRabdal.txt` | Aturan master (yang diedit) | ✅ Ya, melalui `rules.mjs` |
+| `rules.mjs` | Hasil sinkron dari `.txt` | ✅ Ya |
 | `SKILL.md` | Dokumentasi pendukung untuk repo | ❌ Tidak |
-| `references/` | Dokumentasi teknis pendukung | ❌ Tidak |
-| `trrunner/` | CLI pembangun bundel | — |
+| `references/` | Panduan rinci per topik | ❌ Tidak, tetapi disalin ke folder skill (Claude, Gemini, OpenCode) di samping `SKILL.md` |
+| `Universal Flutter Expert Skill TRrunner/` | CLI pembangun bundel | — |
 
-> `SKILL.md` dan `references/` tetap tersedia sebagai dokumentasi di repo, tetapi tidak ikut dibundel. Jika terjadi perbedaan, `aturan master bawaan` selalu menang.
+> `references/` ikut dalam paket npm dan dipasang ke `skills/universal-ai-coding/references/`. `SKILL.md` yang terpasang menautkannya dengan path relatif, lalu memuat aturan master lengkap. Uninstall ikut membersihkan folder itu. Jika terjadi perbedaan, `aturan master bawaan` selalu menang.
 
 ---
 
@@ -329,6 +425,7 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 ### 4. Security Audit Engine
 
 - **Zero hardcoded secrets** — dilarang meletakkan token, API key, atau password di kode sumber.
+- **Anti bocor secret & script** — secret hanya di backend; AI tidak menulis key asli di kode, log, commit, atau chat; file kredensial wajib di `.gitignore`; script admin dan logic sensitif tidak dibundel ke aplikasi.
 - **Penyimpanan aman** — data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
 - **Network resilience** — wajib HTTPS/TLS, timeout request, retry dengan backoff hanya untuk operasi aman diulang, dan sanitasi input/respons. Detail pengerasan seperti certificate pinning ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
 - **Obfuscation** — detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
@@ -458,7 +555,7 @@ ElevatedButton(
   onPressed: () async {
     final res = await http.post(
       Uri.parse('https://api.com/pay'),
-      headers: {'Authorization': 'Bearer hardcoded_secret_token_123'},
+      headers: {'Authorization': 'Bearer <TOKEN_DITULIS_LANGSUNG>'},
       body: {'amount': 50000},
     );
     if (res.statusCode == 200) {
@@ -502,7 +599,8 @@ ElevatedButton(
 | Area Keamanan | ❌ Sebelum (AI Slop Default) | ✅ Sesudah (Standar TRrunner) |
 | :--- | :--- | :--- |
 | **Penyimpanan Token** | Disimpan di `SharedPreferences` biasa (file XML/Plist mentah tanpa enkripsi). | Menggunakan secure storage (mis. `FlutterSecureStorage`) yang terintegrasi dengan **Android Keystore** & **iOS Keychain**. |
-| **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_123"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
+| **Secret / API Keys** | Hardcoded langsung di source code (`const apiKey = "sk_live_xxxx"`). | Disimpan di backend / secret manager (`--dart-define` dan `.env` yang ikut dibundel tetap tidak aman untuk secret). |
+| **Kebocoran ke Repo** | `.env`, keystore, atau `key.properties` ikut ter-commit tanpa disadari. | Pola wajib di `.gitignore`, dicek oleh `npx trrunner scan`; pre-commit hook menolak commit berisi secret. |
 | **Network Security** | HTTP polos tanpa TLS, timeout tidak ditentukan, tanpa retry backoff. | Wajib HTTPS/TLS, timeout eksplisit, retry terbatas untuk operasi idempoten, dan sanitasi respons. |
 | **Release Build** | Build binary polos tanpa obfuscation (mudah di-reverse engineer via jadx / hopper). | Obfuscation + split debug info (`--obfuscate --split-debug-info=symbols/`). |
 
@@ -572,9 +670,9 @@ Column(
 
 ```text
 Universal-AI-Coding-Skill-For-Flutter/
-├── rules.mjs                         # Aturan master bawaan (terembed di CLI)
+├── RULES_CODINGbyTheRabdal.txt      # Aturan master (sumber yang diedit)
 ├── SKILL.md                         # Dokumentasi pendukung (tidak dibundel)
-├── references/                      # Dokumentasi teknis pendukung (tidak dibundel)
+├── references/                      # Panduan rinci per topik (dipasang ke folder skill)
 │   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
 │   ├── architecture.md              # Clean Architecture (Presentation, Domain, Data)
 │   ├── coding-standards.md          # Standar penulisan & clean code
@@ -583,15 +681,34 @@ Universal-AI-Coding-Skill-For-Flutter/
 │   ├── security-audit.md            # Standar audit keamanan kode
 │   ├── strict-execution.md          # Ketentuan Strict Execution Mode
 │   └── anti-slop.md                 # Ringkasan filter anti-slop
-├── trrunner/                        # Zero-dependency CLI generator (.trrunner)
+├── Universal Flutter Expert Skill TRrunner/  # Zero-dependency CLI generator (.trrunner)
 │   ├── index.mjs                    # Entry point & wizard CLI
+│   ├── rules.mjs                    # Hasil sinkron aturan master (terembed di CLI)
 │   ├── builder.mjs                  # Pembuat bundel .trrunner
 │   ├── adapters.mjs                 # Definisi adapter platform AI
+│   ├── instructions.mjs             # Direktif baca-dulu & blok TRrunner di file bersama
+│   ├── paths.mjs                    # Lokasi file auto-load per platform & cakupan
+│   ├── targets.mjs                  # Deteksi & penghapusan file terpasang
+│   ├── scan.mjs                     # Mesin pemindai secret
+│   ├── scan-rules.mjs               # Pola secret, file sensitif, dan sampel .gitignore
+│   ├── scan-cli.mjs                 # Output perintah scan & pre-commit hook
+│   ├── scan-wizard.mjs              # Menu Pemindai secret di wizard
 │   ├── installer.mjs                # Proses install & uninstall
-│   ├── ui.mjs                       # Komponen tampilan terminal
+│   ├── wizard.mjs                   # Alur wizard interaktif & mode -y
+│   ├── uninstall.mjs                # Alur penghapusan
+│   ├── status.mjs                   # Perintah trrunner status
+│   ├── anti-ai.mjs                  # Perintah anti-ai on/off/status
+│   ├── anti-ai-rules.mjs            # Direktif Anti-AI, status, dan kunci Claude Code
+│   ├── claude-settings.mjs          # Hook pengingat & .claude/settings.json
+│   ├── anti-ai-wizard.mjs           # Menu Mode Anti-AI di wizard
+│   ├── prompts.mjs                  # Pilihan radio/checkbox di terminal
+│   ├── prompts-fallback.mjs         # Pilihan bernomor untuk terminal non-interaktif
+│   ├── ui.mjs                       # Logo gradien, warna, simbol (fallback ASCII), dan kartu
+│   ├── spinner.mjs                  # Spinner proses
+│   ├── references.mjs               # Salin references/ ke folder skill
 │   ├── i18n.mjs                     # Teks antarmuka (ID/EN)
 │   ├── package.json                 # Metadata paket & sumber versi
-│   ├── prepare-package.mjs          # Menyiapkan sumber aturan saat pengemasan
+│   ├── prepare-package.mjs          # Sinkron rules.mjs & salin references/ saat npm pack
 │   ├── README.md                    # Dokumentasi paket CLI
 │   └── LICENSE                      # Lisensi paket
 └── assets/                          # Banner & diagram alur (SVG)
@@ -599,30 +716,13 @@ Universal-AI-Coding-Skill-For-Flutter/
     └── trrunner-pipeline.svg        # Diagram alur rules.mjs → .trrunner → AI
 ```
 
-> `rules.mjs` adalah satu-satunya sumber bundel `.trrunner`. `SKILL.md` dan `references/` hanya dokumentasi pendukung dan tidak ikut dibundel.
+> `rules.mjs` adalah satu-satunya sumber bundel `.trrunner`. `references/` disalin ke paket npm saat `npm pack`/`publish` dan dipasang di samping `SKILL.md` setiap skill.
 
 ---
 
 ## 🤖 Dukungan Agen & Ekosistem AI
 
-Dengan menjalankan `npx trrunner` dan memilih platform yang diinginkan, **TRrunner** otomatis men-generate file konfigurasi dan adapter native untuk ekosistem AI berikut:
-
-| Platform AI | File / Adapter Otomatis | Status Dukungan |
-|:---|:---|:---:|
-| **Cursor** | `.cursorrules` | ✅ Penuh (Native) |
-| **Claude (Code & Desktop)** | `CLAUDE.md` & `.claude/skills/` | ✅ Penuh (Native) |
-| **GitHub Copilot & VS Code** | `.github/copilot-instructions.md` | ✅ Penuh (Native) |
-| **Google Antigravity & Gemini CLI** | `.gemini/skills/universal-ai-coding/` | ✅ Penuh (Native) |
-| **OpenCode** | `.opencode/skills/` & `instructions.md` | ✅ Penuh (Native) |
-| **Kiro AI** | `.kiro/rules.md` | ✅ Penuh (Native) |
-| **Ollama (Local LLM)** | `Modelfile.trrunner` (Ollama Model Builder) | ✅ Penuh (Native) |
-| **9router & OmniRoute** | `.omniroute/` & `trrunner-system-prompt.txt` | ✅ Penuh (Native) |
-| **Nvidia NIM & AI Workbench** | `.nvidia/prompt.md` | ✅ Penuh (Native) |
-| **CommandCode & Continue.dev** | `.continue/rules/trrunner.md` | ✅ Penuh (Native) |
-| **Windsurf Cascade** | `.windsurfrules` | ✅ Penuh (Native) |
-| **Universal Master** | `.trrunner` (Single Source of Truth) | ✅ Penuh (Semua AI) |
-
-> ℹ️ Agen lain yang tidak memiliki adapter khusus (mis. Codex) tetap dapat membaca `.trrunner` langsung sebagai sumber aturan.
+`AGENTS.md` dan `.trrunner` selalu dibuat, sehingga agen yang mengikuti standar AGENTS.md (Codex, Cursor, GitHub Copilot, Windsurf, Kiro, OpenCode, Antigravity) langsung mendapat direktif TRrunner tanpa adapter tambahan. Adapter khusus menambah pemuatan yang lebih kuat untuk platform tertentu. Lihat tabel lengkap di [File yang Dihasilkan](#-file-yang-dihasilkan).
 
 ---
 
@@ -643,7 +743,7 @@ Tidak. CLI hanya **menulis file aturan** (`.trrunner` dan adapter yang dipilih).
 <details>
 <summary><b>Apakah CLI mengirim data atau memakai telemetri?</b></summary>
 
-Tidak. CLI hanya menulis file secara lokal: tanpa dependency, tanpa request jaringan saat dijalankan, dan tanpa telemetri. CLI membaca `aturan master bawaan` lalu menulis file aturan ke disk.
+Tidak ada telemetri. Satu-satunya request jaringan adalah pengecekan versi terbaru ke registry npm (maksimal sekali per hari, di-cache di `~/.config/trrunner/`); jika offline, pengecekan dilewati. CLI membaca `aturan master bawaan` lalu menulis file aturan ke disk.
 </details>
 
 <details>
@@ -673,7 +773,7 @@ Pastikan terminal mendukung raw mode. Jika tidak (mis. terminal IDE atau CI), wi
 <details>
 <summary><b>AI tetap tidak mengikuti aturan. Apa yang salah?</b></summary>
 
-Pastikan `.trrunner` berada di **root project**. Beberapa agen hanya membaca file adapter spesifik (mis. `.cursorrules` atau `.github/copilot-instructions.md`), jadi pasang adapter yang sesuai. Setelah itu, mulai sesi/chat baru agar agen membaca ulang konteks.
+Pastikan `.trrunner` dan `AGENTS.md` berada di **root project** dan Anda membuka folder itu sebagai workspace. Beberapa agen hanya membaca file miliknya sendiri, jadi pasang adapter yang sesuai (mis. Claude, Gemini, Cursor). Mulai sesi/chat baru agar agen memuat ulang instruksi, lalu cek apakah baris *"TRrunner aktif"* muncul. Instruksi ini dibaca sebagai konteks, bukan paksaan teknis, jadi kepatuhan tetap bergantung pada model AI.
 </details>
 
 <details>
@@ -707,12 +807,12 @@ Tidak. CLI hanya menulis file aturan. Flutter SDK dibutuhkan untuk mengembangkan
 Kontribusi sangat terbuka — baik untuk aturan, adapter baru, maupun perbaikan CLI.
 
 1. Fork repository dan buat branch terpisah.
-2. Ubah aturan di `rules.mjs` (sumber otoritatif) atau kode CLI di `trrunner/`.
+2. Ubah aturan di `RULES_CODINGbyTheRabdal.txt` lalu jalankan `npm run sync-rules`, atau ubah kode CLI di `Universal Flutter Expert Skill TRrunner/`.
 3. Jaga `SKILL.md` dan `references/` tetap selaras sebagai dokumentasi pendukung.
 4. Uji CLI secara manual pada project Flutter percobaan — jangan mengandalkan file generated.
 5. Buka pull request dengan ringkasan perubahan, alasan, dan dampaknya.
 
-> Jangan mengubah isi `trrunner/resources/` secara manual; folder itu dibuat ulang oleh `prepare-package.mjs` saat `npm pack`.
+> Jangan mengubah `rules.mjs` secara manual; file itu dibuat ulang dari `RULES_CODINGbyTheRabdal.txt` oleh `npm run sync-rules` dan otomatis saat `npm pack`.
 
 Jika menemukan bug atau ingin mengusulkan aturan baru, buka [issue](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues) terlebih dahulu agar solusinya bisa didiskusikan.
 

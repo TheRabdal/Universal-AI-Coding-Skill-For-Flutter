@@ -1,6 +1,6 @@
 {
   "name": "trrunner",
-  "version": "1.2.2",
+  "version": "1.4.0",
   "description": "Generate satu file .trrunner dari aturan master bawaan TRrunner — bisa dibaca oleh AI mana pun.",
   "type": "module",
   "bin": {
@@ -13,16 +13,35 @@
     "index.mjs",
     "i18n.mjs",
     "ui.mjs",
+    "wizard.mjs",
+    "uninstall.mjs",
+    "anti-ai-wizard.mjs",
+    "anti-ai-rules.mjs",
+    "anti-ai.mjs",
+    "status.mjs",
+    "prompts.mjs",
     "builder.mjs",
     "adapters.mjs",
+    "instructions.mjs",
+    "paths.mjs",
+    "targets.mjs",
+    "claude-settings.mjs",
+    "scan.mjs",
+    "scan-rules.mjs",
+    "scan-cli.mjs",
+    "scan-wizard.mjs",
+    "spinner.mjs",
+    "prompts-fallback.mjs",
+    "references.mjs",
+    "references/*.md",
     "installer.mjs",
     "update.mjs",
     "prepare-package.mjs",
-    "rules.mjs",
-    "resources"
+    "rules.mjs"
   ],
   "scripts": {
     "test": "node index.mjs --help",
+    "sync-rules": "node prepare-package.mjs --sync",
     "prepack": "node prepare-package.mjs",
     "postpack": "node prepare-package.mjs --clean"
   },
@@ -38,7 +57,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter.git",
-    "directory": "trrunner"
+    "directory": "Universal Flutter Expert Skill TRrunner"
   },
   "homepage": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter#readme",
   "bugs": "https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/issues",

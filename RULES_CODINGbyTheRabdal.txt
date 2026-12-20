@@ -5,7 +5,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 ## 1. Tujuan dan Cakupan
 
 * Dokumen ini menjadi pedoman bagi AI saat membaca, menganalisis, membuat, atau mengubah kode dalam sebuah project.
-* Tentukan apakah project termasuk kategori tugas atau enterprise. Project enterprise wajib mematuhi bagian 20 sampai 30; jika bertentangan dengan bagian lain, yang lebih ketat berlaku.
+* Tentukan apakah project termasuk kategori tugas atau enterprise (definisi di bagian 4.1). Project enterprise wajib mematuhi bagian 20 sampai 30; jika bertentangan dengan bagian lain, yang lebih ketat berlaku.
 * Ikuti arsitektur, struktur folder, package, dan konvensi yang benar-benar digunakan project.
 * Pahami kebutuhan serta batasan perubahan sebelum melakukan modifikasi.
 * Minta klarifikasi apabila ada konteks penting yang belum tersedia.
@@ -38,13 +38,13 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 ### 2.2 File Hasil Generate
 
-* Jangan mengedit file hasil generate secara manual, seperti *.g.dart dan *.freezed.dart. Ubah file sumbernya.
-* AI hanya boleh menjalankan build_runner atau code generator setelah mendapat persetujuan pengguna.
+* Jangan mengedit file hasil generate secara manual, seperti `*.g.dart` dan `*.freezed.dart`. Ubah file sumbernya.
+* AI hanya boleh menjalankan `build_runner` atau code generator setelah mendapat persetujuan pengguna.
 
 ### 2.3 Versi SDK dan Dependency
 
 * Jangan menambah, upgrade, atau downgrade Flutter SDK, Dart SDK, maupun dependency tanpa persetujuan pengguna.
-* Jangan mengubah pubspec.lock secara manual.
+* Jangan mengubah `pubspec.lock` secara manual.
 
 ### 2.4 Konvensi Project
 
@@ -53,19 +53,19 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 ### 2.5 Konfigurasi Platform
 
-* Perubahan AndroidManifest.xml, Info.plist, file Gradle, dan permission wajib dikonfirmasi terlebih dahulu.
+* Perubahan `AndroidManifest.xml`, `Info.plist`, file Gradle, dan permission wajib dikonfirmasi terlebih dahulu.
 
 ### 2.6 Multi-line Code Style
 
 * Satu baris hanya berisi satu statement atau satu deklarasi.
-* Semua blok (if, else, for, while, try, catch, function, method, class) wajib dipecah ke beberapa baris dan memakai {} jika sintaksnya mendukung.
+* Semua blok (if, else, for, while, try, catch, function, method, class) wajib dipecah ke beberapa baris dan memakai `{}` jika sintaksnya mendukung.
 * Object, map, list, parameter, dan argument dengan lebih dari satu item ditulis satu item per baris.
 * Gunakan trailing comma pada item terakhir jika bahasanya mendukung.
 * Method chaining dengan lebih dari satu pemanggilan dipecah per baris.
 * Kondisi panjang dan ternary dipecah per baris. Ternary bersarang dilarang.
 * Beri satu baris kosong antar blok logic. Jangan menambahkan baris kosong berlebihan.
 * Terapkan pada kode baru atau kode yang diminta untuk diubah. Jangan memformat ulang file lain tanpa persetujuan.
-* Ikuti formatter project. Jika aturan di bagian ini bertentangan dengan hasil dart format, ikuti dart format.
+* Ikuti formatter project. Jika aturan di bagian ini bertentangan dengan hasil `dart format`, ikuti `dart format`.
 
 ## 3. Alur Kerja AI
 
@@ -84,7 +84,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 * AI hanya boleh menjalankan tindakan tersebut dengan persetujuan eksplisit sesuai cakupannya. Test mengikuti bagian 11.2.
 * Tanpa persetujuan, AI hanya boleh menganalisis kode, meninjau perubahan, dan menyiapkan rekomendasi atau perintah test.
 * AI tidak boleh mengklaim build, run, atau test berhasil jika belum benar-benar dijalankan.
-* AI tidak boleh menjalankan flutter analyze. Pemeriksaan tersebut dijalankan manual oleh pemilik project.
+* AI tidak boleh menjalankan `flutter analyze`. Pemeriksaan tersebut dijalankan manual oleh pemilik project.
 * Jangan menimpa atau mengubah pekerjaan manual yang belum dikonfirmasi.
 * Jika file target tidak ditemukan atau dampak perubahan tidak jelas, hentikan proses dan tanyakan kepada pengguna.
 
@@ -123,47 +123,130 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 * Jangan membuat layer atau interface yang tidak memberikan manfaat nyata.
 * Hindari dependensi antar-layer yang tidak diperlukan.
 
+### 4.3 Struktur Folder Modular
+
+* Struktur ini menjadi standar untuk project Flutter baru. Project yang sudah memakai struktur lain tetap mengikuti strukturnya; migrasi ke struktur ini wajib mendapat persetujuan pengguna.
+* Bentuk dasarnya:
+
+```
+lib/
+├── core/
+│   ├── <state_management>/
+│   ├── utils/
+│   ├── widgets/
+│   └── core.dart
+├── modules/
+│   ├── <fitur>/
+│   │   ├── <state_management>/
+│   │   ├── models/
+│   │   ├── screens/
+│   │   │   ├── <fitur>_page.dart
+│   │   │   └── screens.dart
+│   │   ├── services/
+│   │   ├── widgets/
+│   │   └── <fitur>.dart
+│   └── modules.dart
+├── packages/
+│   └── packages.dart
+└── main.dart
+```
+
+* `<state_management>` adalah satu folder sesuai state management project: `provider/`, `bloc/`, `riverpod/`, atau `getx/` (bagian 5). Jangan membuat folder state management yang tidak dipakai.
+* `core/` hanya berisi kode yang dipakai lebih dari satu modul: state global (mis. auth, tema, koneksi), `utils/` (konstanta, helper, extension, konfigurasi), dan `widgets/` (widget yang dipakai ulang lintas modul).
+* `modules/` berisi satu folder per fitur dengan nama snake_case, misalnya `login`, `product`, `setting`, `splash`.
+* Isi folder modul:
+  * `<state_management>/`: state milik fitur tersebut.
+  * `models/`: model data fitur, immutable (bagian 4.2).
+  * `screens/`: halaman fitur dengan akhiran `_page.dart`, misalnya `login_page.dart`.
+  * `services/`: akses data fitur (repository, datasource, pemanggilan API).
+  * `widgets/`: widget yang hanya dipakai di fitur tersebut.
+* Jika project memakai lapisan domain atau Use Case (bagian 4.2), tambahkan folder `usecases/` di dalam modul. Jangan menambah folder lain di modul tanpa persetujuan pengguna.
+* Buat hanya subfolder yang benar-benar dipakai. Jangan membuat folder kosong.
+* Setiap folder memiliki file barrel bernama sama dengan foldernya, misalnya `screens/screens.dart`, `models/models.dart`, `login/login.dart`, `modules/modules.dart`, dan `core/core.dart`.
+* File barrel hanya berisi baris `export`, tanpa kode lain.
+* Barrel modul (`<fitur>.dart`) mengekspor barrel subfoldernya. `modules.dart` mengekspor barrel semua modul. `core.dart` mengekspor barrel di dalam `core/`.
+* `packages/packages.dart` adalah pintu import tunggal. Isinya hanya `export`: package pihak ketiga yang dipakai luas (mis. `provider`, `flutter_bloc`, `dio`) dan barrel aplikasi (`core/core.dart`, `modules/modules.dart`). Penambahan package tetap mengikuti bagian 2.3.
+* Aturan path di file barrel:
+  * Export ke file atau folder di bawah barrel itu sendiri memakai path relatif, misalnya `export 'login_page.dart';` dan `export 'login/login.dart';`.
+  * Export ke barrel di folder lain memakai path package, misalnya `export 'package:<app>/modules/modules.dart';`.
+  * Jangan memakai path `../`.
+* File Dart di `lib/` cukup memakai satu import: `import 'package:<app>/packages/packages.dart';`. Import tambahan hanya untuk kebutuhan khusus, misalnya `show`/`hide` saat ada nama yang bentrok.
+* Barrel di dalam `core/` dan `modules/` tidak boleh me-re-export `packages.dart`, agar tidak terjadi export melingkar.
+* Arah dependensi: `modules/` boleh memakai `core/`. Kode di `core/` tidak boleh memakai class atau fungsi dari `modules/`, walaupun terlihat lewat `packages.dart`.
+* Satu modul tidak boleh memakai isi internal modul lain. Gunakan `core/`, kontrak yang jelas, atau navigasi berbasis route.
+* Hindari nama yang bentrok saat di-export.
+* Contoh, dengan `<app>` adalah nama package di `pubspec.yaml`:
+
+```dart
+// lib/modules/login/screens/screens.dart
+export 'login_page.dart';
+
+// lib/modules/login/login.dart
+export 'models/models.dart';
+export 'provider/provider.dart';
+export 'screens/screens.dart';
+export 'services/services.dart';
+export 'widgets/widgets.dart';
+
+// lib/modules/modules.dart
+export 'login/login.dart';
+export 'product/product.dart';
+
+// lib/packages/packages.dart
+export 'package:flutter/material.dart';
+export 'package:provider/provider.dart';
+export 'package:<app>/core/core.dart';
+export 'package:<app>/modules/modules.dart';
+
+// lib/modules/login/screens/login_page.dart
+import 'package:<app>/packages/packages.dart';
+```
+
+* Baris `// lib/...` pada contoh di atas hanya penanda lokasi file, bukan komentar yang ditulis di kode.
+* `main.dart` hanya berisi bootstrap: inisialisasi, registrasi dependency, dan `runApp`. Logic fitur tidak boleh ada di `main.dart`.
+* Batas 300 baris per file (bagian 2.1) tetap berlaku di setiap folder.
+
 ## 5. State Management
 
-* Gunakan StatelessWidget sebagai standar.
-* StatefulWidget hanya boleh untuk state dan lifecycle yang murni milik UI, seperti AnimationController, TextEditingController, FocusNode, dan ScrollController.
-* setState() hanya boleh untuk state visual lokal, bukan data aplikasi atau logic bisnis.
+* Gunakan `StatelessWidget` sebagai standar.
+* `StatefulWidget` hanya boleh untuk state dan lifecycle yang murni milik UI, seperti `AnimationController`, `TextEditingController`, `FocusNode`, dan `ScrollController`.
+* `setState()` hanya boleh untuk state visual lokal, bukan data aplikasi atau logic bisnis.
 * State aplikasi dikelola melalui state management yang digunakan project.
 * Widget bertugas membaca state dan menampilkan UI.
 * Satu domain state harus dikelola pada satu tempat.
-* Jangan menempatkan BuildContext, navigasi, SnackBar, atau dialog di dalam Provider/BLoC/Notifier/GetxController.
+* Jangan menempatkan `BuildContext`, navigasi, SnackBar, atau dialog di dalam Provider/BLoC/Notifier/GetxController.
 
 ### 5.1 Provider
 
-* Gunakan bagian ini untuk project yang menggunakan Provider.
-* Satu class Provider menangani satu domain state dan menggunakan ChangeNotifier.
+* Berlaku untuk project yang menggunakan Provider.
+* Satu class Provider menangani satu domain state dan menggunakan `ChangeNotifier`.
 * Simpan state sebagai private dan sediakan getter untuk membacanya.
 * Perubahan state dilakukan melalui method yang jelas.
-* Panggil notifyListeners() hanya ketika nilai state benar-benar berubah.
-* Jangan memanggil notifyListeners() dari build() atau getter.
+* Panggil `notifyListeners()` hanya ketika nilai state benar-benar berubah.
+* Jangan memanggil `notifyListeners()` dari `build()` atau getter.
 * Pisahkan method publik untuk aksi utama dan method private untuk proses internal.
 * Operasi asynchronous harus menangani loading, success, dan error.
-* Gunakan context.watch() untuk membaca perubahan state.
-* Gunakan context.read() untuk menjalankan aksi, terutama melalui callback.
+* Gunakan `context.watch()` untuk membaca perubahan state.
+* Gunakan `context.read()` untuk menjalankan aksi, terutama melalui callback.
 * Daftarkan Provider pada cakupan yang tepat.
-* Jangan membuat instance Provider baru di dalam build().
+* Jangan membuat instance Provider baru di dalam `build()`.
 * Jangan menyimpan data sensitif tanpa perlindungan yang sesuai.
 
 ### 5.2 BLoC
 
-* Gunakan bagian ini hanya untuk project yang memang menggunakan BLoC.
-* Gunakan BlocBuilder untuk membangun UI berdasarkan perubahan state.
-* Gunakan BlocListener untuk efek satu kali, seperti navigasi, SnackBar, atau dialog.
-* Gunakan BlocConsumer apabila satu bagian UI membutuhkan builder dan listener sekaligus.
-* Gunakan buildWhen atau listenWhen apabila diperlukan untuk membatasi pemanggilan.
-* Jangan menjalankan aksi bisnis atau memanggil add() dari builder.
-* Jangan menyimpan BuildContext di dalam BLoC.
+* Berlaku untuk project yang menggunakan BLoC.
+* Gunakan `BlocBuilder` untuk membangun UI berdasarkan perubahan state.
+* Gunakan `BlocListener` untuk efek satu kali, seperti navigasi, SnackBar, atau dialog.
+* Gunakan `BlocConsumer` apabila satu bagian UI membutuhkan builder dan listener sekaligus.
+* Gunakan `buildWhen` atau `listenWhen` apabila diperlukan untuk membatasi pemanggilan.
+* Jangan menjalankan aksi bisnis atau memanggil `add()` dari builder.
+* Jangan menyimpan `BuildContext` di dalam BLoC.
 * Sediakan state yang relevan, seperti loading, success, error, dan empty.
 * Pisahkan tanggung jawab antara pengelolaan state dan tampilan UI.
 
 ### 5.3 Riverpod
 
-* Gunakan bagian ini untuk project yang menggunakan Riverpod.
+* Berlaku untuk project yang menggunakan Riverpod.
 * Gunakan `ConsumerWidget` atau `Consumer` sebagai standar (`ConsumerStatefulWidget` hanya untuk state dan lifecycle yang murni milik UI).
 * Gunakan `ref.watch()` di `build()` untuk membaca state, `ref.read()` hanya di callback untuk menjalankan aksi, dan `ref.listen()` di UI untuk efek satu kali (navigasi, SnackBar, dialog).
 * Gunakan `Notifier` atau `AsyncNotifier` (atau `StateNotifier` jika kode existing memakainya) untuk state kompleks, dan tangani `AsyncValue` (`loading`, `data`, `error`) dengan jelas.
@@ -171,7 +254,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 ### 5.4 GetX
 
-* Gunakan bagian ini untuk project yang menggunakan GetX.
+* Berlaku untuk project yang menggunakan GetX.
 * Gunakan `StatelessWidget` atau `GetView<T>` dengan `Obx` atau `GetBuilder` (hindari `StatefulWidget` untuk data aplikasi).
 * Satu `GetxController` menangani satu domain state; bersihkan stream, timer, dan resource di `onClose()`.
 * Dilarang memanggil `Get.to()`, `Get.snackbar()`, `Get.dialog()`, atau menyimpan `BuildContext` di dalam `GetxController`; efek UI tetap ditangani di layer UI.
@@ -180,7 +263,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 ## 6. UI dan Layout
 
 * Pertahankan konsistensi desain dan pola layout yang sudah digunakan project.
-* Gunakan const jika memungkinkan dan tepat.
+* Gunakan `const` jika memungkinkan dan tepat.
 * Pastikan layout dapat menyesuaikan ukuran layar mobile maupun web apabila keduanya menjadi target project.
 * Sediakan tampilan loading, error, dan empty ketika kondisi tersebut mungkin terjadi.
 * Perhatikan aksesibilitas: semantics, kontras warna, dan ukuran area interaksi yang memadai.
@@ -197,9 +280,9 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 ## 8. Animasi
 
-* Utamakan animasi implisit, seperti AnimatedContainer, AnimatedOpacity, AnimatedSwitcher, dan AnimatedCrossFade.
-* Gunakan AnimationController hanya jika memang diperlukan.
-* Controller dan lifecycle animasi boleh dikelola di StatefulWidget sesuai bagian 5, bukan di class state management.
+* Utamakan animasi implisit, seperti `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, dan `AnimatedCrossFade`.
+* Gunakan `AnimationController` hanya jika memang diperlukan.
+* Controller dan lifecycle animasi boleh dikelola di `StatefulWidget` sesuai bagian 5, bukan di class state management.
 * Pastikan controller dibersihkan dengan benar.
 * Hindari animasi yang menyebabkan rebuild berlebihan.
 * Evaluasi package animasi pihak ketiga sebelum menambahkannya, terutama dari sisi kebutuhan, pemeliharaan, dan keamanan.
@@ -241,7 +324,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 * Berlaku untuk Unit, Widget, Integration Test, Test Suite, serta perintah atau tool apa pun yang memicu pengujian otomatis.
 * Sebelum menjalankan, jelaskan jenis test, cakupan (file, modul, fitur), dan perintahnya, lalu minta persetujuan eksplisit.
-* Tidak ada jawaban, persetujuan tersirat, atau jawaban ambigu bukan izin.
+* Diam (tidak ada jawaban), persetujuan tersirat, atau jawaban ambigu bukan izin.
 * Persetujuan hanya berlaku untuk jenis dan cakupan yang dijelaskan. Perluasan wajib meminta persetujuan baru.
 * Persetujuan test tidak mencakup build, menjalankan aplikasi, deployment, atau perubahan konfigurasi.
 * AI tidak boleh menyatakan test lulus jika belum dijalankan dan hasilnya belum tersedia.
@@ -251,14 +334,14 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 * Secret hanya disimpan di backend (secret manager), tidak di source code, repository, file env, --dart-define, atau aset aplikasi.
 * Otorisasi dan validasi wajib dilakukan di server, bukan hanya di aplikasi.
 * Simpan token dan kredensial pengguna di secure storage, dan hapus saat logout.
-* Gunakan HTTPS/TLS. Jangan bypass validasi sertifikat (misalnya badCertificateCallback yang selalu true).
+* Gunakan HTTPS/TLS. Jangan bypass validasi sertifikat (misalnya `badCertificateCallback` yang selalu true).
 * Validasi input pengguna dan data yang diterima dari API.
 * Terapkan hak akses minimum yang diperlukan.
 * Jangan mencatat token, password, atau data pribadi ke dalam log.
 * Kumpulkan dan kirim data pribadi hanya jika diperlukan serta sesuai kebijakan privasi.
 * Evaluasi dependency dari sisi keamanan dan pemeliharaan sebelum menambahkannya.
 * Key yang memang ikut di aplikasi, seperti Firebase API key, bukan secret. Batasi penggunaannya dan lindungi data dengan rules.
-* Keystore, key.properties, .env, dan file kredensial wajib masuk .gitignore.
+* Keystore, `key.properties`, `.env`, dan file kredensial wajib masuk `.gitignore`.
 * Jika secret terlanjur ter-push, beri tahu pengguna agar segera menggantinya.
 
 ### 12.1 Database Wajib Dikunci
@@ -278,9 +361,9 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 #### 12.1.2 Database Lokal
 
-* Data sensitif di database lokal wajib dienkripsi, misalnya dengan SQLCipher untuk SQLite atau HiveAesCipher untuk Hive.
+* Data sensitif di database lokal wajib dienkripsi, misalnya dengan `SQLCipher` untuk SQLite atau `HiveAesCipher` untuk Hive.
 * Kunci enkripsi dibuat acak per perangkat dan disimpan di secure storage. Dilarang hardcode.
-* Jangan menyimpan token, password, atau data pribadi di SharedPreferences.
+* Jangan menyimpan token, password, atau data pribadi di `SharedPreferences`.
 * Untuk target web, hindari menyimpan data sensitif di browser.
 * Penambahan package enkripsi wajib mendapat persetujuan pengguna.
 
@@ -289,6 +372,25 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 * AI tidak boleh melonggarkan rules atau policy untuk mengatasi error akses.
 * AI tidak boleh deploy rules, menjalankan migrasi, atau mengubah data database tanpa persetujuan eksplisit pengguna.
 * Jika mengenkripsi database yang sudah berisi data, AI wajib menjelaskan rencana migrasi dan risiko kehilangan data sebelum mengubah kode.
+
+### 12.2 Anti Kebocoran Secret, API Key, dan Script
+
+* Semua yang ikut di aplikasi (kode Dart, aset, `.env` yang dibundel, `--dart-define`, `web/`) dapat dibaca orang lain lewat dekompilasi. Obfuscation hanya mempersulit, bukan mengamankan.
+* Sebelum menulis kode yang memakai key, AI wajib mengelompokkannya:
+  * Key publik klien (Firebase API key, Supabase anon/publishable key, Maps key yang dibatasi) boleh ada di aplikasi, dengan pembatasan (package name/SHA, bundle ID, domain) dan data dilindungi rules/RLS.
+  * Secret (service_role, secret key payment, API key AI/LLM, SMTP, private key, JWT signing secret, password database, token admin) dilarang ada di aplikasi. Panggil lewat backend atau serverless function yang menyimpan secret tersebut.
+* Jika sumber key tidak jelas, anggap sebagai secret dan tanyakan ke pengguna.
+* AI dilarang menulis nilai key atau kredensial asli di kode, test, dokumentasi, contoh, commit message, maupun chat. Gunakan placeholder seperti `<API_KEY>` dan file contoh (`.env.example`, `env/example.json`) tanpa nilai asli.
+* Jika AI menemukan secret di kode, log, atau chat: jangan ulangi nilainya secara utuh (samarkan, mis. `sk-****abcd`), beri tahu pengguna agar menggantinya (rotate), lalu usulkan pemindahan ke backend.
+* Dilarang mencetak secret, token, header Authorization, cookie, atau body request/response yang memuat kredensial lewat `print`, `debugPrint`, `log`, logger, Alice export, atau crash reporting.
+* Pesan error ke pengguna tidak boleh membuka detail internal: stack trace, query, endpoint internal, atau nama tabel.
+* Script dan logic sensitif tidak boleh ada di aplikasi: script admin, seed atau migrasi yang memuat kredensial, kode Cloud Functions/Edge Functions yang memegang secret, perhitungan harga atau saldo, dan validasi otorisasi. Tempatkan di backend atau repository server terpisah.
+* File `.gitignore` wajib mencakup minimal: `.env`, `.env.*` (kecuali `.env.example`), `*.jks`, `*.keystore`, `key.properties`, `*.p8`, `*.p12`, `*.mobileprovision`, `service-account*.json`, `*-adminsdk-*.json`, dan folder symbols hasil `--split-debug-info`.
+* Sebelum membuat file yang berisi kredensial, AI wajib memastikan file itu sudah tercakup `.gitignore`. Jika belum, tambahkan pola ke `.gitignore` terlebih dahulu atau minta pengguna melakukannya.
+* Debug symbols dan source map tidak boleh dipublikasikan. Simpan secara privat per versi rilis.
+* Build web: jangan menaruh secret di `web/index.html`, konfigurasi web, atau aset, karena semuanya publik.
+* Dependency yang mengirim data ke endpoint tidak dikenal dilarang. Periksa dulu sebelum menambahkannya (bagian 23).
+* Pindai secret sebelum commit dengan `npx trrunner scan`, atau pasang pre-commit hook dengan `npx trrunner scan --hook-on`. AI hanya boleh menjalankan pemindaian, memasang hook, atau menambah pemindai lain (mis. gitleaks) dengan persetujuan pengguna.
 
 ## 13. Logging dan Observability
 
@@ -332,35 +434,35 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 * Gunakan `context.select()`, `Selector`, `BlocSelector`, atau `ref.select()` jika widget hanya membutuhkan sebagian state.
 * Letakkan `context.watch()`, `Consumer`, `BlocBuilder`, atau `Obx` sedekat mungkin dengan widget terkecil yang berubah.
-* Gunakan parameter child pada Consumer, Selector, dan AnimatedBuilder untuk bagian yang tidak berubah.
+* Gunakan parameter `child` pada `Consumer`, `Selector`, dan `AnimatedBuilder` untuk bagian yang tidak berubah.
 * Pecah UI menjadi class widget, bukan method yang mengembalikan widget.
-* Gunakan const jika memungkinkan.
+* Gunakan `const` jika memungkinkan.
 
 ### 14.3 Method build()
 
-* Jangan melakukan parsing, sorting, filtering data besar, atau I/O di build().
-* Jangan membuat Future, Stream, atau controller di build().
+* Jangan melakukan parsing, sorting, filtering data besar, atau I/O di `build()`.
+* Jangan membuat Future, Stream, atau controller di `build()`.
 * Hitung data turunan di layer state management saat data sumber berubah.
 
 ### 14.4 List dan Gambar
 
-* Gunakan ListView.builder, GridView.builder, atau Sliver untuk list panjang atau dinamis.
-* Gunakan itemExtent atau prototypeItem jika tinggi item seragam.
-* Hindari shrinkWrap: true dan IntrinsicHeight/IntrinsicWidth pada list panjang.
+* Gunakan `ListView.builder`, `GridView.builder`, atau `Sliver` untuk list panjang atau dinamis.
+* Gunakan `itemExtent` atau `prototypeItem` jika tinggi item seragam.
+* Hindari `shrinkWrap: true` dan `IntrinsicHeight`/`IntrinsicWidth` pada list panjang.
 * Gunakan pagination untuk data besar dari API.
-* Sesuaikan ukuran decode gambar dengan ukuran tampil melalui cacheWidth atau cacheHeight.
+* Sesuaikan ukuran decode gambar dengan ukuran tampil melalui `cacheWidth` atau `cacheHeight`.
 
 ### 14.5 Rendering dan Animasi
 
-* Untuk animasi opacity, gunakan AnimatedOpacity atau FadeTransition, bukan mengubah Opacity per frame.
-* Batasi clipping, shadow, blur, dan efek yang memicu saveLayer, terutama di dalam list.
-* Gunakan RepaintBoundary hanya jika DevTools menunjukkan repaint berlebihan.
+* Untuk animasi opacity, gunakan `AnimatedOpacity` atau `FadeTransition`, bukan mengubah `Opacity` per frame.
+* Batasi clipping, shadow, blur, dan efek yang memicu `saveLayer`, terutama di dalam list.
+* Gunakan `RepaintBoundary` hanya jika DevTools menunjukkan repaint berlebihan.
 
 ### 14.6 Async dan Resource
 
-* Pindahkan komputasi berat ke compute() atau Isolate.run(). Di web, compute() tetap berjalan di main thread dan Isolate.run() tidak didukung.
+* Pindahkan komputasi berat ke `compute()` atau `Isolate.run()`. Di web, `compute()` tetap berjalan di main thread dan `Isolate.run()` tidak didukung.
 * Gunakan debounce untuk pencarian dan input yang memicu request.
-* Bersihkan controller, subscription, dan timer melalui dispose(), close(), onClose(), atau ref.onDispose().
+* Bersihkan controller, subscription, dan timer melalui `dispose()`, `close()`, `onClose()`, atau `ref.onDispose()`.
 * Inisialisasi hanya kebutuhan penting sebelum frame pertama.
 
 ### 14.7 Pengukuran
@@ -392,13 +494,15 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 * Jangan menaruh state aplikasi atau logic bisnis di widget, atau logic UI di state management (bagian 5).
 * Jangan mengakses datasource langsung dari UI.
+* Jangan menaruh kode fitur di `core/` atau `main.dart`, dan jangan mengimpor isi internal modul lain (bagian 4.3).
 * Jangan menulis if bersarang pada kode baru atau yang diubah (bagian 2).
 * Jangan mengarang struktur project, API, package, atau file.
 * Jangan mengubah tampilan saat hanya diminta merapikan kode, atau refactor di luar permintaan.
 * Jangan menimpa pekerjaan manual, menghapus file, atau menjalankan operasi Git tanpa persetujuan.
 * Jangan menambah dependency atau mengubah konfigurasi tanpa persetujuan.
-* Jangan menjalankan flutter analyze, atau test tanpa persetujuan (bagian 11.2).
+* Jangan menjalankan `flutter analyze`, dan jangan menjalankan test tanpa persetujuan (bagian 3.1 dan 11.2).
 * Jangan membiarkan database terbuka atau melonggarkan penguncian database.
+* Jangan menaruh secret, kredensial, atau script sensitif di aplikasi, repository, log, maupun chat (bagian 12.2).
 * Jangan mengaktifkan Alice atau floating logger di production.
 
 ## 18. Prinsip Utama
@@ -472,7 +576,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 * Minta permission hanya saat dibutuhkan, dan tangani penolakannya.
 * Lindungi layar sensitif dari screenshot atau preview jika threat model memerlukan.
 * Dependency baru wajib dicek: pemelihara, lisensi, kerentanan yang diketahui, permission, dan dependency turunannya.
-* pubspec.lock wajib di-commit. Dependency Git wajib dikunci ke commit hash.
+* `pubspec.lock` wajib di-commit. Dependency Git wajib dikunci ke commit hash.
 
 ## 24. Quality Gate Testing
 
@@ -485,7 +589,7 @@ Seluruh isi file ini (bagian 1 sampai 30) wajib dipatuhi. Baca sampai akhir sebe
 
 ## 25. CI/CD dan Branch Protection
 
-* analysis_options.yaml wajib memakai flutter_lints (atau set lint yang lebih ketat yang sudah dipakai project) serta strict-casts, strict-inference, dan strict-raw-types.
+* `analysis_options.yaml` wajib memakai `flutter_lints` (atau set lint yang lebih ketat yang sudah dipakai project) serta `strict-casts`, `strict-inference`, dan `strict-raw-types`.
 * Pipeline wajib menjalankan format check, analyze, test, coverage, secret scan, dan dependency scan. Satu gagal berarti merge ditolak.
 * Branch utama dilindungi: tanpa push langsung, minimal satu reviewer selain penulis, dua reviewer untuk auth, pembayaran, dan security rules.
 * Signing key dan kredensial CI disimpan di secret store dengan akses minimum.

@@ -1,234 +1,246 @@
-import { promises as fs, existsSync } from 'fs';
 import path from 'path';
-import { HOME_DIR } from './builder.mjs';
+import {
+  pointer,
+  SKILL_FIELDS,
+  upsertSharedFile,
+  withFrontmatter,
+  writeOwnedFile,
+} from './instructions.mjs';
+import { installReminderHook, settingsPath } from './claude-settings.mjs';
+import { installReferences, referenceIndex, referencePaths } from './references.mjs';
+import {
+  agentsPaths,
+  hook,
+  claudeImport,
+  claudeMdPath,
+  geminiImport,
+  geminiMdPath,
+  opencodeDir,
+  owned,
+  shared,
+  skillPath,
+} from './paths.mjs';
 
-function buildSummaryRule(header, lang, scope, aiLangName) {
-  const targetLang = aiLangName || (lang === 'en' ? 'English' : 'Bahasa Indonesia');
-  const langNote = lang === 'id'
-    ? '- Bahasa percakapan: Seluruh percakapan, penjelasan, dan laporan WAJIB dalam Bahasa Indonesia.'
-    : `- Language: Conduct all conversations, explanations, and reports in ${targetLang}.`;
-
-  return `${header}
-# Scope: ${scope.toUpperCase()}
-
-Anda WAJIB mematuhi seluruh aturan coding Flutter di file .trrunner.
-
-Ringkasan Aturan:
-${langNote}
-- Standar StatelessWidget (StatefulWidget hanya untuk state/lifecycle murni UI; setState hanya untuk state visual lokal).
-- Project tugas: Provider default; enterprise: BLoC/Riverpod sesuai kebutuhan; project existing wajib mengikuti state management yang sudah dipakai (termasuk GetX tanpa navigasi/dialog di controller); jangan campur di satu domain.
-- Terapkan alur UI -> State Management -> UseCase -> Repository -> DataSource bila project memakai arsitektur berlapis.
-- Anti-slop aktif: Kode sederhana, maksimal 300 baris/file, tanpa komentar selain doc comment (///) pada API publik, tanpa if bersarang (guard clause/switch/pisahkan method; rantai else if diperbolehkan).
-- Gaya multi-line: Satu statement per baris, blok memakai {}, object/list/parameter multi-item satu per baris, tanpa ternary bersarang.
-- Alur bila project memakai arsitektur berlapis: UI -> State Management -> Repository -> Data Source, tambahkan Use Case bila logic kompleks/berulang atau diwajibkan.
-- Keamanan: Zero hardcoded secrets, kunci database (Firebase default-deny, Supabase RLS, enkripsi DB lokal), gunakan secure storage (contoh: flutter_secure_storage).
-- Batasan Eksekusi: AI tidak boleh menjalankan project, build, atau run tanpa persetujuan eksplisit; flutter analyze selalu manual; Test Automation & Security Audit wajib izin eksplisit pengguna.
-
-Aturan lengkap tersedia di: .trrunner
-`;
+function skillContent(ctx) {
+  return withFrontmatter(SKILL_FIELDS, `${referenceIndex(ctx.lang)}${ctx.content}`);
 }
 
-async function writeSingleFile(filePath, content) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, content, 'utf-8');
-  return [filePath];
+async function writeShared(entries, body) {
+  const results = [];
+  for (const entry of entries) {
+    results.push(...await upsertSharedFile(entry.path, body));
+  }
+
+  return results;
 }
 
 export const ADAPTERS = {
-  cursor: {
-    id: 'cursor',
-    icon: '[CUR]',
-    name: 'Cursor (.cursorrules)',
-    desc: 'Aturan otomatis untuk Cursor AI IDE',
-    install: (targetRoot, _content, lang, scope, aiLangName) =>
-      writeSingleFile(
-        path.join(targetRoot, '.cursorrules'),
-        buildSummaryRule('# .cursorrules - TRrunner Flutter Standards', lang, scope, aiLangName),
-      ),
+  universal: {
+    icon: '[ALL]',
+    name: 'Universal Master (.trrunner)',
+    paths: (root) => [owned(path.join(root, '.trrunner'))],
+    install: (ctx) => writeOwnedFile(path.join(ctx.targetRoot, '.trrunner'), ctx.content),
+  },
+  agents: {
+    icon: '[AGT]',
+    name: 'AGENTS.md (Codex, Cursor, Copilot, Windsurf, Kiro, OpenCode, Antigravity)',
+    paths: agentsPaths,
+    install: (ctx) => writeShared(agentsPaths(ctx.targetRoot), pointer(ctx)),
   },
   claude: {
-    id: 'claude',
     icon: '[CLA]',
-    name: 'Claude (CLAUDE.md & .claude/skills/)',
-    desc: 'Aturan kerja untuk Claude Code terminal & desktop',
-    async install(targetRoot, content, lang, scope, aiLangName) {
-      const md = await writeSingleFile(
-        path.join(targetRoot, 'CLAUDE.md'),
-        buildSummaryRule('# CLAUDE.md - TRrunner Flutter Standards', lang, scope, aiLangName),
+    name: 'Claude Code (CLAUDE.md + @import .trrunner)',
+    desc: 'CLAUDE.md memuat .trrunner; hook mengingatkan aturan di setiap prompt',
+    paths: (root) => [
+      shared(claudeMdPath(root)),
+      owned(skillPath(root, '.claude')),
+      ...referencePaths(root, '.claude'),
+      hook(settingsPath(root)),
+    ],
+    install: async (ctx) => [
+      ...await upsertSharedFile(
+        claudeMdPath(ctx.targetRoot),
+        pointer(ctx, claudeImport(ctx.targetRoot)),
+      ),
+      ...await writeOwnedFile(
+        skillPath(ctx.targetRoot, '.claude'),
+        skillContent(ctx),
+      ),
+      ...await installReferences(ctx.targetRoot, '.claude'),
+      ...await installReminderHook(settingsPath(ctx.targetRoot), ctx.lang),
+    ],
+  },
+  cursor: {
+    icon: '[CUR]',
+    name: 'Cursor (.cursor/rules/trrunner.mdc)',
+    desc: 'Rule alwaysApply berisi direktif + bundel penuh',
+    projectOnly: true,
+    paths: (root) => [
+      owned(path.join(root, '.cursor', 'rules', 'trrunner.mdc')),
+      owned(path.join(root, '.cursorrules')),
+    ],
+    install: async (ctx) => {
+      const filePath = path.join(ctx.targetRoot, '.cursor', 'rules', 'trrunner.mdc');
+
+      const fields = {
+        description: 'TRrunner Flutter coding rules',
+        alwaysApply: 'true',
+      };
+      return writeOwnedFile(
+        filePath,
+        withFrontmatter(fields, `${pointer(ctx)}\n${ctx.content}`),
       );
-      const skill = await writeSingleFile(
-        path.join(targetRoot, '.claude', 'skills', 'universal-ai-coding', 'SKILL.md'),
-        content,
-      );
-      return [...md, ...skill];
     },
   },
   vscode: {
-    id: 'vscode',
     icon: '[VSC]',
-    name: 'GitHub Copilot & VS Code (.github/copilot-instructions.md)',
-    desc: 'Workspace instructions resmi untuk GitHub Copilot',
-    install: (targetRoot, _content, lang, scope, aiLangName) =>
-      writeSingleFile(
-        path.join(targetRoot, '.github', 'copilot-instructions.md'),
-        buildSummaryRule('# GitHub Copilot Custom Instructions - TRrunner', lang, scope, aiLangName),
+    name: 'GitHub Copilot (.github/copilot-instructions.md)',
+    desc: 'Instruksi repository + instruksi untuk semua file (applyTo **)',
+    projectOnly: true,
+    paths: (root) => [
+      shared(path.join(root, '.github', 'copilot-instructions.md')),
+      owned(path.join(root, '.github', 'instructions', 'trrunner.instructions.md')),
+    ],
+    install: async (ctx) => [
+      ...await upsertSharedFile(
+        path.join(ctx.targetRoot, '.github', 'copilot-instructions.md'),
+        pointer(ctx),
       ),
+      ...await writeOwnedFile(
+        path.join(ctx.targetRoot, '.github', 'instructions', 'trrunner.instructions.md'),
+        withFrontmatter({ applyTo: '"**"' }, pointer(ctx)),
+      ),
+    ],
   },
   gemini: {
-    id: 'gemini',
     icon: '[GEM]',
-    name: 'Google Antigravity & Gemini CLI (.gemini/skills/)',
-    desc: 'Skill resmi untuk Antigravity IDE & Gemini CLI',
-    install: (targetRoot, content) =>
-      writeSingleFile(path.join(targetRoot, '.gemini', 'skills', 'universal-ai-coding', 'SKILL.md'), content),
+    name: 'Gemini CLI & Antigravity (GEMINI.md + @import .trrunner)',
+    desc: 'GEMINI.md memuat .trrunner otomatis di setiap sesi',
+    paths: (root) => [
+      shared(geminiMdPath(root)),
+      owned(skillPath(root, '.gemini')),
+      ...referencePaths(root, '.gemini'),
+    ],
+    install: async (ctx) => [
+      ...await upsertSharedFile(
+        geminiMdPath(ctx.targetRoot),
+        pointer(ctx, geminiImport(ctx.targetRoot)),
+      ),
+      ...await writeOwnedFile(
+        skillPath(ctx.targetRoot, '.gemini'),
+        skillContent(ctx),
+      ),
+      ...await installReferences(ctx.targetRoot, '.gemini'),
+    ],
   },
   opencode: {
-    id: 'opencode',
     icon: '[OPC]',
-    name: 'OpenCode (.opencode/skills/ & instructions.md)',
-    desc: 'Skill & instruksi native untuk OpenCode Agent',
-    async install(targetRoot, content) {
-      const s = await writeSingleFile(path.join(targetRoot, '.opencode', 'skills', 'universal-ai-coding', 'SKILL.md'), content);
-      const i = await writeSingleFile(path.join(targetRoot, '.opencode', 'instructions.md'), content);
-      const res = [...s, ...i];
-      if (targetRoot === HOME_DIR) {
-        res.push(...await writeSingleFile(path.join(HOME_DIR, '.config', 'opencode', 'skills', 'universal-ai-coding', 'SKILL.md'), content));
-      }
-      return res;
-    },
+    name: 'OpenCode (AGENTS.md + skill)',
+    desc: 'OpenCode membaca AGENTS.md; skill ditambahkan',
+    paths: (root) => [
+      owned(skillPath(root, opencodeDir(root))),
+      ...referencePaths(root, opencodeDir(root)),
+      owned(path.join(root, '.opencode', 'instructions.md')),
+    ],
+    install: async (ctx) => [
+      ...await writeOwnedFile(
+        skillPath(ctx.targetRoot, opencodeDir(ctx.targetRoot)),
+        skillContent(ctx),
+      ),
+      ...await installReferences(ctx.targetRoot, opencodeDir(ctx.targetRoot)),
+    ],
   },
   kiro: {
-    id: 'kiro',
     icon: '[KIR]',
-    name: 'Kiro AI (.kiro/rules.md)',
-    desc: 'Aturan kerja untuk Kiro coding agent',
-    install: (targetRoot, content) => writeSingleFile(path.join(targetRoot, '.kiro', 'rules.md'), content),
-  },
-  ollama: {
-    id: 'ollama',
-    icon: '[OLL]',
-    name: 'Ollama (Modelfile.trrunner)',
-    desc: 'Modelfile siap pakai untuk local LLM (ollama create)',
-    install(targetRoot, content) {
-      const escaped = content.replace(/"""/g, "'''");
-      const modelFile = `# Modelfile - TRrunner Flutter Model\n#   ollama create trrunner-flutter -f Modelfile.trrunner\n#   ollama run trrunner-flutter\n\nFROM qwen2.5-coder:latest\n\nPARAMETER temperature 0.2\nPARAMETER top_p 0.95\n\nSYSTEM """\n${escaped}\n"""\n`;
-      return writeSingleFile(path.join(targetRoot, 'Modelfile.trrunner'), modelFile);
+    name: 'Kiro (.kiro/steering/trrunner.md)',
+    desc: 'Steering dengan inclusion always',
+    paths: (root) => [
+      owned(path.join(root, '.kiro', 'steering', 'trrunner.md')),
+      owned(path.join(root, '.kiro', 'rules.md')),
+    ],
+    install: (ctx) => {
+      const importLine = ctx.isGlobal
+        ? ''
+        : '#[[file:.trrunner]]';
+      return writeOwnedFile(
+        path.join(ctx.targetRoot, '.kiro', 'steering', 'trrunner.md'),
+        withFrontmatter({ inclusion: 'always' }, pointer(ctx, importLine)),
+      );
     },
-  },
-  router: {
-    id: 'router',
-    icon: '[RTE]',
-    name: '9router & OmniRoute (System Prompt Gateway)',
-    desc: 'Prompt sistem untuk multi-model routing gateway',
-    async install(targetRoot, content) {
-      const f1 = await writeSingleFile(path.join(targetRoot, '.omniroute', 'system-prompt.txt'), content);
-      const f2 = await writeSingleFile(path.join(targetRoot, 'trrunner-system-prompt.txt'), content);
-      return [...f1, ...f2];
-    },
-  },
-  nvidia: {
-    id: 'nvidia',
-    icon: '[NVD]',
-    name: 'Nvidia NIM & AI Workbench (.nvidia/prompt.md)',
-    desc: 'System prompt untuk Nvidia NIM & NeMo Guardrails',
-    install: (targetRoot, content) => writeSingleFile(path.join(targetRoot, '.nvidia', 'prompt.md'), content),
-  },
-  commandcode: {
-    id: 'commandcode',
-    icon: '[CNT]',
-    name: 'CommandCode & Continue.dev (.continue/rules/)',
-    desc: 'Aturan kerja untuk CommandCode & Continue extension',
-    install: (targetRoot, content) => writeSingleFile(path.join(targetRoot, '.continue', 'rules', 'trrunner.md'), content),
   },
   windsurf: {
-    id: 'windsurf',
     icon: '[WIN]',
-    name: 'Windsurf Cascade (.windsurfrules)',
-    desc: 'Aturan kerja untuk Windsurf IDE',
-    install: (targetRoot, _content, lang, scope, aiLangName) =>
-      writeSingleFile(
-        path.join(targetRoot, '.windsurfrules'),
-        buildSummaryRule('# .windsurfrules - TRrunner Flutter Standards', lang, scope, aiLangName),
-      ),
+    name: 'Windsurf (.windsurf/rules/trrunner.md)',
+    desc: 'Rule dengan trigger always_on',
+    projectOnly: true,
+    paths: (root) => [
+      owned(path.join(root, '.windsurf', 'rules', 'trrunner.md')),
+      owned(path.join(root, '.windsurfrules')),
+    ],
+    install: async (ctx) => {
+      const filePath = path.join(ctx.targetRoot, '.windsurf', 'rules', 'trrunner.md');
+
+      return writeOwnedFile(
+        filePath,
+        withFrontmatter({ trigger: 'always_on' }, pointer(ctx)),
+      );
+    },
   },
-  universal: {
-    id: 'universal',
-    icon: '[ALL]',
-    name: 'Universal Master (.trrunner saja)',
-    desc: 'Master single-file bundle untuk semua AI',
+  commandcode: {
+    icon: '[CNT]',
+    name: 'CommandCode & Continue.dev (.continue/rules/trrunner.md)',
+    desc: 'Rule alwaysApply berisi bundel penuh',
+    paths: (root) => [owned(path.join(root, '.continue', 'rules', 'trrunner.md'))],
+    install: (ctx) => {
+      const fields = {
+        name: 'TRrunner',
+        alwaysApply: 'true',
+      };
+      return writeOwnedFile(
+        path.join(ctx.targetRoot, '.continue', 'rules', 'trrunner.md'),
+        withFrontmatter(fields, ctx.content),
+      );
+    },
+  },
+  export: {
+    icon: '[EXP]',
+    name: 'Ekspor system prompt (manual: Ollama, gateway, NIM)',
+    desc: 'Tidak dibaca otomatis; untuk ditempel manual sebagai system prompt',
+    paths: (root) => [
+      owned(path.join(root, 'trrunner-system-prompt.txt')),
+      owned(path.join(root, 'Modelfile.trrunner')),
+      owned(path.join(root, '.omniroute', 'system-prompt.txt')),
+      owned(path.join(root, '.nvidia', 'prompt.md')),
+    ],
+    install: async (ctx) => {
+      const escaped = ctx.content.replace(/"""/g, "'''");
+      const modelFile = `# Modelfile - TRrunner Flutter Model\n#   ollama create trrunner-flutter -f Modelfile.trrunner\n#   ollama run trrunner-flutter\n\nFROM qwen2.5-coder:latest\n\nPARAMETER temperature 0.2\nPARAMETER top_p 0.95\n\nSYSTEM """\n${escaped}\n"""\n`;
+      return [
+        ...await writeOwnedFile(path.join(ctx.targetRoot, 'trrunner-system-prompt.txt'), ctx.content),
+        ...await writeOwnedFile(path.join(ctx.targetRoot, 'Modelfile.trrunner'), modelFile),
+      ];
+    },
   },
 };
 
-export function getAdapterPaths(key, targetRoot) {
-  switch (key) {
-    case 'universal':
-      return [path.join(targetRoot, '.trrunner')];
-    case 'cursor':
-      return [path.join(targetRoot, '.cursorrules')];
-    case 'claude':
-      return [
-        path.join(targetRoot, 'CLAUDE.md'),
-        path.join(targetRoot, '.claude', 'skills', 'universal-ai-coding', 'SKILL.md'),
-      ];
-    case 'vscode':
-      return [path.join(targetRoot, '.github', 'copilot-instructions.md')];
-    case 'gemini':
-      return [path.join(targetRoot, '.gemini', 'skills', 'universal-ai-coding', 'SKILL.md')];
-    case 'opencode':
-      return [
-        path.join(targetRoot, '.opencode', 'skills', 'universal-ai-coding', 'SKILL.md'),
-        path.join(targetRoot, '.opencode', 'instructions.md'),
-        ...(targetRoot === HOME_DIR
-          ? [path.join(HOME_DIR, '.config', 'opencode', 'skills', 'universal-ai-coding', 'SKILL.md')]
-          : []),
-      ];
-    case 'kiro':
-      return [path.join(targetRoot, '.kiro', 'rules.md')];
-    case 'ollama':
-      return [path.join(targetRoot, 'Modelfile.trrunner')];
-    case 'router':
-      return [
-        path.join(targetRoot, '.omniroute', 'system-prompt.txt'),
-        path.join(targetRoot, 'trrunner-system-prompt.txt'),
-      ];
-    case 'nvidia':
-      return [path.join(targetRoot, '.nvidia', 'prompt.md')];
-    case 'commandcode':
-      return [path.join(targetRoot, '.continue', 'rules', 'trrunner.md')];
-    case 'windsurf':
-      return [path.join(targetRoot, '.windsurfrules')];
-    default:
-      return [];
-  }
-}
+export const ALWAYS_INSTALLED = [
+  'universal',
+  'agents',
+];
 
-export function detectInstalledTargets(targetRoot) {
-  const keys = ['universal', ...Object.keys(ADAPTERS).filter((k) => k !== 'universal')];
-  const detected = [];
-  for (const key of keys) {
-    const adapter = ADAPTERS[key];
-    const files = getAdapterPaths(key, targetRoot).filter((p) => existsSync(p));
-    if (files.length > 0) {
-      detected.push({
-        id: key,
-        label: `${adapter.icon} ${adapter.name}`,
-        desc: files.map((f) => path.relative(targetRoot, f) || f).join(', '),
-        files,
-      });
-    }
-  }
-  return detected;
-}
+export const DEFAULT_ADAPTERS = [
+  'claude',
+  'cursor',
+  'vscode',
+  'gemini',
+  'opencode',
+  'kiro',
+  'windsurf',
+  'commandcode',
+];
 
-export async function removeEmptyAncestors(filePath, stopRoot) {
-  let current = path.dirname(filePath);
-  const resolvedStop = path.resolve(stopRoot);
-  while (path.resolve(current) !== resolvedStop && path.resolve(current).startsWith(resolvedStop)) {
-    try {
-      await fs.rmdir(current);
-      current = path.dirname(current);
-    } catch {
-      break;
-    }
-  }
+export const SELECTABLE_ADAPTERS = Object.keys(ADAPTERS).filter((key) => !ALWAYS_INSTALLED.includes(key));
+
+export function supportsScope(key, scope) {
+  return scope !== 'global' || !ADAPTERS[key].projectOnly;
 }

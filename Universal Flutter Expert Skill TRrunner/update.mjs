@@ -6,18 +6,30 @@ const PACKAGE_NAME = 'trrunner';
 const REGISTRY_URL = `https://registry.npmjs.org/${PACKAGE_NAME}/latest`;
 const CACHE_DIR = path.join(HOME_DIR, '.config', 'trrunner');
 const CACHE_FILE = path.join(CACHE_DIR, 'update-check.json');
-const COOLDOWN_MS = 24 * 60 * 60 * 1000; // cek npm maksimal sekali per hari
+const COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
 function parseSemver(v) {
   const parts = String(v || '0.0.0').split('.');
-  return [Number(parts[0]) || 0, Number(parts[1]) || 0, Number(parts[2]) || 0];
+  return [
+    Number(parts[0]) || 0,
+    Number(parts[1]) || 0,
+    Number(parts[2]) || 0,
+  ];
 }
 
 function compareSemver(a, b) {
   const pa = parseSemver(a);
   const pb = parseSemver(b);
   for (let i = 0; i < 3; i++) {
-    if (pa[i] !== pb[i]) return pa[i] < pb[i] ? -1 : 1;
+    if (pa[i] === pb[i]) {
+      continue;
+    }
+
+    if (pa[i] < pb[i]) {
+      return -1;
+    }
+
+    return 1;
   }
   return 0;
 }
@@ -36,7 +48,7 @@ async function writeCache(latest) {
     await mkdir(CACHE_DIR, { recursive: true });
     await writeFile(CACHE_FILE, JSON.stringify({ latest, checkedAt: Date.now() }), 'utf-8');
   } catch {
-    // cache gagal ditulis tidak masalah
+    return;
   }
 }
 
@@ -60,7 +72,7 @@ export async function checkForUpdate(currentVersion) {
       latest = data['dist-tags']?.latest || data.version;
     }
   } catch {
-    // offline / jaringan error: diam saja, jangan acak-kan CLI
+    latest = null;
   }
 
   if (latest) {
