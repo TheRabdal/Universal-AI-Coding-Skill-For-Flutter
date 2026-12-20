@@ -32,7 +32,7 @@ const DESCRIPTIONS = {
 function sourceDir() {
   return [
     path.join(CLI_DIR, 'references'),
-    path.join(REPO_ROOT, 'references'),
+    path.join(REPO_ROOT, 'universal-ai-coding', 'references'),
   ].find((dir) => existsSync(dir)) || null;
 }
 

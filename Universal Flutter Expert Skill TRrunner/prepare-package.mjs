@@ -8,7 +8,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 const rulesSource = path.join(repoRoot, 'RULES_CODINGbyTheRabdal.txt');
 const rulesModule = path.join(scriptDir, 'rules.mjs');
-const referencesSource = path.join(repoRoot, 'references');
+const referencesSource = path.join(repoRoot, 'universal-ai-coding', 'references');
 const referencesCopy = path.join(scriptDir, 'references');
 const referencesMarker = path.join(referencesCopy, '.generated-by-trrunner');
 

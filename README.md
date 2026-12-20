@@ -360,8 +360,8 @@ Tidak ada AI yang membaca `.trrunner` dengan sendirinya. Setiap AI hanya memuat 
 |:---|:---|:---:|
 | `RULES_CODINGbyTheRabdal.txt` | Aturan master (yang diedit) | ✅ Ya, melalui `rules.mjs` |
 | `rules.mjs` | Hasil sinkron dari `.txt` | ✅ Ya |
-| `SKILL.md` | Dokumentasi pendukung untuk repo | ❌ Tidak |
-| `references/` | Panduan rinci per topik | ❌ Tidak, tetapi disalin ke folder skill (Claude, Gemini, OpenCode) di samping `SKILL.md` |
+| `universal-ai-coding/SKILL.md` | Definisi skill untuk repo | ❌ Tidak |
+| `universal-ai-coding/references/` | Panduan rinci per topik | ❌ Tidak, tetapi disalin ke folder skill (Claude, Gemini, OpenCode) di samping `SKILL.md` |
 | `Universal Flutter Expert Skill TRrunner/` | CLI pembangun bundel | — |
 
 > `references/` ikut dalam paket npm dan dipasang ke `skills/universal-ai-coding/references/`. `SKILL.md` yang terpasang menautkannya dengan path relatif, lalu memuat aturan master lengkap. Uninstall ikut membersihkan folder itu. Jika terjadi perbedaan, `aturan master bawaan` selalu menang.
@@ -427,8 +427,8 @@ AI dilarang menghasilkan kode yang "terlihat seperti buatan AI":
 - **Zero hardcoded secrets** — dilarang meletakkan token, API key, atau password di kode sumber.
 - **Anti bocor secret & script** — secret hanya di backend; AI tidak menulis key asli di kode, log, commit, atau chat; file kredensial wajib di `.gitignore`; script admin dan logic sensitif tidak dibundel ke aplikasi.
 - **Penyimpanan aman** — data rahasia wajib memakai secure storage, bukan `SharedPreferences` (contoh: `flutter_secure_storage`).
-- **Network resilience** — wajib HTTPS/TLS, timeout request, retry dengan backoff hanya untuk operasi aman diulang, dan sanitasi input/respons. Detail pengerasan seperti certificate pinning ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
-- **Obfuscation** — detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/references/security-audit.md).
+- **Network resilience** — wajib HTTPS/TLS, timeout request, retry dengan backoff hanya untuk operasi aman diulang, dan sanitasi input/respons. Detail pengerasan seperti certificate pinning ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/universal-ai-coding/references/security-audit.md).
+- **Obfuscation** — detail pengerasan rilis (`--obfuscate --split-debug-info`) ada di [`references/security-audit.md`](https://github.com/TheRabdal/Universal-AI-Coding-Skill-For-Flutter/blob/main/universal-ai-coding/references/security-audit.md).
 
 ### 5. Batasan Eksekusi & Persetujuan
 
@@ -671,16 +671,17 @@ Column(
 ```text
 Universal-AI-Coding-Skill-For-Flutter/
 ├── RULES_CODINGbyTheRabdal.txt      # Aturan master (sumber yang diedit)
-├── SKILL.md                         # Dokumentasi pendukung (tidak dibundel)
-├── references/                      # Panduan rinci per topik (dipasang ke folder skill)
-│   ├── flutter-standards.md         # Aturan wajib Flutter & Dart
-│   ├── architecture.md              # Clean Architecture (Presentation, Domain, Data)
-│   ├── coding-standards.md          # Standar penulisan & clean code
-│   ├── refactoring.md               # Pedoman refactoring & larangan perubahan visual
-│   ├── scalability.md               # Skalabilitas, performa & modularisasi
-│   ├── security-audit.md            # Standar audit keamanan kode
-│   ├── strict-execution.md          # Ketentuan Strict Execution Mode
-│   └── anti-slop.md                 # Ringkasan filter anti-slop
+├── universal-ai-coding/             # Skill (nama folder = nama skill di SKILL.md)
+│   ├── SKILL.md                     # Definisi skill universal-ai-coding
+│   └── references/                  # Panduan rinci per topik (dipasang ke folder skill)
+│       ├── flutter-standards.md     # Aturan wajib Flutter & Dart
+│       ├── architecture.md          # Arsitektur & struktur folder modular
+│       ├── coding-standards.md      # Standar penulisan & clean code
+│       ├── refactoring.md           # Pedoman refactoring & larangan perubahan visual
+│       ├── scalability.md           # Skalabilitas, performa & modularisasi
+│       ├── security-audit.md        # Standar audit keamanan kode
+│       ├── strict-execution.md      # Ketentuan Strict Execution Mode
+│       └── anti-slop.md             # Ringkasan filter anti-slop
 ├── Universal Flutter Expert Skill TRrunner/  # Zero-dependency CLI generator (.trrunner)
 │   ├── index.mjs                    # Entry point & wizard CLI
 │   ├── rules.mjs                    # Hasil sinkron aturan master (terembed di CLI)
@@ -808,7 +809,7 @@ Kontribusi sangat terbuka — baik untuk aturan, adapter baru, maupun perbaikan 
 
 1. Fork repository dan buat branch terpisah.
 2. Ubah aturan di `RULES_CODINGbyTheRabdal.txt` lalu jalankan `npm run sync-rules`, atau ubah kode CLI di `Universal Flutter Expert Skill TRrunner/`.
-3. Jaga `SKILL.md` dan `references/` tetap selaras sebagai dokumentasi pendukung.
+3. Jaga `universal-ai-coding/SKILL.md` dan `universal-ai-coding/references/` tetap selaras dengan aturan master.
 4. Uji CLI secara manual pada project Flutter percobaan — jangan mengandalkan file generated.
 5. Buka pull request dengan ringkasan perubahan, alasan, dan dampaknya.
 
