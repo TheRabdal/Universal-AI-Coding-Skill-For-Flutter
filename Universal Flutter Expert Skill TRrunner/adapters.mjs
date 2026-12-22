@@ -25,6 +25,17 @@ function skillContent(ctx) {
   return withFrontmatter(SKILL_FIELDS, `${referenceIndex(ctx.lang)}${ctx.content}`);
 }
 
+async function installSkill(ctx, toolDir) {
+  if (ctx.antiAiOnly) {
+    return [];
+  }
+
+  return [
+    ...await writeOwnedFile(skillPath(ctx.targetRoot, toolDir), skillContent(ctx)),
+    ...await installReferences(ctx.targetRoot, toolDir),
+  ];
+}
+
 async function writeShared(entries, body) {
   const results = [];
   for (const entry of entries) {
@@ -62,11 +73,7 @@ export const ADAPTERS = {
         claudeMdPath(ctx.targetRoot),
         pointer(ctx, claudeImport(ctx.targetRoot)),
       ),
-      ...await writeOwnedFile(
-        skillPath(ctx.targetRoot, '.claude'),
-        skillContent(ctx),
-      ),
-      ...await installReferences(ctx.targetRoot, '.claude'),
+      ...await installSkill(ctx, '.claude'),
       ...await installReminderHook(settingsPath(ctx.targetRoot), ctx.lang),
     ],
   },
@@ -86,10 +93,10 @@ export const ADAPTERS = {
         description: 'TRrunner Flutter coding rules',
         alwaysApply: 'true',
       };
-      return writeOwnedFile(
-        filePath,
-        withFrontmatter(fields, `${pointer(ctx)}\n${ctx.content}`),
-      );
+      const body = ctx.antiAiOnly
+        ? pointer(ctx)
+        : `${pointer(ctx)}\n${ctx.content}`;
+      return writeOwnedFile(filePath, withFrontmatter(fields, body));
     },
   },
   vscode: {
@@ -126,11 +133,7 @@ export const ADAPTERS = {
         geminiMdPath(ctx.targetRoot),
         pointer(ctx, geminiImport(ctx.targetRoot)),
       ),
-      ...await writeOwnedFile(
-        skillPath(ctx.targetRoot, '.gemini'),
-        skillContent(ctx),
-      ),
-      ...await installReferences(ctx.targetRoot, '.gemini'),
+      ...await installSkill(ctx, '.gemini'),
     ],
   },
   opencode: {
@@ -142,13 +145,7 @@ export const ADAPTERS = {
       ...referencePaths(root, opencodeDir(root)),
       owned(path.join(root, '.opencode', 'instructions.md')),
     ],
-    install: async (ctx) => [
-      ...await writeOwnedFile(
-        skillPath(ctx.targetRoot, opencodeDir(ctx.targetRoot)),
-        skillContent(ctx),
-      ),
-      ...await installReferences(ctx.targetRoot, opencodeDir(ctx.targetRoot)),
-    ],
+    install: (ctx) => installSkill(ctx, opencodeDir(ctx.targetRoot)),
   },
   kiro: {
     icon: '[KIR]',

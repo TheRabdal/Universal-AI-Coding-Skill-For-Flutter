@@ -13,6 +13,8 @@ Lakukan review keamanan proporsional pada semua perubahan; lakukan threat model 
 - **Transport:** wajib HTTPS/TLS; terapkan certificate pinning untuk endpoint kritis bila sesuai kebutuhan dan didukung platform.
 - **Input/API:** validasi dan sanitasi input pengguna dan respons API. Validasi tipe, panjang, format, rentang, business rules, content type, ukuran payload, dan HTTP method sesuai konteks.
 - **Access control:** least privilege, server-side authorization, default-deny, ownership/tenant checks, dan permission pada setiap operasi sensitif.
+- **Hak akses di aplikasi:** definisikan aturan role di satu tempat dan anggap pengguna tidak punya akses jika datanya belum dimuat. Menyembunyikan tombol bukan pengamanan.
+- **Project enterprise:** terapkan juga pemisahan wewenang, jejak audit, integritas data, pemisahan environment, serta CSP, HSTS, dan SBOM (bagian 32 sampai 36 aturan master).
 - **Release:** obfuscate build release Flutter dengan `--obfuscate --split-debug-info`; obfuscation bukan pengganti keamanan backend.
 - **Dependencies:** audit dependency berkala dan pin versi dependency kritis. Evaluasi sumber, versi, pemeliharaan, lockfile, dan lifecycle scripts.
 - **Pipeline:** gunakan SAST dan DAST dalam pipeline. Jangan menjalankan scanner aktif, fuzzing, atau penetration test tanpa otorisasi dan scope eksplisit.

@@ -5,13 +5,14 @@
 Hindari boilerplate berlebihan, penamaan generik, komentar generik, abstraksi prematur, helper/wrapper/manager yang tidak diperlukan, dependency/configuration berlebihan, duplikasi, dead code, placeholder tidak berlabel, serta fallback yang menelan error.
 
 - Gunakan solusi paling sederhana yang benar, patch sekecil mungkin, dan pola project yang dipahami.
-- Jangan gunakan `dynamic`/`any`, cast, atau lint suppression untuk menghindari penyelesaian akar masalah.
+- Jangan gunakan `dynamic`/`any` di luar proses parsing, operator `!`, cast, atau lint suppression untuk menghindari penyelesaian akar masalah.
 - Jangan menghapus validasi atau kontrol keamanan untuk membuat perubahan tampak lulus.
+- Cari widget, helper, model, atau service yang sudah ada sebelum membuat yang baru.
 - Jangan membuat file/class/method/test yang tidak dibutuhkan.
 - Jangan membuat test yang tidak deterministik atau bergantung pada waktu/jaringan nyata.
 - Jangan menambahkan komentar di dalam kode, kecuali doc comment (`///`) pada API publik yang perlu dijelaskan.
 - Jangan tinggalkan TODO tanpa konteks atau tindak lanjut yang jelas.
-- Usahakan setiap file source code maksimal 300 baris tanpa memecah file secara berlebihan atau mengorbankan keterbacaan.
+- Setiap file source code maksimal 300 baris (kecuali file hasil generate) tanpa memecah file secara berlebihan; pengecualian mengikuti bagian 2.1 aturan master. Nama file hasil pemecahan wajib menjelaskan isinya, bukan `_part_1` atau `_lanjutan`.
 - Tulis satu statement atau deklarasi per baris, gunakan blok multi-line dengan `{}`, tulis object/list/parameter/argument multi-item satu per baris, dan hindari ternary bersarang.
 - Jangan menulis `if` bersarang pada kode baru atau kode yang diminta diubah; gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang.
 - Jangan edit file hasil generate (`*.g.dart`, `*.freezed.dart`) secara manual; jangan jalankan `build_runner` tanpa persetujuan.

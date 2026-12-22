@@ -12,6 +12,9 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum
 - Widget hanya menampilkan state dan meneruskan aksi; jangan letakkan business logic atau lifecycle widget di dalam widget.
 - State harus private dan diakses lewat getter. Perubahan state dilakukan lewat method yang jelas dan `notifyListeners()` atau `emit`.
 - Provider/BLoC/Notifier/GetxController tidak boleh menyimpan `BuildContext` atau menjalankan navigasi, dialog, dan SnackBar (`Navigator`, `Get.to`, `Get.snackbar`, `Get.dialog`).
+- State milik satu halaman dibersihkan bersama halamannya, dan semua state milik pengguna dikosongkan saat logout. Jangan mengubah state setelah dibersihkan.
+- Jika permintaan data dikirim berulang, hanya hasil permintaan terakhir yang boleh mengubah state.
+- Setelah `await`, periksa `mounted` atau `context.mounted` sebelum memakai `BuildContext`.
 - Jangan panggil `notifyListeners()` saat state tidak berubah, di `build()`, atau di getter.
 
 ## Provider
@@ -59,16 +62,18 @@ Berlaku wajib untuk project Flutter/Dart. Baca aturan master `rules.mjs` sebelum
 - Layout harus responsif untuk mobile dan web apabila keduanya menjadi target project. Sediakan state loading, error, dan empty ketika kondisi tersebut mungkin terjadi.
 - Penuhi aksesibilitas: semantics, ukuran tap minimum, dan kontras warna memadai. Siapkan internasionalisasi (`intl`) jika dibutuhkan project.
 - Gunakan `context.select()`, `Selector`, `BlocSelector`, atau `ref.select()` jika widget hanya butuh sebagian state; letakkan `context.watch()`, `Consumer`, `BlocBuilder`, atau `Obx` sedekat mungkin dengan widget terkecil yang berubah; pecah UI menjadi class widget dan gunakan `ListView.builder`/`itemExtent` untuk list panjang.
+- Warna, gaya teks, radius, jarak, dan breakpoint diambil dari theme atau konstanta desain project.
+- Form divalidasi sebelum dikirim, tombol kirim dinonaktifkan selama proses, dan isian tidak hilang saat gagal. Aksi permanen wajib meminta konfirmasi.
 - AI tidak boleh menjalankan `flutter analyze`; pemeriksaan tersebut dijalankan manual oleh pemilik project.
 - Jangan menambahkan komentar di dalam kode, kecuali doc comment (`///`) pada API publik yang perlu dijelaskan.
-- Usahakan setiap file source code maksimal 300 baris tanpa pemecahan berlebihan.
+- Setiap file source code maksimal 300 baris (kecuali file hasil generate) tanpa pemecahan berlebihan; pengecualian mengikuti bagian 2.1 aturan master.
 - Tulis kode multi-line sesuai `coding-standards.md`: satu statement atau deklarasi per baris, blok memakai `{}`, object/list/parameter/argument multi-item satu per baris, tanpa ternary bersarang.
 - Jangan menulis `if` bersarang (termasuk di dalam blok `else`); gunakan guard clause, gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang.
 
 ## Testing dan ketahanan
 
 - Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (unit test untuk logic penting/Provider/BLoC/usecase/repository, widget test untuk komponen/layar kritis, integration test untuk alur utama).
-- Target coverage ditentukan berdasarkan kebutuhan project; jangan menetapkan angka coverage wajib universal tanpa kesepakatan project. Test harus deterministik dan sebisa mungkin tidak bergantung pada waktu/jaringan nyata.
+- Target coverage project enterprise mengikuti bagian 24 aturan master; untuk project tugas, sesuaikan dengan kebutuhan. Test harus deterministik dan sebisa mungkin tidak bergantung pada waktu/jaringan nyata.
 - Eksekusi Test Automation oleh AI wajib mendapatkan konfirmasi dan persetujuan eksplisit dari pengguna (setelah menjelaskan jenis, cakupan, dan perintah) sebelum dijalankan.
 - Tangani error pada batas proses yang tepat dan jangan biarkan exception bocor ke UI; tampilkan pesan error yang aman dan mudah dipahami tanpa membocorkan detail internal; operasi jaringan wajib memiliki timeout, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
 

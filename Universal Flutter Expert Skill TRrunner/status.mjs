@@ -3,6 +3,7 @@ import { UI_MESSAGES } from './i18n.mjs';
 import {
   fmt,
   printEnd,
+  printNote,
   printRow,
   printSection,
   shortLabel,
@@ -10,6 +11,7 @@ import {
 } from './ui.mjs';
 import { HOME_DIR } from './builder.mjs';
 import { ADAPTERS } from './adapters.mjs';
+import { isGuardActive } from './guard.mjs';
 import { isInstalled } from './targets.mjs';
 import { displayPaths } from './paths.mjs';
 import { readState } from './anti-ai-rules.mjs';
@@ -42,7 +44,7 @@ function printScope(title, root, t) {
   console.log(`  ${fmt.slate(sym.bar)}  ${summary}`);
   const state = readState(root);
   if (state.installed) {
-    const text = t.antiAiState(state.antiAi, state.lockRules.length > 0);
+    const text = t.antiAiState(state.antiAi, state.lockRules.length > 0, state.antiAiOnly);
     const color = state.antiAi
       ? fmt.magenta
       : fmt.slate;
@@ -54,6 +56,7 @@ function printScope(title, root, t) {
 export function showStatus(projectRoot, uiLang = 'id') {
   const t = UI_MESSAGES[uiLang] || UI_MESSAGES.en;
   printScope(t.statusProject(projectRoot), projectRoot, t);
+  printNote(fmt.cyan(sym.info), t.guardState(isGuardActive()));
   if (path.resolve(projectRoot) === path.resolve(HOME_DIR)) {
     return;
   }

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'fs';
 import path from 'path';
-import { readSettings, settingsPath, writeSettings } from './claude-settings.mjs';
+import { ANTI_AI_ONLY_HEADER, readSettings, settingsPath, writeSettings } from './claude-settings.mjs';
 
 export const LOCK_RULES = [
   'Edit',
@@ -56,6 +56,13 @@ export function antiAiDirective(lang) {
   return DIRECTIVE_EN;
 }
 
+export function antiAiOnlyDirective(lang, langLabel) {
+  const language = lang === 'id'
+    ? `**Bahasa percakapan: ${langLabel}.** Semua jawaban wajib memakai bahasa ini, kecuali pengguna meminta bahasa lain.`
+    : `**Conversation language: ${langLabel}.** Every answer must use this language unless the user asks for another one.`;
+  return `${antiAiDirective(lang)}\n\n${language}`;
+}
+
 function headerValue(lines, key) {
   const prefix = `# ${key}: `;
   const line = lines.find((item) => item.startsWith(prefix));
@@ -72,6 +79,7 @@ export function readState(root) {
     return {
       installed: false,
       antiAi: false,
+      antiAiOnly: false,
       lockRules: [],
       langLabel: null,
     };
@@ -82,6 +90,7 @@ export function readState(root) {
   return {
     installed: true,
     antiAi: headerValue(lines, 'Anti-AI') === 'ON',
+    antiAiOnly: lines.includes(ANTI_AI_ONLY_HEADER),
     lockRules: lock
       ? lock.split(',').filter(Boolean)
       : [],

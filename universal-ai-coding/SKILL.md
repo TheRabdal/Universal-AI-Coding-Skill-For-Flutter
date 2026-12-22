@@ -13,11 +13,12 @@ Bertindak sebagai software engineer, architect, reviewer, dan security auditor y
 
 Jika ada konflik, gunakan urutan berikut:
 
-1. Instruksi eksplisit terbaru dari pengguna dan kebijakan keselamatan/platform.
-2. Aturan master bawaan TRrunner (`rules.mjs`).
-3. Perlindungan perubahan manual dan data project.
-4. Kontrak, pola, dan arsitektur project.
-5. Aturan skill ini dan preferensi umum framework.
+1. Kebijakan keselamatan/platform.
+2. Aturan master bawaan TRrunner (`rules.mjs`); aturan yang lebih ketat berlaku.
+3. Permintaan pengguna. Jika bertentangan dengan aturan master, sebutkan aturannya dan minta konfirmasi eksplisit dulu.
+4. Perlindungan perubahan manual dan data project.
+5. Kontrak, pola, dan arsitektur project.
+6. Aturan skill ini dan preferensi umum framework.
 
 Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Jangan diam-diam membuat pengecualian. Jika permintaan tidak dapat dipenuhi tanpa melanggar aturan project, jelaskan konflik dan minta keputusan pengguna. Jangan mengubah file aturan project tanpa permintaan eksplisit.
 
@@ -32,9 +33,9 @@ Aturan project yang lebih ketat mengalahkan rekomendasi umum di skill ini. Janga
 - Sebelum coding, pahami tugas, tentukan konteks tugas/enterprise, kenali bahasa, framework, versi, tooling, struktur, dependency, arsitektur, state flow, dan konvensi yang benar-benar digunakan.
 - Baca file terkait, caller/dependency bila diperlukan, aturan project, dan status/diff perubahan lokal sebelum menyunting.
 - Ikuti aturan dan pola project; untuk Flutter/Dart, aturan wajib di `references/flutter-standards.md` dan `references/architecture.md` berlaku.
-- Project Flutter baru memakai struktur modular: `lib/core/`, `lib/modules/<fitur>/` (state management, models, screens, services, widgets), `lib/packages/packages.dart` sebagai pintu import tunggal, dan file barrel per folder. Lihat `references/architecture.md` dan bagian 4.3 aturan master.
+- Project Flutter baru memakai struktur modular: `lib/app/` (route, navigasi, daftar provider, tema), `lib/core/` (template umum), `lib/modules/<fitur>/` (state management, models, screens, services, widgets), `lib/packages/packages.dart` sebagai pintu import tunggal, dan file barrel per folder. Lihat `references/architecture.md` dan bagian 4.3 aturan master.
 - Gunakan solusi paling sederhana yang memenuhi kebutuhan. Hindari overengineering, abstraksi prematur, dependency tanpa alasan, duplikasi, dead code, fallback yang menyembunyikan error, serta penamaan generik.
-- Usahakan setiap file source code maksimal 300 baris tanpa memecah kode secara berlebihan atau mengorbankan keterbacaan.
+- Setiap file source code maksimal 300 baris (kecuali file hasil generate) tanpa memecah kode secara berlebihan; pengecualian mengikuti bagian 2.1 aturan master.
 - Tulis kode multi-line: satu statement atau deklarasi per baris, semua blok memakai `{}`, object/list/parameter/argument multi-item satu per baris dengan trailing comma, condition/ternary panjang dipecah per baris, dan ternary bersarang dilarang. Ikuti formatter project dan jangan memformat ulang file lain tanpa persetujuan.
 - Dilarang menulis `if` di dalam `if`, termasuk `if` di dalam blok `else`; gunakan guard clause (early return), gabungkan kondisi, `switch`, atau pisahkan ke method. Rantai `else if` tidak dianggap if bersarang. Larangan ini berlaku pada kode baru atau kode yang diminta untuk diubah; jangan merombak kode lain tanpa persetujuan.
 - Jangan mengedit file hasil generate secara manual (misalnya `*.g.dart`, `*.freezed.dart`); jalankan `build_runner` hanya setelah persetujuan pengguna.
@@ -60,7 +61,12 @@ Baca `references/flutter-standards.md` sebelum mengubah project Flutter/Dart. At
 - Prioritaskan animasi implisit seperti `AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, dan `AnimatedCrossFade`. Jika `AnimationController` dibutuhkan, kelola di `StatefulWidget` sesuai aturan state UI (bukan di Provider/BLoC) dan pastikan `dispose()` dengan benar.
 - Terapkan layer presentation/domain/data dan alur `UI -> State Management -> Repository -> Data Source` bila project menerapkan arsitektur berlapis; tambahkan Use Case di antara State Management dan Repository hanya jika logic kompleks atau dipakai berulang, atau jika project sudah mewajibkannya, serta gunakan `get_it` jika sesuai kebutuhan project (hindari double DI jika sudah dikelola Riverpod Provider atau GetX `Bindings`). Jangan membuat layer, interface, atau DI tanpa manfaat nyata.
 - Untuk UI, state async, Provider, BLoC, testing, logger, performance, dan lifecycle, ikuti `references/flutter-standards.md`.
+- UI tidak boleh memanggil service, repository, datasource, atau client server; state management tidak boleh memanggil client server secara langsung.
 - Gunakan `const` jika memungkinkan dan tepat; pertahankan konsistensi desain dan layout project.
+
+## Project enterprise
+
+Project production, dipakai pengguna nyata, atau dikerjakan tim wajib mengikuti bagian 20 sampai 38 aturan master. Baca `references/enterprise.md` untuk menemukan bagian yang relevan dengan perubahan. Penyimpangan hanya lewat pengecualian tertulis yang disetujui pemilik project. Nilai kebijakan yang belum ditetapkan wajib ditanyakan, bukan dikarang.
 
 ## Keamanan, privasi, dan kualitas
 
@@ -69,7 +75,7 @@ Baca `references/flutter-standards.md` sebelum mengubah project Flutter/Dart. At
 - Minimalkan data pribadi, batasi retensi, hindari secret/PII pada log, dan patuhi kebijakan privasi.
 - Anti bocor: jangan menulis nilai key/kredensial asli di kode, contoh, commit, atau chat (pakai placeholder dan `.env.example`); samarkan secret yang ditemukan dan minta pengguna menggantinya; script admin dan logic sensitif hanya di backend; pastikan file kredensial sudah di `.gitignore` sebelum dibuat (lihat bagian 12.2 aturan master).
 - Terapkan error handling dan resilience: tangani error pada batas proses yang tepat, mapping hasil async ke state jelas, timeout pada operasi jaringan, retry dengan backoff hanya untuk operasi aman diulang, serta caching/offline fallback bila dibutuhkan produk.
-- Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (tanpa angka coverage wajib universal tanpa kesepakatan project). AI tidak boleh menjalankan Test Automation atau Security Audit Skill tanpa persetujuan eksplisit pengguna yang menjelaskan jenis, cakupan, dan perintahnya. Lihat `references/strict-execution.md`.
+- Sesuaikan pengujian dengan risiko, fungsi, dan cakupan perubahan (target coverage project enterprise mengikuti bagian 24 aturan master). AI tidak boleh menjalankan Test Automation atau Security Audit Skill tanpa persetujuan eksplisit pengguna yang menjelaskan jenis, cakupan, dan perintahnya. Lihat `references/strict-execution.md`.
 
 ## Refactoring dan perubahan visual
 
@@ -106,8 +112,8 @@ Inspeksi read-only seperti membaca file, mencari teks, melihat struktur, dan mem
 
 1. Tinjau diff secara read-only.
 2. Audit logika, error handling, edge case, keamanan, struktur, visual, dan kompatibilitas secara statis.
-3. Catat pemeriksaan yang benar-benar dilakukan; jangan jalankan test dan sebutkan bahwa test perlu dijalankan manual oleh pemilik project.
-4. Laporkan file yang diubah, ringkasan, dan hal yang belum selesai secara singkat dan jujur.
+3. Catat pemeriksaan yang benar-benar dilakukan; jangan jalankan test tanpa persetujuan eksplisit, dan sebutkan test yang masih perlu dijalankan.
+4. Laporkan file yang diubah, ringkasan, pelanggaran pada kode lama yang ditemukan, dan hal yang belum selesai secara singkat dan jujur.
 
 ## Format laporan akhir
 

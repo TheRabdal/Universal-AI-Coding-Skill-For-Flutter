@@ -9,7 +9,7 @@ import {
   sym,
 } from './ui.mjs';
 import { selectCheckboxItems, selectRadioItem } from './prompts.mjs';
-import { REPO_ROOT } from './builder.mjs';
+import { isRepoRoot } from './builder.mjs';
 import { checkForUpdate } from './update.mjs';
 import { spinner } from './spinner.mjs';
 import {
@@ -21,8 +21,8 @@ import {
 import { runInstallation } from './installer.mjs';
 import { handleUninstall } from './uninstall.mjs';
 import { runAntiAiWizard } from './anti-ai-wizard.mjs';
-import { showStatus } from './status.mjs';
-import { runScanWizard } from './scan-wizard.mjs';
+import { protectOutside } from './guard.mjs';
+import { runScanCommand } from './scan-cli.mjs';
 
 function messagesFor(lang) {
   return UI_MESSAGES[lang] || UI_MESSAGES.en;
@@ -59,11 +59,6 @@ async function chooseAction(t, uiLang, options) {
         id: 'uninstall',
         label: t.actionUninstall,
         desc: t.actionUninstallDesc,
-      },
-      {
-        id: 'status',
-        label: t.actionStatus,
-        desc: t.actionStatusDesc,
       },
       {
         id: 'anti-ai',
@@ -122,7 +117,7 @@ const LANGUAGE_LABELS = {
   en: 'English',
 };
 
-export async function chooseScope(t, uiLang, projectRoot, step, options) {
+async function chooseScope(t, uiLang, projectRoot, step, options) {
   if (options.global) {
     return 'global';
   }
@@ -175,10 +170,6 @@ async function chooseAdapters(t, uiLang, scope, options) {
   });
 }
 
-function isRepoRoot(scope, projectRoot) {
-  return scope === 'project' && path.resolve(projectRoot) === path.resolve(REPO_ROOT);
-}
-
 async function runUninstallWizard(projectRoot, uiLang, t, options) {
   const scope = await chooseScope(t, uiLang, projectRoot, 3, options);
   if (!scope) {
@@ -216,11 +207,6 @@ export async function runWizard({ projectRoot, version, forcedAction = null, opt
     return;
   }
 
-  if (action === 'status') {
-    showStatus(projectRoot, uiLang);
-    return;
-  }
-
   if (action === 'anti-ai') {
     await runAntiAiWizard({
       projectRoot,
@@ -232,8 +218,8 @@ export async function runWizard({ projectRoot, version, forcedAction = null, opt
   }
 
   if (action === 'scan') {
-    await runScanWizard({
-      projectRoot,
+    await runScanCommand(projectRoot, {
+      staged: false,
       uiLang,
     });
     return;
@@ -264,4 +250,7 @@ export async function runWizard({ projectRoot, version, forcedAction = null, opt
   }
 
   await runInstallation(scope, chosen, selectedLang, projectRoot, uiLang, langLabel, version);
+  if (scope === 'project') {
+    await protectOutside(projectRoot, uiLang);
+  }
 }

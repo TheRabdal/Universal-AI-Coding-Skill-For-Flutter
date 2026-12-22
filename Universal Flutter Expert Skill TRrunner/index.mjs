@@ -6,6 +6,7 @@ import { loadVersion } from './builder.mjs';
 import { runWizard } from './wizard.mjs';
 import { showStatus } from './status.mjs';
 import { runAntiAi } from './anti-ai.mjs';
+import { runGuard } from './guard.mjs';
 import { runScanCommand, setScanHook } from './scan-cli.mjs';
 
 const VERSION = loadVersion();
@@ -14,9 +15,10 @@ const COMMANDS = [
   'uninstall',
   'status',
   'anti-ai',
+  'guard',
   'scan',
 ];
-const ANTI_AI_ACTIONS = [
+const SWITCH_ACTIONS = [
   'on',
   'off',
   'status',
@@ -63,7 +65,7 @@ function parseArgs(args) {
     '--staged',
     '--hook-on',
     '--hook-off',
-    ...ANTI_AI_ACTIONS,
+    ...SWITCH_ACTIONS,
     ...LANGS,
   ];
   const unknown = args.filter((arg) => !known.includes(arg) && !arg.startsWith('--lang='));
@@ -79,8 +81,10 @@ function parseArgs(args) {
     antiAiAction: args[0] === 'anti-ai'
       ? args[1] || 'status'
       : null,
+    guardAction: args[0] === 'guard'
+      ? args[1] || 'status'
+      : null,
     options: {
-      lock: args.includes('--lock'),
       staged: args.includes('--staged'),
       hookOn: args.includes('--hook-on'),
       hookOff: args.includes('--hook-off'),
@@ -101,13 +105,13 @@ function printHelp(uiLang) {
   trrunner anti-ai on      Larang AI menulis kode, AI jadi mentor / Forbid AI from writing code
   trrunner anti-ai off     Matikan mode Anti-AI / Disable Anti-AI mode
   trrunner anti-ai status  Lihat status Anti-AI / Show Anti-AI status
+  trrunner guard off       Matikan pelindung luar folder / Disable the outside-folder guard
   trrunner scan            Pindai secret & API key bocor / Scan for leaked secrets & API keys
 
 ${fmt.bold('OPSI / OPTIONS')}
   -y, --yes                Pakai pilihan default tanpa bertanya / Use defaults, no prompts
   -g, --global             Cakupan global (~/) / Global scope (~/)
   --lang <id|en>           Bahasa AI dan CLI / AI and CLI language
-  --lock                   (anti-ai on) Kunci tool Edit/Write Claude Code / Lock Claude Code Edit/Write tools
   --staged                 (scan) Hanya file yang di-stage / Staged files only
   --hook-on                (scan) Pasang pre-commit hook / Install pre-commit hook
   --hook-off               (scan) Hapus pre-commit hook / Remove pre-commit hook
@@ -119,7 +123,7 @@ ${fmt.bold('CONTOH / EXAMPLES')}
   npx trrunner -y                    Pasang default di project ini / Install defaults here
   npx trrunner install -g --lang en  Pasang global berbahasa Inggris / Global install in English
   npx trrunner status                Lihat status / Show status
-  npx trrunner anti-ai on --lock     Aktifkan Anti-AI + kunci Claude Code / Enable Anti-AI + lock Claude Code
+  npx trrunner anti-ai on            Aktifkan Anti-AI tanpa install / Enable Anti-AI without installing
   npx trrunner scan                  Pindai secret di project / Scan the project for secrets
   npx trrunner scan --hook-on        Tolak commit yang berisi secret / Block commits with secrets
 `);
@@ -140,8 +144,17 @@ async function main() {
     return;
   }
 
-  if (parsed.antiAiAction && !ANTI_AI_ACTIONS.includes(parsed.antiAiAction)) {
+  if (parsed.antiAiAction && !SWITCH_ACTIONS.includes(parsed.antiAiAction)) {
     throw new Error('Gunakan / Use: trrunner anti-ai on|off|status');
+  }
+
+  if (parsed.guardAction && !SWITCH_ACTIONS.includes(parsed.guardAction)) {
+    throw new Error('Gunakan / Use: trrunner guard on|off|status');
+  }
+
+  if (parsed.guardAction) {
+    await runGuard(parsed.guardAction, uiLang);
+    return;
   }
 
   if (parsed.antiAiAction) {
@@ -149,7 +162,6 @@ async function main() {
       projectRoot,
       version: VERSION,
       scope: parsed.options.global ? 'global' : 'project',
-      lock: parsed.options.lock,
       uiLang,
     });
     return;

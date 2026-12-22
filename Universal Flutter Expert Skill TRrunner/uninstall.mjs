@@ -7,6 +7,7 @@ import {
 import { selectCheckboxItems, selectRadioItem } from './prompts.mjs';
 import { HOME_DIR } from './builder.mjs';
 import { detectInstalledTargets } from './targets.mjs';
+import { releaseOutside } from './guard.mjs';
 import { runUninstallation } from './installer.mjs';
 
 async function confirmRemoval(t, uiLang, count, targetRoot, options) {
@@ -67,4 +68,5 @@ export async function handleUninstall(scope, projectRoot, uiLang, t, options) {
   }
 
   await runUninstallation(scope, toRemove, projectRoot, uiLang);
+  await releaseOutside(uiLang);
 }

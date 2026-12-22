@@ -4,7 +4,7 @@ import path from 'path';
 import {
   HIGH,
   IGNORE_MARK,
-  IGNORE_SAMPLES,
+  IGNORE_RULES,
   JWT_PATTERN,
   MAX_FILE_BYTES,
   MEDIUM,
@@ -15,7 +15,7 @@ import {
   SKIP_FILES,
 } from './scan-rules.mjs';
 
-function git(root, args) {
+export function git(root, args) {
   try {
     return execFileSync('git', args, {
       cwd: root,
@@ -143,12 +143,14 @@ function jwtFinding(token) {
   if (role === 'service_role') {
     return {
       id: 'supabase-service-role',
+      label: 'Supabase service_role key',
       severity: HIGH,
     };
   }
 
   return {
     id: 'jwt-token',
+    label: 'JWT token',
     severity: MEDIUM,
   };
 }
@@ -159,6 +161,7 @@ function lineMatches(line) {
     for (const match of line.matchAll(pattern.regex)) {
       matches.push({
         id: pattern.id,
+        label: pattern.label,
         severity: pattern.severity,
         value: match[pattern.group || 0],
       });
@@ -201,6 +204,7 @@ function scanText(file, text) {
         file,
         line: index + 1,
         id: match.id,
+        label: match.label,
         severity: match.severity,
         preview: mask(match.value),
       });
@@ -226,13 +230,15 @@ function sensitiveFileFinding(file) {
   ];
 }
 
-function missingIgnores(root) {
-  return IGNORE_SAMPLES.filter((sample) => git(root, [
-    'check-ignore',
-    '-q',
-    '--no-index',
-    sample,
-  ]) === null);
+export function missingIgnores(root) {
+  return IGNORE_RULES
+    .filter((rule) => git(root, [
+      'check-ignore',
+      '-q',
+      '--no-index',
+      rule.sample,
+    ]) === null)
+    .map((rule) => rule.pattern);
 }
 
 export async function runScan(root, { staged = false, onProgress = () => {} } = {}) {
@@ -264,8 +270,5 @@ export async function runScan(root, { staged = false, onProgress = () => {} } = 
     inGit,
     fileCount: files.length,
     findings,
-    missingIgnores: inGit && !staged
-      ? missingIgnores(root)
-      : [],
   };
 }

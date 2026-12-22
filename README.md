@@ -136,49 +136,98 @@ ElevatedButton(
 | Topik | Inti aturan | Panduan rinci |
 |:---|:---|:---|
 | **Flutter dan state** | `StatelessWidget` sebagai standar. `setState()` hanya untuk state visual lokal. Mendukung Provider, BLoC, Riverpod, dan GetX, mengikuti yang sudah dipakai project. | [flutter-standards](universal-ai-coding/references/flutter-standards.md) |
-| **Arsitektur** | UI tidak mengakses data source langsung. Layer disesuaikan dengan kebutuhan project, tidak dipaksakan. | [architecture](universal-ai-coding/references/architecture.md) |
+| **Arsitektur** | UI tidak mengakses service atau server langsung. Struktur `app/`, `core/`, dan `modules/` untuk project baru. Layer disesuaikan dengan kebutuhan project, tidak dipaksakan. | [architecture](universal-ai-coding/references/architecture.md) |
 | **Gaya kode** | Satu statement per baris, penamaan jelas, dan mengikuti konvensi project. | [coding-standards](universal-ai-coding/references/coding-standards.md) |
-| **Anti-slop** | Tanpa `if` bersarang, tanpa boilerplate, dan tanpa komentar selain doc comment `///`. Target maksimal 300 baris per file. | [anti-slop](universal-ai-coding/references/anti-slop.md) |
+| **Anti-slop** | Tanpa `if` bersarang, tanpa boilerplate, dan tanpa komentar selain doc comment `///`. Maksimal 300 baris per file. | [anti-slop](universal-ai-coding/references/anti-slop.md) |
 | **Refactoring** | Perubahan sekecil mungkin, dan tampilan tidak boleh berubah diam-diam. | [refactoring](universal-ai-coding/references/refactoring.md) |
 | **Skalabilitas** | UI responsif, modularisasi, dan performa. | [scalability](universal-ai-coding/references/scalability.md) |
 | **Keamanan** | Secret hanya di backend, token di secure storage, dan database wajib dikunci. | [security-audit](universal-ai-coding/references/security-audit.md) |
+| **Enterprise** | Hak akses di server, jejak audit, integritas data, pemisahan environment, dan pengendalian perubahan. Berlaku untuk project production atau tim. | [enterprise](universal-ai-coding/references/enterprise.md) |
 | **Batasan AI** | AI tidak boleh run, build, test, commit, atau menghapus file tanpa izin Anda. | [strict-execution](universal-ai-coding/references/strict-execution.md) |
 
-Aturan lengkapnya ada di [`RULES_CODINGbyTheRabdal.txt`](RULES_CODINGbyTheRabdal.txt). Jika ada perbedaan, file itu yang berlaku.
+Aturan lengkapnya ada di [`RULES_CODINGbyTheRabdal.txt`](RULES_CODINGbyTheRabdal.txt). Jika ada perbedaan, file itu yang berlaku. Bagian 1 sampai 19 berlaku untuk semua project, sedangkan bagian 20 sampai 38 khusus project enterprise.
 
 ## Fitur tambahan
 
-### Pemindai secret
+Menu `npx trrunner` hanya berisi empat pilihan: **Install / Perbarui**, **Hapus**, **Anti-AI**, dan **Pemindai secret**. Dua yang terakhir langsung bekerja tanpa install.
 
-Mencari API key, token, dan file kredensial sebelum ikut ter-commit.
+### Mode Anti-AI (mentor)
+
+Untuk tugas kuliah atau latihan yang kodenya harus Anda tulis sendiri. AI diminta hanya menjelaskan, mereview, dan memberi petunjuk.
+
+Pilih **Anti-AI** di menu, lalu **Aktifkan Anti-AI** atau **Nonaktifkan Anti-AI**. Bisa juga lewat perintah:
 
 ```bash
-npx trrunner scan              # pindai seluruh project
-npx trrunner scan --staged     # hanya file yang sudah di-git add
-npx trrunner scan --hook-on    # tolak commit otomatis jika ada secret
-npx trrunner scan --hook-off   # hapus hook tersebut
+npx trrunner anti-ai on     # aktifkan
+npx trrunner anti-ai off    # matikan
 ```
 
+- Satu pilihan ini sudah mencakup instruksi untuk semua AI, [kunci edit file dan terminal](#kunci-anti-ai-per-ai) di AI yang mendukungnya, dan [perlindungan luar folder](#perlindungan-luar-folder).
+- Tanpa TRrunner terpasang, yang ditulis di project hanya aturan Anti-AI. File itu dibersihkan saat mode dimatikan, dan isi file milik Anda tidak disentuh.
+- Jika TRrunner sudah terpasang, aturan coding tetap ada saat mode ini dimatikan.
+- Mulai sesi atau chat baru di AI Anda setelah mengaktifkan atau mematikannya.
+
+### Kunci Anti-AI per AI
+
+Saat Anti-AI aktif, TRrunner memasang kunci lewat fitur resmi tiap AI. Edit file ditolak, dan terminal hanya boleh menjalankan perintah baca.
+
+| AI | Kunci |
+|:---|:---|
+| Claude Code | Ditolak otomatis. |
+| Cursor, GitHub Copilot, Kiro | Ditolak otomatis. Kuncinya juga tersimpan di project, jadi ikut saat project dibagikan. Butuh Node.js. |
+| OpenCode | Edit dan terminal ditolak otomatis, juga tersimpan di project. |
+| Gemini CLI, Antigravity, Windsurf (Devin Desktop) | Ditolak otomatis di komputer yang menjalankan `anti-ai on`. |
+| Codex | Ditolak setelah Anda membuka `/hooks` di Codex dan menyetujui kunci TRrunner. |
+| Continue.dev, AI di browser, dan AI lain | Tidak terkunci, hanya menerima instruksi. |
+
+Kunci ini tidak bisa menjamin 100%:
+
+- Saran inline (autocomplete) Copilot dimatikan di project, tetapi Cursor Tab harus Anda matikan sendiri di pengaturan Cursor.
+- Beberapa AI baru menjalankan kunci setelah folder project ditandai tepercaya (trusted).
+- AI masih bisa menampilkan kode di chat, dan orang yang memegang komputer bisa mematikan kunci atau menyalin kode sendiri.
+- Skrip yang dijalankan AI dari folder lain tanpa menyebut lokasi project bisa lolos.
+- Jika file pengaturan AI Anda berisi komentar atau bukan JSON biasa, file itu tidak diubah dan TRrunner menampilkan namanya.
+
+### Pemindai secret
+
+Mencari API key, token, password, dan file kredensial di seluruh project, lalu menunjukkan lokasi dan cara memperbaikinya.
+
+```bash
+npx trrunner scan
+```
+
+Di repository Git, pemindai juga otomatis:
+
+- melengkapi `.gitignore` dengan pola file kredensial yang belum ada;
+- memasang pre-commit hook yang menolak commit berisi secret. Matikan dengan `npx trrunner scan --hook-off`, dan aktifkan lagi dengan `--hook-on`.
+
+Keduanya dilewati di CI. Hook juga tidak dipasang otomatis jika repository memakai `core.hooksPath`, misalnya Husky.
+
+Catatan lain:
+
 - Nilai secret disamarkan di output.
-- Exit code `1` jika ada temuan yang harus diperbaiki, jadi bisa dipakai di CI.
+- Exit code `1` jika ada secret, jadi bisa dipakai di CI. Untuk memeriksa file yang sudah di-`git add` saja, pakai `--staged`.
 - Key publik seperti Firebase (`AIza...`) hanya diberi catatan dan tidak menolak commit.
 - Jika sebuah baris ternyata bukan secret, tambahkan teks `trrunner-scan:ignore` di baris itu.
 
 Pemindai ini berbasis pola, jadi tidak menjamin semua secret tertangkap.
 
-### Mode Anti-AI (mentor)
+### Perlindungan luar folder
 
-Untuk tugas kuliah atau latihan yang kodenya harus Anda tulis sendiri. AI diminta hanya menjelaskan, mereview, dan memberi petunjuk. Pasang TRrunner dulu sebelum memakainya.
+Aturan di dalam project biasanya hanya terbaca jika AI dibuka di folder project itu. Karena itu, install dan Anti-AI di sebuah project otomatis memasang perlindungan di komputer Anda, agar aturannya tetap berlaku saat AI dibuka dari folder lain.
 
-```bash
-npx trrunner anti-ai on          # aktifkan
-npx trrunner anti-ai on --lock   # aktifkan dan blokir tool edit file di Claude Code
-npx trrunner anti-ai off         # matikan
-```
+| AI | Saat dibuka dari luar folder project |
+|:---|:---|
+| Claude Code | **Ditegakkan.** Tool Edit dan Write ditolak sampai `.trrunner` dibaca, dan selalu ditolak saat mode Anti-AI aktif. Saat Anti-AI aktif, terminal hanya boleh menjalankan perintah baca seperti `ls`, `cat`, dan `git status`. Tanpa Anti-AI, perubahan lewat terminal tidak diblokir. |
+| Codex, Gemini CLI, Copilot CLI, OpenCode, Kiro, Continue.dev | **Instruksi.** AI diminta mencari dan mematuhi `.trrunner`, tetapi kepatuhannya bergantung pada AI itu. Saat Anti-AI aktif, [kuncinya](#kunci-anti-ai-per-ai) juga berlaku dari luar folder, kecuali di Continue.dev. |
+| Cursor dan Windsurf | **Manual.** Tempel isi `~/.config/trrunner/guard.md` ke aturan global aplikasinya. Kunci Anti-AI tetap terpasang otomatis. |
+| AI di browser atau di komputer lain | **Tidak terlindungi.** |
+
+Perlindungan ini menambah blok bertanda di file aturan global tiap AI dan hook di `~/.claude/settings.json`. Saat Anti-AI aktif, hook juga ditambahkan ke pengaturan AI lain. Isi lainnya tidak disentuh. Semuanya dibersihkan otomatis saat project terakhir yang memakai TRrunner dihapus, atau kapan saja dengan `npx trrunner guard off`.
 
 ## Daftar perintah
 
-Cukup ingat `npx trrunner`, karena semua fitur ada di menunya. Perintah berikut hanya jalan pintas.
+Cukup ingat `npx trrunner`, karena fitur utamanya ada di menu. Perintah berikut hanya jalan pintas.
 
 | Perintah | Fungsi |
 |:---|:---|
@@ -188,6 +237,7 @@ Cukup ingat `npx trrunner`, karena semua fitur ada di menunya. Perintah berikut 
 | `npx trrunner status` | Lihat platform AI yang sudah terpasang |
 | `npx trrunner scan` | Pindai secret |
 | `npx trrunner anti-ai on\|off\|status` | Atur mode Anti-AI |
+| `npx trrunner guard on\|off\|status` | Atur perlindungan luar folder secara manual |
 
 | Opsi | Fungsi |
 |:---|:---|
@@ -206,7 +256,7 @@ Cukup ingat `npx trrunner`, karena semua fitur ada di menunya. Perintah berikut 
 2. Pastikan folder yang dibuka di editor adalah root project tempat `.trrunner` berada.
 3. Jalankan `npx trrunner status` dan pastikan platform AI Anda sudah terpasang.
 
-Aturan ini adalah instruksi, bukan paksaan teknis. Kepatuhannya tetap bergantung pada model AI. AI di browser juga tidak membaca file project Anda.
+Aturan coding adalah instruksi, bukan paksaan teknis. Yang dikunci secara teknis hanya mode Anti-AI. Kepatuhannya tetap bergantung pada model AI. AI di browser juga tidak membaca file project Anda.
 </details>
 
 <details>

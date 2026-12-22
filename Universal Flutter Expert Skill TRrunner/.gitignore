@@ -1,0 +1,12 @@
+# TRrunner: file kredensial
+.env
+.env.*
+key.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+service-account*.json
+*-adminsdk-*.json
+!.env.example

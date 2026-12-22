@@ -5,6 +5,7 @@
 - Refactoring wajib mempertahankan perilaku yang ada kecuali perubahan perilaku diminta.
 - Baca caller, dependency, kontrak, dan perubahan manual sebelum mengubah signature atau implementasi.
 - Periksa status/diff secara read-only. Jangan menimpa atau menyentuh perubahan manual tanpa konfirmasi.
+- Pelanggaran aturan pada kode lama dilaporkan beserta lokasi dan dampaknya, lalu diperbaiki setelah disetujui. Jangan mencampurnya dengan perubahan fitur.
 - Gunakan patch terkecil; ubah hanya file yang diperlukan. Hindari rewrite file penuh atau perubahan format massal.
 - Jangan menghapus validasi, permission, fallback, logging keamanan, atau test agar perubahan tampak lulus.
 - Jangan melakukan Extract Widget otomatis. Extract Widget hanya dilakukan manual oleh pemilik modul.

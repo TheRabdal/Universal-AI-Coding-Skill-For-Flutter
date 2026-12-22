@@ -12,7 +12,7 @@ import {
   shortLabel,
   sym,
 } from './ui.mjs';
-import { HOME_DIR, buildTRrunner } from './builder.mjs';
+import { HOME_DIR, buildAntiAiOnly, buildTRrunner } from './builder.mjs';
 import {
   ADAPTERS,
   ALWAYS_INSTALLED,
@@ -20,6 +20,7 @@ import {
 } from './adapters.mjs';
 import { removeEmptyAncestors, removeEntry } from './targets.mjs';
 import { readState, releaseLock } from './anti-ai-rules.mjs';
+import { removeProjectLocks } from './project-locks.mjs';
 
 function messagesFor(uiLang) {
   return UI_MESSAGES[uiLang] || UI_MESSAGES.en;
@@ -61,12 +62,19 @@ export async function runInstallation(scope, targetKeys, lang = 'id', projectDir
   const state = readState(targetRoot);
   const antiAi = mode.antiAi ?? state.antiAi;
   const lockRules = mode.lockRules ?? state.lockRules;
-  const content = await buildTRrunner(lang, scope, langLabel, version, {
-    antiAi,
-    lockRules,
-  });
+  const antiAiOnly = Boolean(mode.antiAiOnly);
+  const title = antiAiOnly
+    ? t.antiAiInstallTitle
+    : t.installTitle;
+  const content = antiAiOnly
+    ? buildAntiAiOnly(lang, langLabel, version, lockRules)
+    : await buildTRrunner(lang, scope, langLabel, version, {
+      antiAi,
+      lockRules,
+    });
   const ctx = {
     antiAi,
+    antiAiOnly,
     targetRoot,
     content,
     lang,
@@ -77,21 +85,21 @@ export async function runInstallation(scope, targetKeys, lang = 'id', projectDir
   const skippedFiles = [];
   let platformCount = 0;
 
-  printSection(t.installTitle);
+  printSection(title);
   printDetail(t.scopeLabelKey, fmt.cyan(scopeLabel));
   printDetail(t.folderLabelKey, fmt.cyan(targetRoot));
   printDetail(t.aiLangLabelKey, fmt.cyan(langLabel));
   console.log(`  ${fmt.slate(sym.bar)}`);
 
   const rows = [];
-  const progress = spinner(t.installTitle);
+  const progress = spinner(title);
   for (const key of installKeys(targetKeys, scope)) {
     const adapter = ADAPTERS[key];
     if (!adapter) {
       continue;
     }
 
-    progress.update(`${t.installTitle} ${fmt.dim(shortLabel(adapter.name))}`);
+    progress.update(`${title} ${fmt.dim(shortLabel(adapter.name))}`);
     const results = await adapter.install(ctx);
     const written = results.filter((result) => !result.skipped);
     skippedFiles.push(
@@ -133,6 +141,12 @@ export async function runInstallation(scope, targetKeys, lang = 'id', projectDir
   console.log('');
 }
 
+async function removeLocksIn(scope, root) {
+  if (scope === 'project') {
+    await removeProjectLocks(root);
+  }
+}
+
 export async function runUninstallation(scope, selectedItems, projectDir = process.cwd(), uiLang = 'id') {
   const t = messagesFor(uiLang);
   const isGlobal = scope === 'global';
@@ -150,6 +164,7 @@ export async function runUninstallation(scope, selectedItems, projectDir = proce
 
   if (selectedItems.some((item) => item.id === 'universal')) {
     await releaseLock(targetRoot, readState(targetRoot).lockRules);
+    await removeLocksIn(scope, targetRoot);
   }
 
   for (const item of selectedItems) {
