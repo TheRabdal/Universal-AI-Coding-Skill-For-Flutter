@@ -488,7 +488,7 @@ import 'package:<app>/packages/packages.dart';
 * Debug symbols dan source map tidak boleh dipublikasikan. Simpan secara privat per versi rilis.
 * Build web: jangan menaruh secret di `web/index.html`, konfigurasi web, atau aset, karena semuanya publik.
 * Dependency yang mengirim data ke endpoint tidak dikenal dilarang. Periksa dulu sebelum menambahkannya (bagian 23).
-* Pindai secret sebelum commit dengan `npx trrunner scan`. Perintah ini juga melengkapi `.gitignore` dan memasang pre-commit hook yang menolak commit berisi secret. AI hanya boleh menjalankan pemindaian, memasang hook, atau menambah pemindai lain (mis. gitleaks) dengan persetujuan pengguna.
+* Pindai secret sebelum commit dengan `npx trrunner scan`. Perintah ini juga melengkapi `.gitignore` dan memasang pre-commit hook yang memberi tahu jika ada secret tanpa menolak commit. AI hanya boleh menjalankan pemindaian, memasang hook, atau menambah pemindai lain (mis. gitleaks) dengan persetujuan pengguna.
 
 ### 12.3 Hak Akses di Aplikasi
 

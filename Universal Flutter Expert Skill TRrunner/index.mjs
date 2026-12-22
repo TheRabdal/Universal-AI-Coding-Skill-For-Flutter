@@ -125,7 +125,7 @@ ${fmt.bold('CONTOH / EXAMPLES')}
   npx trrunner status                Lihat status / Show status
   npx trrunner anti-ai on            Aktifkan Anti-AI tanpa install / Enable Anti-AI without installing
   npx trrunner scan                  Pindai secret di project / Scan the project for secrets
-  npx trrunner scan --hook-on        Tolak commit yang berisi secret / Block commits with secrets
+  npx trrunner scan --hook-on        Beri tahu secret saat commit / Report secrets on commit
 `);
 }
 

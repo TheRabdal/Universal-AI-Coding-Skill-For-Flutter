@@ -21,7 +21,7 @@ import { INFO } from './scan-rules.mjs';
 
 const HOOK_START = ': trrunner-secret-scan-start';
 const HOOK_END = ': trrunner-secret-scan-end';
-const HOOK_BLOCK = `${HOOK_START}\nnpx --yes --prefer-offline trrunner scan --staged || exit 1\n${HOOK_END}\n`;
+const HOOK_BLOCK = `${HOOK_START}\nnpx --yes --prefer-offline trrunner scan --staged || true\n${HOOK_END}\n`;
 const HOOK_OPT_OUT = 'trrunner.scanHook';
 const HOOK_PATTERN = /: trrunner-secret-scan-start[\s\S]*?: trrunner-secret-scan-end\r?\n?/;
 
@@ -86,7 +86,7 @@ function canAutoHook(root) {
     '--get',
     'core.hooksPath',
   ]) !== null;
-  return !isOptOut && !hasCustomPath && !hasScanHook(root);
+  return !isOptOut && !hasCustomPath && !hasCurrentHook(root);
 }
 
 async function protectRepo(root, t) {
@@ -177,13 +177,9 @@ function withBlock(current) {
   return `${current.slice(0, lineEnd)}${HOOK_BLOCK}${current.slice(lineEnd)}`;
 }
 
-function hasScanHook(root) {
-  if (!isGitRepo(root)) {
-    return false;
-  }
-
+function hasCurrentHook(root) {
   const filePath = hookFile(root);
-  return existsSync(filePath) && HOOK_PATTERN.test(readFileSync(filePath, 'utf-8'));
+  return existsSync(filePath) && readFileSync(filePath, 'utf-8').includes(HOOK_BLOCK);
 }
 
 async function installHook(root) {

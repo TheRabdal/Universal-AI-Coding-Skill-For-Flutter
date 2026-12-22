@@ -199,7 +199,7 @@ npx trrunner scan
 Di repository Git, pemindai juga otomatis:
 
 - melengkapi `.gitignore` dengan pola file kredensial yang belum ada;
-- memasang pre-commit hook yang menolak commit berisi secret. Matikan dengan `npx trrunner scan --hook-off`, dan aktifkan lagi dengan `--hook-on`.
+- memasang pre-commit hook yang memberi tahu jika ada secret. Hook ini hanya informasi, jadi commit tetap berjalan. Hook versi lama yang menolak commit diperbarui saat Anda menjalankan `npx trrunner scan`. Matikan dengan `npx trrunner scan --hook-off`, dan aktifkan lagi dengan `--hook-on`.
 
 Keduanya dilewati di CI. Hook juga tidak dipasang otomatis jika repository memakai `core.hooksPath`, misalnya Husky.
 
@@ -207,7 +207,7 @@ Catatan lain:
 
 - Nilai secret disamarkan di output.
 - Exit code `1` jika ada secret, jadi bisa dipakai di CI. Untuk memeriksa file yang sudah di-`git add` saja, pakai `--staged`.
-- Key publik seperti Firebase (`AIza...`) hanya diberi catatan dan tidak menolak commit.
+- Key publik seperti Firebase (`AIza...`) hanya diberi catatan dan tidak dihitung sebagai secret.
 - Jika sebuah baris ternyata bukan secret, tambahkan teks `trrunner-scan:ignore` di baris itu.
 
 Pemindai ini berbasis pola, jadi tidak menjamin semua secret tertangkap.
